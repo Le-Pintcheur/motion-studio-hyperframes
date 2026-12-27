@@ -1,110 +1,100 @@
 {
   "voice": "fr-FR-HenriNeural",
   "rate": "+3%",
-  "gap_seconds": 0.45,
-  "episode": "EP1",
-  "title": "Procédure Pénale — Épisode 1 : L'Histoire complète",
+  "gap_seconds": 0.4,
+  "episode": "EP2",
+  "title": "Procédure Pénale — Épisode 2 : Accident de Koumassi & Action civile (Problèmes 2 à 10)",
   "scenes": [
     {
-      "id": "sc1_intro",
+      "id": "e2_intro",
       "theme": "dark",
-      "title": "01 · INTRODUCTION",
-      "text": "Deux affaires criminelles et civiles en Côte d'Ivoire. Douze acteurs. Quatorze pièges de procédure pénale. Bienvenue dans l'épisode un : le récit intégral du cas pratique de Marcory et de Koumassi, de novembre deux mille vingt-quatre à mars deux mille vingt-cinq. Retenez bien chaque date, chaque montant et chaque rôle, car chaque détail cache une règle de droit.",
+      "title": "01 · INTRO ÉPISODE 2",
+      "text": "Épisode deux : nous passons au corrigé du volet de Koumassi, problèmes deux à dix. Qualité pour agir, renonciation civile, cumul des préjudices, association, relaxe pénale, sursis à statuer et changement de voie : chaque règle du Code de procédure pénale ivoirien s'affiche devant vous avec ses articles exacts et ses sanctions.",
       "cues": [
-        { "id": "in_14", "match": ["quatorze", "14", "pièges"] },
-        { "id": "in_dates", "match": ["novembre", "mars", "2024"] }
+        { "id": "e2i_start", "match": ["problèmes", "koumassi", "articles"] }
       ]
     },
     {
-      "id": "sc2_marcory",
+      "id": "p2_qualite",
       "theme": "light",
-      "title": "02 · MARCORY — L'ABUS DE CONFIANCE",
-      "text": "Acte un : Marcory Zone quatre, rue des Foreurs. Monsieur Kouassi Bernard exploite un important dépôt de matériaux de construction employant huit salariés. Le lundi dix-huit novembre deux mille vingt-quatre, à dix-sept heures quarante-cinq, à la clôture des caisses, il découvre que son chef-gérant d'entrepôt, Monsieur Yéo Lacina, âgé de trente-quatre ans, a détourné deux millions quatre cent mille francs CFA issus des ventes au comptant, en manipulant les brouillards de caisse à l'aide de son ordinateur portable professionnel.",
+      "title": "PROBLÈME 2 · ART. 7 AL. 1ER CPP",
+      "text": "Problème deux : qui a qualité pour agir en réparation ? Selon l'article sept alinéa premier du CPP, l'action civile exige un préjudice personnel et un lien direct avec l'infraction. Monsieur Gnahoré Serge, piéton blessé, et Madame Touré Aïssata, dont la boutique est détruite, sont pleinement recevables. En revanche, Monsieur Gnahoré Éric, frère majeur autonome résidant à Bouaké, invoque un choc émotionnel à distance non établi : sa demande de cinq cent mille francs encourt l'irrecevabilité pour défaut de qualité et d'intérêt direct.",
       "cues": [
-        { "id": "m_yeo", "match": ["yéo", "yeo", "lacina", "trente-quatre"] },
-        { "id": "m_amount", "match": ["deux millions", "quatre cent", "2"] },
-        { "id": "m_pc", "match": ["ordinateur", "brouillards"] }
+        { "id": "p2_rule", "match": ["article", "personnel", "direct"] },
+        { "id": "p2_ok", "match": ["serge", "touré", "recevables"] },
+        { "id": "p2_no", "match": ["éric", "bouaké", "irrecevabilité"] }
       ]
     },
     {
-      "id": "sc3_plainte",
+      "id": "p3_renonciation",
       "theme": "dark",
-      "title": "03 · PLAINTE & INACTION DU PARQUET",
-      "text": "Le lendemain, mardi dix-neuf novembre deux mille vingt-quatre, Monsieur Kouassi dépose une plainte simple au commissariat du vingt-sixième arrondissement de Marcory. Transmis au parquet du tribunal de première instance d'Abidjan-Plateau le vingt-cinq novembre deux mille vingt-quatre, le dossier reste sans suite apparente pendant deux longs mois. Lassé d'attendre et redoutant l'inaction du procureur de la République, Monsieur Kouassi consulte un avocat pour savoir s'il peut lui-même déclencher les poursuites pénales.",
+      "title": "PROBLÈME 3 · ART. 7 AL. 2 CPP",
+      "text": "Problème trois : la lettre de renonciation civile signée contre trois cent mille francs arrête-t-elle l'enquête pénale ? Non ! L'article sept alinéa deux du CPP est catégorique : la renonciation à l'action civile ne peut ni arrêter ni suspendre l'exercice de l'action publique. La seule exception vise les infractions où la plainte est une condition préalable, ce qui n'est pas le cas des blessures involontaires. L'OPJ ne pouvait donc pas clore le dossier : le procureur garde l'entier pouvoir de poursuivre Monsieur Diallo.",
       "cues": [
-        { "id": "p_comm", "match": ["commissariat", "vingt-sixième", "plainte"] },
-        { "id": "p_parquet", "match": ["parquet", "plateau", "vingt-cinq"] },
-        { "id": "p_2mois", "match": ["deux longs", "deux mois", "inaction"] }
+        { "id": "p3_non", "match": ["non", "catégorique", "alinéa"] },
+        { "id": "p3_opj", "match": ["opj", "clore", "procureur"] }
       ]
     },
     {
-      "id": "sc4_accident",
+      "id": "p4_cumul",
       "theme": "light",
-      "title": "04 · KOUMASSI — L'ACCIDENT",
-      "text": "Parallèlement, le mardi quatorze janvier deux mille vingt-cinq à huit heures trente, au carrefour du Grand Marché de Koumassi, un camion-benne appartenant à la société Ivoire-Béton SARL, dirigée par Madame Bamba Mariam et assurée auprès de Lagune Assurances SA avec un plafond de cinq millions de francs CFA par sinistre, est conduit par son chauffeur salarié Monsieur Diallo Souleymane. En évitant un nid-de-poule, le camion fait une violente embardée. Il fauche un piéton, Monsieur Gnahoré Serge, quarante et un ans, puis percute et détruit la devanture ainsi que les rayonnages de la boutique d'électroménagers de Madame Touré Aïssata.",
+      "title": "PROBLÈME 4 · ART. 8 AL. 1 & 2 CPP",
+      "text": "Problème quatre : Monsieur Gnahoré Serge peut-il cumuler tous ses préjudices devant le tribunal correctionnel ? Oui. L'article huit alinéas un et deux du CPP autorise l'exercice joint de l'action civile et de l'action publique pour tous les chefs de dommages : corporel, économique et moral. Six cent cinquante mille de frais médicaux, quatre cent mille de manque à gagner et un million cinq cent mille de préjudice moral : sa demande totale de deux millions cinq cent cinquante mille francs est pleinement recevable jusqu'au prononcé sur le siège ou à la mise en délibéré.",
       "cues": [
-        { "id": "a_camion", "match": ["ivoire-béton", "bamba", "camion-benne"] },
-        { "id": "a_lagune", "match": ["lagune", "plafond", "cinq millions"] },
-        { "id": "a_diallo", "match": ["diallo", "embardée", "nid-de-poule"] },
-        { "id": "a_victimes", "match": ["fauche", "gnahoré", "touré", "boutique"] }
+        { "id": "p4_art", "match": ["huit", "cumuler", "corporel"] },
+        { "id": "p4_sum", "match": ["six cent", "deux millions", "recevable"] }
       ]
     },
     {
-      "id": "sc5_prejudices",
+      "id": "p5_materiel",
       "theme": "dark",
-      "title": "05 · LES PRÉJUDICES & PARTIES",
-      "text": "Le certificat médical du CHU de Treichville relève chez Monsieur Gnahoré Serge une fracture du bras gauche et vingt et un jours d'incapacité temporaire totale : six cent cinquante mille francs de frais médicaux, quatre cent mille de manque à gagner et un million cinq cent mille de préjudice moral. De son côté, Madame Touré subit trois millions six cent cinquante mille francs de dégâts matériels. Le cumul atteint six millions deux cent mille francs, bien au-dessus du plafond d'assurance ! Et deux autres acteurs entrent en scène : le frère cadet, Monsieur Gnahoré Éric, étudiant majeur autonome à Bouaké qui invoque un choc émotionnel à distance de cinq cent mille francs, et l'association Sécurité Routière Abidjan-Sud, déclarée depuis mars deux mille dix-neuf, qui annonce vouloir se constituer partie civile.",
+      "title": "PROBLÈME 5 · ART. 8 AL. 4 CPP",
+      "text": "Problème cinq : le parquet n'a visé aucune contravention connexe pour la boutique détruite. Madame Touré est-elle bloquée au pénal ? Pas du tout ! Par une règle expresse, l'article huit alinéa quatre du CPP permet à la victime de réclamer devant le juge répressif la réparation du préjudice matériel causé par le même fait, même sans contravention connexe dans la poursuite. Madame Touré peut donc valablement réclamer ses trois millions six cent cinquante mille francs au correctionnel.",
       "cues": [
-        { "id": "pr_serge", "match": ["fracture", "vingt et un", "médicaux"] },
-        { "id": "pr_toure", "match": ["touré", "trois millions", "matériels"] },
-        { "id": "pr_total", "match": ["six millions", "cumul", "au-dessus"] },
-        { "id": "pr_eric", "match": ["éric", "eric", "bouaké", "émotionnel"] },
-        { "id": "pr_assoc", "match": ["association", "routière", "2019", "dix-neuf"] }
+        { "id": "p5_no", "match": ["pas du tout", "expresse", "matériel"] },
+        { "id": "p5_sum", "match": ["trois millions", "correctionnel"] }
       ]
     },
     {
-      "id": "sc6_renonciation",
+      "id": "p6_assoc",
       "theme": "light",
-      "title": "06 · RENONCIATION & PROCÉDURES",
-      "text": "Le vingt-deux janvier deux mille vingt-cinq, soucieux d'éviter un procès, Monsieur Diallo remet en liquide trois cent mille francs CFA à Monsieur Gnahoré Serge, qui signe une lettre intitulée Renonciation définitive à toute action civile. Trois jours plus tard, le vingt-cinq janvier, Diallo brandit ce document devant l'officier de police judiciaire pour exiger l'arrêt immédiat de la procédure pénale. De son côté, Madame Touré assigne Ivoire-Béton SARL et Diallo devant la chambre civile le cinq février. Mais le dix février, le procureur saisit le tribunal correctionnel du seul chef de blessures involontaires sur Monsieur Gnahoré, sans viser aucune contravention connexe pour la boutique détruite.",
+      "title": "PROBLÈME 6 · ART. 8 AL. 3 CPP",
+      "text": "Problème six : l'association Sécurité Routière Abidjan-Sud peut-elle se constituer partie civile ? L'article huit alinéa trois du CPP l'autorise pour les associations légalement constituées agissant conformément à leurs statuts. Déclarée depuis mars deux mille dix-neuf avec un objet couvrant intérêts collectifs et individuels, elle est recevable pour l'intérêt collectif. Mais pour agir au nom individuel d'une victime, elle devra respecter strictement les conditions légales de mandat et d'accord individuel.",
       "cues": [
-        { "id": "r_300k", "match": ["trois cent", "liquide", "renonciation"] },
-        { "id": "r_opj", "match": ["officier", "police", "arrêt", "vingt-cinq"] },
-        { "id": "r_civil", "match": ["chambre civile", "cinq février", "assigne"] },
-        { "id": "r_corr", "match": ["dix février", "correctionnel", "contravention"] }
+        { "id": "p6_ok", "match": ["recevable", "collectif", "2019"] },
+        { "id": "p6_cond", "match": ["individuel", "mandat", "accord"] }
       ]
     },
     {
-      "id": "sc7_audience",
+      "id": "p7_p8_relaxe",
       "theme": "dark",
-      "title": "07 · L'AUDIENCE DU 26 FÉVRIER",
-      "text": "À la première audience correctionnelle du vingt-six février deux mille vingt-cinq, trois pièges majeurs éclatent. D'abord, Madame Touré veut abandonner tacitement son assignation civile pour se constituer partie civile au pénal. Ensuite, la défense de Diallo soutient qu'en cas de relaxe pénale, le tribunal devrait renvoyer les victimes sans aucun dédommagement ni condamnation aux dépens. Enfin, Lagune Assurances SA, pourtant mentionnée au constat de gendarmerie, n'a pas été citée devant le tribunal correctionnel : elle envisage d'intervenir seulement en appel ou d'opposer son plafond de cinq millions face aux six millions deux cent mille réclamés.",
+      "title": "PROBLÈMES 7 & 8 · ART. 8 AL. 5 À 7 CPP",
+      "text": "Problèmes sept et huit : la thèse de la défense sur la relaxe pénale est fausse sur toute la ligne ! En vertu de l'article huit alinéa six du CPP, en matière d'homicide ou de blessures involontaires, même s'il relaxe Monsieur Diallo, le tribunal correctionnel reste compétent pour indemniser les victimes sur le fondement de la responsabilité du fait des choses, article mille trois cent quatre-vingt-quatre alinéa premier du Code civil, à la charge du gardien juridique du camion : Ivoire-Béton SARL. Et selon l'alinéa sept, la partie civilement condamnée supporte en principe les frais et dépens, sauf décision spécialement motivée du tribunal.",
       "cues": [
-        { "id": "au_toure", "match": ["abandonner", "tacitement", "constituer"] },
-        { "id": "au_relaxe", "match": ["relaxe", "défense", "dépens"] },
-        { "id": "au_lagune", "match": ["lagune", "constat", "citée", "plafond"] }
+        { "id": "p7_rule", "match": ["fausse", "six", "choses"] },
+        { "id": "p7_sarl", "match": ["ivoire-béton", "gardien", "1384"] },
+        { "id": "p8_depens", "match": ["sept", "dépens", "motivée"] }
       ]
     },
     {
-      "id": "sc8_transaction",
+      "id": "p9_sursis",
       "theme": "light",
-      "title": "08 · LA TRANSACTION DU 12 MARS",
-      "text": "Retour au volet de Marcory. Le douze mars deux mille vingt-cinq, le procureur convoque Monsieur Yéo Lacina, assisté de son conseil Maître Konan David, pour une transaction pénale d'un million cinq cent mille francs CFA sur l'abus de confiance. Mais une cascade d'irrégularités s'accumule : le procureur omet d'aviser Monsieur Kouassi et ne recueille pas ses observations ; il laisse à Yéo son ordinateur portable et les huit cent cinquante mille francs encore logés sur son compte Mobile Money ; le procès-verbal n'est ni inscrit au registre du parquet, ni signé avec l'accord civil de Kouassi, ni transmis pour homologation ni revêtu de la formule exécutoire. Et le quatorze mars, pris de remords financiers, Yéo demande à son avocat s'il peut faire appel contre un procès-verbal homologué.",
+      "title": "PROBLÈME 9 · ART. 9 CPP",
+      "text": "Problème neuf : le criminel tient le civil en l'état. Même si Madame Touré a saisi la chambre civile le cinq février, soit cinq jours avant la saisine du correctionnel par le parquet le dix février, l'article neuf alinéa deux du CPP impose une règle d'ordre public : le juge civil est obligatoirement tenu de surseoir à statuer tant qu'il n'a pas été statué définitivement sur l'action publique. Sinon, son jugement encourt l'annulation ou l'infirmation.",
       "cues": [
-        { "id": "tr_1m5", "match": ["un million", "konan", "transaction"] },
-        { "id": "tr_omit", "match": ["omet", "aviser", "observations"] },
-        { "id": "tr_saisie", "match": ["huit cent cinquante", "mobile money", "ordinateur"] },
-        { "id": "tr_pv", "match": ["registre", "homologation", "exécutoire"] },
-        { "id": "tr_appel", "match": ["quatorze mars", "remords", "appel"] }
+        { "id": "p9_rule", "match": ["ordre public", "surseoir", "obligatoirement"] },
+        { "id": "p9_sanc", "match": ["annulation", "infirmation", "sinon"] }
       ]
     },
     {
-      "id": "sc9_outro",
+      "id": "p10_electa",
       "theme": "dark",
-      "title": "09 · VERS LA RÉSOLUTION",
-      "text": "Voilà les deux affaires réunies, avec tous leurs faits, toutes leurs dates et tous leurs pièges. Dans les épisodes deux et trois, nous allons décortiquer chaque problème un par un avec les articles exacts du Code de procédure pénale, du Code pénal et du Code civil. Prêt pour la résolution complète ?",
+      "title": "PROBLÈME 10 · ART. 10 AL. 2 CPP",
+      "text": "Problème dix : Madame Touré peut-elle quitter le civil pour rejoindre le procès pénal le vingt-six février ? En principe, la règle electa una via de l'article dix alinéa premier l'interdit. Mais l'article dix alinéa deux ouvre une exception si deux conditions cumulatives sont réunies : premièrement, le tribunal répressif a été saisi par le seul ministère public ; deuxièmement, aucun jugement sur le fond n'a encore été rendu au civil. Les deux conditions étant remplies, Madame Touré est exceptionnellement recevable. Rendez-vous dans l'épisode trois pour la transaction pénale de Marcory et le plafond de Lagune Assurances !",
       "cues": [
-        { "id": "ou_next", "match": ["épisodes", "articles", "prêt"] }
+        { "id": "p10_princ", "match": ["electa", "interdit", "premier"] },
+        { "id": "p10_c1", "match": ["ministère public", "premièrement"] },
+        { "id": "p10_c2", "match": ["aucun jugement", "deuxièmement", "recevable"] }
       ]
     }
   ]
