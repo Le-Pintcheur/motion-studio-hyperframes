@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
-  <title>Procédure Pénale — Épisode 1 : L'Histoire complète</title>
+  <title>Procédure Pénale — Épisode 2 : Problèmes 2 à 10</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -21,43 +21,21 @@
       --red: #ef4444;
       --amber: #f59e0b;
       --ink: #06253b;
-      --muted: #527087;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      width: 1920px;
-      height: 1080px;
-      overflow: hidden;
+      width: 1920px; height: 1080px; overflow: hidden;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--navy-1);
     }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--navy-1); }
+    .clip { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; }
 
-    #root {
-      position: relative;
-      width: 1920px;
-      height: 1080px;
-      overflow: hidden;
-      background: var(--navy-1);
-    }
-
-    .clip {
-      position: absolute;
-      inset: 0;
-      width: 1920px;
-      height: 1080px;
-      pointer-events: none;
-    }
-
-    /* Scene Themes */
     .scene {
-      opacity: 0;
-      visibility: hidden;
+      opacity: 0; visibility: hidden;
       padding: 94px 86px 128px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      z-index: 10;
+      display: flex; flex-direction: column; justify-content: flex-start; z-index: 10;
     }
     .scene.dark {
       background:
@@ -74,151 +52,50 @@
       color: var(--ink);
     }
 
-    /* Liquid Cyan Transition Overlay */
     #wave-transition {
       z-index: 60;
       background: radial-gradient(circle at 50% 50%, #24c6ff 0%, #0095e8 100%);
-      transform: translateY(1080px);
-      opacity: 0;
-      border-top-left-radius: 50% 18%;
-      border-top-right-radius: 50% 18%;
+      transform: translateY(1080px); opacity: 0;
+      border-top-left-radius: 50% 18%; border-top-right-radius: 50% 18%;
     }
 
-    /* Top Header Bar */
-    #top-bar {
-      z-index: 50;
-      height: 82px;
-      padding: 26px 86px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .progress-track {
-      width: 100%;
-      height: 6px;
-      background: rgba(148, 163, 184, 0.3);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-    #progress-fill {
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, #00a8ff, #24d6ff);
-      border-radius: 99px;
-    }
-    .top-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    #top-bar { z-index: 50; height: 82px; padding: 26px 86px 0; display: flex; flex-direction: column; gap: 12px; }
+    .progress-track { width: 100%; height: 6px; background: rgba(148,163,184,0.3); border-radius: 99px; overflow: hidden; }
+    #progress-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #00a8ff, #24d6ff); border-radius: 99px; }
+    .top-meta { display: flex; justify-content: space-between; align-items: center; }
     .series-badge {
-      padding: 7px 20px;
-      border-radius: 999px;
+      padding: 7px 20px; border-radius: 999px;
       background: linear-gradient(90deg, #0095e8, #00c2ff);
-      color: #fff;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      box-shadow: 0 6px 18px rgba(0, 168, 255, 0.35);
+      color: #fff; font-size: 16px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
     }
     #chapter-label {
-      padding: 7px 20px;
-      border-radius: 999px;
-      background: rgba(2, 24, 41, 0.65);
-      color: #e0f2fe;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      border: 1px solid rgba(255,255,255,0.18);
+      padding: 7px 20px; border-radius: 999px; background: rgba(2,24,41,0.72);
+      color: #e0f2fe; font-size: 16px; font-weight: 800; letter-spacing: 1.4px;
+      text-transform: uppercase; border: 1px solid rgba(255,255,255,0.2);
     }
 
-    /* Typography */
-    .kicker {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 10px;
-    }
-    .headline {
-      font-size: 58px;
-      font-weight: 900;
-      line-height: 1.08;
-      letter-spacing: -1px;
-      margin-bottom: 28px;
-    }
+    .kicker { font-size: 18px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; color: var(--cyan); margin-bottom: 10px; }
+    .headline { font-size: 54px; font-weight: 900; line-height: 1.08; letter-spacing: -1px; margin-bottom: 26px; }
     .headline span.hl { color: var(--cyan); }
     .scene.dark .headline span.hl { color: var(--cyan-glow); }
 
-    /* Widescreen Grid Layouts */
-    .split-2 {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 44px;
-      align-items: center;
-    }
-    .split-eq {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 42px;
-      align-items: center;
-    }
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
+    .split-2 { flex: 1; display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 44px; align-items: center; }
+    .stack { display: flex; flex-direction: column; gap: 18px; }
 
-    /* SaaS-style Cards */
     .ui-card {
-      border-radius: 26px;
-      padding: 24px 28px;
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      box-shadow: 0 18px 42px rgba(3, 27, 45, 0.14);
-      opacity: 0;
-      transform: translateY(20px);
+      border-radius: 24px; padding: 22px 26px; display: flex; align-items: center; gap: 18px;
+      box-shadow: 0 18px 42px rgba(3,27,45,0.14); opacity: 0; transform: translateY(20px);
     }
-    .scene.light .ui-card {
-      background: rgba(255, 255, 255, 0.94);
-      border: 2px solid rgba(255,255,255,0.9);
-      color: var(--ink);
-    }
-    .scene.dark .ui-card {
-      background: rgba(7, 40, 64, 0.82);
-      border: 2px solid rgba(0, 194, 255, 0.25);
-      color: #f8fafc;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
-    }
-    .ui-card.warn {
-      border-color: var(--amber) !important;
-      background: rgba(254, 243, 199, 0.96) !important;
-      color: #78350f !important;
-    }
-    .scene.dark .ui-card.warn {
-      background: rgba(120, 53, 15, 0.72) !important;
-      color: #fef3c7 !important;
-    }
-    .ui-card.danger {
-      border-color: var(--red) !important;
-    }
+    .scene.light .ui-card { background: rgba(255,255,255,0.95); border: 2px solid #fff; color: var(--ink); }
+    .scene.dark .ui-card { background: rgba(7,40,64,0.84); border: 2px solid rgba(0,194,255,0.28); color: #f8fafc; }
+    .ui-card.ok { border-color: var(--green) !important; }
+    .ui-card.danger { border-color: var(--red) !important; }
+    .ui-card.warn { border-color: var(--amber) !important; background: rgba(254,243,199,0.96) !important; color: #78350f !important; }
+    .scene.dark .ui-card.warn { background: rgba(120,53,15,0.78) !important; color: #fef3c7 !important; }
+
     .ui-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      font-weight: 900;
-      flex-shrink: 0;
-      color: #fff;
+      width: 54px; height: 54px; border-radius: 15px; display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 900; flex-shrink: 0; color: #fff;
     }
     .bg-cyan { background: linear-gradient(135deg, #0095e8, #00d2ff); }
     .bg-green { background: linear-gradient(135deg, #059669, #34d399); }
@@ -226,670 +103,366 @@
     .bg-amber { background: linear-gradient(135deg, #d97706, #fbbf24); }
     .bg-slate { background: linear-gradient(135deg, #334155, #64748b); }
 
-    .ui-title {
-      font-size: 24px;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-    .ui-sub {
-      font-size: 18px;
-      font-weight: 600;
-      opacity: 0.8;
-      margin-top: 4px;
-    }
+    .ui-title { font-size: 23px; font-weight: 800; line-height: 1.22; }
+    .ui-sub { font-size: 17px; font-weight: 600; opacity: 0.85; margin-top: 4px; line-height: 1.3; }
 
     .badge-right {
-      margin-left: auto;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 18px;
-      font-weight: 900;
-      white-space: nowrap;
+      margin-left: auto; padding: 8px 16px; border-radius: 999px; font-size: 16px; font-weight: 900; white-space: nowrap;
     }
-    .badge-red { background: rgba(239,68,68,0.16); color: #ef4444; border: 1.5px solid #ef4444; }
-    .badge-green { background: rgba(16,185,129,0.16); color: #10b981; border: 1.5px solid #10b981; }
-    .badge-cyan { background: rgba(0,168,255,0.16); color: #0095e8; border: 1.5px solid #00a8ff; }
-    .badge-amber { background: rgba(245,158,11,0.2); color: #d97706; border: 1.5px solid #f59e0b; }
+    .b-ok { background: rgba(16,185,129,0.16); color: #10b981; border: 1.5px solid #10b981; }
+    .b-red { background: rgba(239,68,68,0.16); color: #ef4444; border: 1.5px solid #ef4444; }
+    .b-cyan { background: rgba(0,168,255,0.16); color: #0095e8; border: 1.5px solid #00a8ff; }
+    .b-amber { background: rgba(245,158,11,0.2); color: #d97706; border: 1.5px solid #f59e0b; }
 
-    /* Character Cast Stage */
-    .cast-stage {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 26px;
-    }
-    .actor-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 210px;
-      opacity: 0;
-      transform: scale(0.8);
-    }
-    .actor-card.sm { width: 162px; }
+    .cast-stage { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 26px; }
+    .actor-card { display: flex; flex-direction: column; align-items: center; width: 196px; opacity: 0; transform: scale(0.8); }
+    .actor-card.sm { width: 166px; }
     .actor-halo {
-      width: 176px;
-      height: 176px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px;
-      position: relative;
-      box-shadow: 0 14px 34px rgba(0, 149, 232, 0.25);
+      width: 166px; height: 166px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      padding: 8px; box-shadow: 0 14px 34px rgba(0,149,232,0.25);
     }
-    .actor-card.sm .actor-halo { width: 132px; height: 132px; }
-    .scene.dark .actor-halo {
-      background: radial-gradient(circle, rgba(0, 194, 255, 0.28) 0%, rgba(0, 100, 160, 0.22) 100%);
-      border: 3px solid rgba(0, 210, 255, 0.55);
-    }
-    .scene.light .actor-halo {
-      background: radial-gradient(circle, #ffffff 0%, #c8e9ff 100%);
-      border: 3px solid #ffffff;
-    }
-    .actor-halo svg {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-    }
-    .actor-name {
-      margin-top: 10px;
-      font-size: 19px;
-      font-weight: 800;
-      text-align: center;
-      line-height: 1.18;
-    }
-    .actor-role {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--cyan);
-      text-align: center;
-      margin-top: 3px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-    }
+    .actor-card.sm .actor-halo { width: 138px; height: 138px; }
+    .scene.dark .actor-halo { background: radial-gradient(circle, rgba(0,194,255,0.28), rgba(0,100,160,0.22)); border: 3px solid rgba(0,210,255,0.55); }
+    .scene.light .actor-halo { background: radial-gradient(circle, #fff, #c8e9ff); border: 3px solid #fff; }
+    .actor-halo svg { width: 100%; height: 100%; border-radius: 50%; }
+    .actor-name { margin-top: 10px; font-size: 18px; font-weight: 800; text-align: center; }
+    .actor-role { font-size: 13px; font-weight: 700; color: var(--cyan); text-align: center; text-transform: uppercase; margin-top: 2px; }
     .scene.light .actor-role { color: #0284c7; }
 
-    /* Big Money Pill */
-    .money-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      padding: 18px 34px;
-      border-radius: 24px;
-      font-size: 46px;
-      font-weight: 900;
-      letter-spacing: -1px;
-      opacity: 0;
-      transform: scale(0.88);
-    }
-    .money-pill.red { background: #ef4444; color: #fff; box-shadow: 0 14px 36px rgba(239,68,68,0.35); }
-    .money-pill.cyan { background: linear-gradient(90deg, #0095e8, #00c6ff); color: #fff; box-shadow: 0 14px 36px rgba(0,168,255,0.35); }
-    .money-pill.amber { background: #f59e0b; color: #fff; box-shadow: 0 14px 36px rgba(245,158,11,0.35); }
-
-    /* Cast Preview Grid on Intro */
-    .cast-grid-12 {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 20px;
-      margin-top: 18px;
+    .art-pill-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .art-pill {
+      padding: 8px 18px; border-radius: 999px; font-size: 16px; font-weight: 900;
+      background: #0095e8; color: #fff; letter-spacing: 0.6px;
     }
 
-    /* Timeline Ribbon */
-    .timeline-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-top: 24px;
-      padding: 20px 26px;
-      border-radius: 24px;
-      background: rgba(255,255,255,0.1);
-      border: 1.5px solid rgba(255,255,255,0.18);
-    }
-    .tl-node {
-      text-align: center;
-      flex: 1;
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    .tl-date {
-      font-size: 16px;
-      font-weight: 900;
-      color: var(--cyan-glow);
-    }
-    .tl-txt {
-      font-size: 14px;
-      font-weight: 600;
-      color: #e2e8f0;
-      margin-top: 4px;
-    }
-
-    /* Dynamic Subtitles */
-    #sub-wrap {
-      z-index: 55;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 0 120px 30px;
-    }
+    #sub-wrap { z-index: 55; display: flex; align-items: flex-end; justify-content: center; padding: 0 120px 30px; }
     #sub-box {
-      max-width: 1520px;
-      padding: 14px 32px;
-      border-radius: 18px;
-      background: rgba(2, 20, 35, 0.88);
-      border: 1.5px solid rgba(0, 194, 255, 0.35);
-      color: #ffffff;
-      font-size: 28px;
-      font-weight: 700;
-      line-height: 1.3;
-      text-align: center;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
-      opacity: 0;
+      max-width: 1520px; padding: 14px 32px; border-radius: 18px;
+      background: rgba(2,20,35,0.88); border: 1.5px solid rgba(0,194,255,0.35);
+      color: #fff; font-size: 28px; font-weight: 700; line-height: 1.3; text-align: center; opacity: 0;
     }
   </style>
 </head>
 <body>
-  <div id="root" data-composition-id="main" data-start="0" data-duration="320" data-width="1920" data-height="1080">
-    <!-- Mixed Voiceover + Ambient Explainer Music -->
-    <audio id="voice-audio" class="clip" src="assets/voice.mp3" data-start="0" data-duration="320" data-track-index="1"></audio>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="340" data-width="1920" data-height="1080">
+    <audio id="voice-audio" class="clip" src="assets/voice.mp3" data-start="0" data-duration="340" data-track-index="1"></audio>
 
-    <!-- Persistent Top Header -->
-    <div id="top-bar" class="clip" data-start="0" data-duration="320" data-track-index="40">
+    <div id="top-bar" class="clip" data-start="0" data-duration="340" data-track-index="40">
       <div class="progress-track"><div id="progress-fill"></div></div>
       <div class="top-meta">
-        <div class="series-badge">PROCÉDURE PÉNALE · ÉPISODE 1</div>
-        <div id="chapter-label">01 · INTRODUCTION</div>
+        <div class="series-badge">PROCÉDURE PÉNALE · ÉPISODE 2</div>
+        <div id="chapter-label">INTRO · PROBLÈMES 2 À 10</div>
       </div>
     </div>
 
-    <!-- SCENE 1 : INTRO & 12 ACTORS -->
-    <div id="sc1_intro" class="clip scene dark" data-start="0" data-duration="320" data-track-index="2">
-      <div class="kicker">CAS PRATIQUE IVOIRIEN · MARCORY &amp; KOUMASSI</div>
-      <h1 class="headline">2 affaires. 12 acteurs. <span class="hl">14 pièges de procédure.</span></h1>
-      <div class="money-pill cyan" id="in-badge" style="font-size:26px; padding:12px 28px; align-self:flex-start; margin-bottom:14px;">
-        📅 18 nov. 2024 → 14 mars 2025 · Récit intégral
+    <!-- INTRO EP2 -->
+    <div id="e2_intro" class="clip scene dark" data-start="0" data-duration="340" data-track-index="2">
+      <div class="kicker">CORRIGÉ INTÉGRAL · VOLET ACCIDENT DE KOUMASSI</div>
+      <h1 class="headline">Problèmes <span class="hl">2 à 10</span> · Action civile &amp; juridiction pénale</h1>
+      <div class="art-pill-row">
+        <div class="art-pill">Art. 7 CPP</div>
+        <div class="art-pill">Art. 8 CPP</div>
+        <div class="art-pill">Art. 9 CPP</div>
+        <div class="art-pill">Art. 10 CPP</div>
+        <div class="art-pill">Art. 1384 al. 1er C. civ.</div>
       </div>
-      <div class="cast-grid-12" id="intro-cast"></div>
+      <div class="cast-stage" id="cast-e2i" style="margin-top:46px;"></div>
     </div>
 
-    <!-- SCENE 2 : MARCORY ABUS DE CONFIANCE -->
-    <div id="sc2_marcory" class="clip scene light" data-start="0" data-duration="320" data-track-index="3">
-      <div class="kicker">ACTE 1 · MARCORY ZONE 4, RUE DES FOREURS</div>
-      <h1 class="headline">Le détournement de <span class="hl">2 400 000 FCFA</span></h1>
+    <!-- P2 QUALITÉ -->
+    <div id="p2_qualite" class="clip scene light" data-start="0" data-duration="340" data-track-index="3">
+      <div class="kicker">PROBLÈME 2 · ART. 7 AL. 1ER CPP</div>
+      <h1 class="headline">Qualité pour agir : <span class="hl">préjudice personnel et direct</span></h1>
       <div class="split-2">
         <div class="stack">
-          <div class="ui-card" id="m-c1">
-            <div class="ui-icon bg-cyan">📅</div>
-            <div>
-              <div class="ui-title">Lundi 18 nov. 2024 · 17 h 45</div>
-              <div class="ui-sub">Clôture des caisses · Dépôt de matériaux (8 salariés)</div>
-            </div>
+          <div class="ui-card ok" id="p2-c1">
+            <div class="ui-icon bg-green">✓</div>
+            <div><div class="ui-title">M. Gnahoré Serge (fracture bras gauche)</div><div class="ui-sub">Atteinte corporelle directe · qualité établie</div></div>
+            <div class="badge-right b-ok">RECEVABLE</div>
           </div>
-          <div class="ui-card danger" id="m-c2">
-            <div class="ui-icon bg-red">💸</div>
-            <div>
-              <div class="ui-title">2 400 000 FCFA détournés</div>
-              <div class="ui-sub">Ventes au comptant de la semaine</div>
-            </div>
-            <div class="badge-right badge-red">ABUS DE CONFIANCE</div>
+          <div class="ui-card ok" id="p2-c2">
+            <div class="ui-icon bg-green">✓</div>
+            <div><div class="ui-title">Mme Touré Aïssata (boutique détruite)</div><div class="ui-sub">Préjudice patrimonial direct · qualité établie</div></div>
+            <div class="badge-right b-ok">RECEVABLE</div>
           </div>
-          <div class="ui-card" id="m-c3">
-            <div class="ui-icon bg-slate">💻</div>
-            <div>
-              <div class="ui-title">Ordinateur portable professionnel</div>
-              <div class="ui-sub">Falsification des brouillards de caisse</div>
-            </div>
-          </div>
-        </div>
-        <div class="cast-stage" id="cast-s2"></div>
-      </div>
-    </div>
-
-    <!-- SCENE 3 : PLAINTE & INACTION -->
-    <div id="sc3_plainte" class="clip scene dark" data-start="0" data-duration="320" data-track-index="4">
-      <div class="kicker">VOLET MARCORY · NOVEMBRE 2024 → JANVIER 2025</div>
-      <h1 class="headline">Une plainte bloquée <span class="hl">pendant 2 mois</span></h1>
-      <div class="split-2">
-        <div class="stack">
-          <div class="ui-card" id="p-c1">
-            <div class="ui-icon bg-cyan">1</div>
-            <div>
-              <div class="ui-title">19 nov. 2024 · Plainte simple</div>
-              <div class="ui-sub">Commissariat du 26e arrondissement (Marcory)</div>
-            </div>
-          </div>
-          <div class="ui-card" id="p-c2">
-            <div class="ui-icon bg-cyan">2</div>
-            <div>
-              <div class="ui-title">25 nov. 2024 · Transmission au parquet</div>
-              <div class="ui-sub">TPI d'Abidjan-Plateau</div>
-            </div>
-          </div>
-          <div class="ui-card warn" id="p-c3">
-            <div class="ui-icon bg-amber">⏳</div>
-            <div>
-              <div class="ui-title">Aucune suite apparente pendant 2 mois</div>
-              <div class="ui-sub">M. Kouassi peut-il déclencher seul les poursuites ?</div>
-            </div>
-            <div class="badge-right badge-amber">PIÈGE N°1</div>
-          </div>
-        </div>
-        <div class="cast-stage" id="cast-s3"></div>
-      </div>
-    </div>
-
-    <!-- SCENE 4 : KOUMASSI ACCIDENT -->
-    <div id="sc4_accident" class="clip scene light" data-start="0" data-duration="320" data-track-index="5">
-      <div class="kicker">ACTE 2 · 14 JANVIER 2025 À 08 H 30 · GRAND MARCHÉ DE KOUMASSI</div>
-      <h1 class="headline">L'embardée du <span class="hl">camion-benne</span></h1>
-      <div class="split-2">
-        <div class="stack">
-          <div class="ui-card" id="a-c1">
-            <div class="ui-icon bg-cyan">🚚</div>
-            <div>
-              <div class="ui-title">Ivoire-Béton SARL (Mme Bamba Mariam)</div>
-              <div class="ui-sub">Conduit par son chauffeur salarié M. Diallo Souleymane</div>
-            </div>
-          </div>
-          <div class="ui-card" id="a-c2">
-            <div class="ui-icon bg-green">🛡️</div>
-            <div>
-              <div class="ui-title">Assureur : Lagune Assurances SA</div>
-              <div class="ui-sub">Plafond contractuel de garantie par sinistre</div>
-            </div>
-            <div class="badge-right badge-green">5 000 000 FCFA</div>
-          </div>
-          <div class="ui-card danger" id="a-c3">
-            <div class="ui-icon bg-red">⚠️</div>
-            <div>
-              <div class="ui-title">Évite un nid-de-poule → Double impact</div>
-              <div class="ui-sub">Piéton fauché (M. Gnahoré Serge) + boutique détruite (Mme Touré)</div>
-            </div>
-          </div>
-        </div>
-        <div class="cast-stage" id="cast-s4"></div>
-      </div>
-    </div>
-
-    <!-- SCENE 5 : PRÉJUDICES & CUMUL -->
-    <div id="sc5_prejudices" class="clip scene dark" data-start="0" data-duration="320" data-track-index="6">
-      <div class="kicker">BILAN DES DOMMAGES &amp; NOUVELLES PARTIES</div>
-      <h1 class="headline">Total : <span class="hl">6 200 000 FCFA</span> vs plafond 5M</h1>
-      <div class="split-eq">
-        <div class="stack">
-          <div class="ui-card" id="pr-c1">
-            <div class="ui-icon bg-cyan">🏥</div>
-            <div>
-              <div class="ui-title">M. Gnahoré Serge (ITT 21 j · CHU Treichville)</div>
-              <div class="ui-sub">650k médicaux + 400k manque à gagner + 1,5M moral</div>
-            </div>
-            <div class="badge-right badge-cyan">2 550 000</div>
-          </div>
-          <div class="ui-card" id="pr-c2">
-            <div class="ui-icon bg-amber">🏪</div>
-            <div>
-              <div class="ui-title">Mme Touré Aïssata (électroménagers)</div>
-              <div class="ui-sub">Expertise contradictoire · dégâts matériels</div>
-            </div>
-            <div class="badge-right badge-amber">3 650 000</div>
-          </div>
-          <div class="ui-card danger" id="pr-c3">
-            <div class="ui-icon bg-red">⚡</div>
-            <div>
-              <div class="ui-title">Dépassement de plafond : +1 200 000 FCFA</div>
-              <div class="ui-sub">Cumul 6 200 000 FCFA &gt; garantie 5 000 000 FCFA</div>
-            </div>
-          </div>
-          <div class="ui-card" id="pr-c4">
-            <div class="ui-icon bg-slate">❓</div>
-            <div>
-              <div class="ui-title">Gnahoré Éric (500k) · Assoc. Routière (2019)</div>
-              <div class="ui-sub">Choc émotionnel à Bouaké &amp; intérêt collectif/individuel</div>
-            </div>
-          </div>
-        </div>
-        <div class="cast-stage" id="cast-s5"></div>
-      </div>
-    </div>
-
-    <!-- SCENE 6 : RENONCIATION & DOUBLE SAISINE -->
-    <div id="sc6_renonciation" class="clip scene light" data-start="0" data-duration="320" data-track-index="7">
-      <div class="kicker">22 JANVIER → 10 FÉVRIER 2025</div>
-      <h1 class="headline">Renonciation civile &amp; <span class="hl">courses de procédures</span></h1>
-      <div class="split-2">
-        <div class="stack">
-          <div class="ui-card warn" id="r-c1">
-            <div class="ui-icon bg-amber">💵</div>
-            <div>
-              <div class="ui-title">22 janv. · 300 000 FCFA en liquide</div>
-              <div class="ui-sub">Lettre « Renonciation définitive à toute action civile »</div>
-            </div>
-          </div>
-          <div class="ui-card" id="r-c2">
-            <div class="ui-icon bg-red">🛑</div>
-            <div>
-              <div class="ui-title">25 janv. · Exige l'arrêt de l'enquête pénale</div>
-              <div class="ui-sub">Lettre brandie devant l'OPJ</div>
-            </div>
-            <div class="badge-right badge-red">PIÈGE N°3</div>
-          </div>
-          <div class="ui-card" id="r-c3">
-            <div class="ui-icon bg-cyan">🏛️</div>
-            <div>
-              <div class="ui-title">5 fév. · Mme Touré saisit la chambre civile</div>
-              <div class="ui-sub">Demande : 3 650 000 FCFA contre Ivoire-Béton &amp; Diallo</div>
-            </div>
-          </div>
-          <div class="ui-card" id="r-c4">
-            <div class="ui-icon bg-slate">⚖️</div>
-            <div>
-              <div class="ui-title">10 fév. · Saisine du tribunal correctionnel</div>
-              <div class="ui-sub">Blessures involontaires seules (sans contravention boutique)</div>
-            </div>
-          </div>
-        </div>
-        <div class="cast-stage" id="cast-s6"></div>
-      </div>
-    </div>
-
-    <!-- SCENE 7 : AUDIENCE DU 26 FÉVRIER -->
-    <div id="sc7_audience" class="clip scene dark" data-start="0" data-duration="320" data-track-index="8">
-      <div class="kicker">PREMIÈRE AUDIENCE CORRECTIONNELLE · 26 FÉVRIER 2025</div>
-      <h1 class="headline">3 batailles <span class="hl">au tribunal</span></h1>
-      <div class="split-2">
-        <div class="stack">
-          <div class="ui-card" id="au-c1">
-            <div class="ui-icon bg-cyan">🔄</div>
-            <div>
-              <div class="ui-title">Mme Touré quitte le civil pour le pénal</div>
-              <div class="ui-sub">Aucun jugement au fond rendu · veut se constituer partie civile</div>
-            </div>
-            <div class="badge-right badge-cyan">ART. 10 CPP</div>
-          </div>
-          <div class="ui-card warn" id="au-c2">
-            <div class="ui-icon bg-amber">⚖️</div>
-            <div>
-              <div class="ui-title">Thèse de la défense de Diallo</div>
-              <div class="ui-sub">« Si relaxe pénale → zéro indemnité et zéro dépens »</div>
-            </div>
-            <div class="badge-right badge-amber">ART. 8 CPP</div>
-          </div>
-          <div class="ui-card danger" id="au-c3">
-            <div class="ui-icon bg-red">🛡️</div>
-            <div>
-              <div class="ui-title">Lagune Assurances SA non citée</div>
-              <div class="ui-sub">Envisage l'appel &amp; oppose le plafond de 5 000 000 FCFA</div>
-            </div>
-            <div class="badge-right badge-red">ART. 21 CPP</div>
-          </div>
-        </div>
-        <div class="cast-stage" id="cast-s7"></div>
-      </div>
-    </div>
-
-    <!-- SCENE 8 : TRANSACTION PÉNALE 12 MARS -->
-    <div id="sc8_transaction" class="clip scene light" data-start="0" data-duration="320" data-track-index="9">
-      <div class="kicker">RETOUR À MARCORY · 12 &amp; 14 MARS 2025</div>
-      <h1 class="headline">Une transaction pénale <span class="hl">criblée d'erreurs</span></h1>
-      <div class="split-2">
-        <div class="stack">
-          <div class="ui-card" id="tr-c1">
-            <div class="ui-icon bg-cyan">📝</div>
-            <div>
-              <div class="ui-title">12 mars · Amende transactionnelle : 1 500 000 FCFA</div>
-              <div class="ui-sub">M. Yéo Lacina assisté de Me Konan David</div>
-            </div>
-          </div>
-          <div class="ui-card danger" id="tr-c2">
+          <div class="ui-card danger" id="p2-c3">
             <div class="ui-icon bg-red">✕</div>
-            <div>
-              <div class="ui-title">Victime (M. Kouassi) non avisée</div>
-              <div class="ui-sub">Observations préalables &amp; accord civil absents</div>
-            </div>
-          </div>
-          <div class="ui-card danger" id="tr-c3">
-            <div class="ui-icon bg-red">📱</div>
-            <div>
-              <div class="ui-title">Aucune saisie effectuée</div>
-              <div class="ui-sub">PC portable + 850 000 FCFA Mobile Money laissés à Yéo</div>
-            </div>
-          </div>
-          <div class="ui-card warn" id="tr-c4">
-            <div class="ui-icon bg-amber">⛔</div>
-            <div>
-              <div class="ui-title">PV non homologué · Appel demandé le 14 mars</div>
-              <div class="ui-sub">Hors registre · sans formule exécutoire · recours ?</div>
-            </div>
+            <div><div class="ui-title">M. Gnahoré Éric (Bouaké · 500 000 FCFA)</div><div class="ui-sub">« Choc émotionnel à distance » non établi · frère autonome</div></div>
+            <div class="badge-right b-red">IRRECEVABLE</div>
           </div>
         </div>
-        <div class="cast-stage" id="cast-s8"></div>
+        <div class="cast-stage" id="cast-p2"></div>
       </div>
     </div>
 
-    <!-- SCENE 9 : OUTRO -->
-    <div id="sc9_outro" class="clip scene dark" data-start="0" data-duration="320" data-track-index="10">
-      <div class="kicker">FIN DE L'ÉPISODE 1 · TOUT EST EN PLACE</div>
-      <h1 class="headline">La suite : <span class="hl">les 14 solutions juridiques</span></h1>
-      <div class="split-eq" style="align-items:stretch;">
-        <div class="ui-card" id="ou-ep2" style="flex-direction:column; align-items:flex-start; justify-content:center; padding:42px;">
-          <div class="ui-icon bg-cyan" style="margin-bottom:16px;">2</div>
-          <div class="ui-title" style="font-size:32px;">Épisode 2 · Accident &amp; Action civile</div>
-          <div class="ui-sub" style="font-size:22px; margin-top:10px;">Problèmes 2 à 10 · art. 7, 8, 9 &amp; 10 CPP · art. 1384 C. civ.</div>
+    <!-- P3 RENONCIATION -->
+    <div id="p3_renonciation" class="clip scene dark" data-start="0" data-duration="340" data-track-index="4">
+      <div class="kicker">PROBLÈME 3 · ART. 7 AL. 2 CPP (RENVOI ART. 11 AL. 4)</div>
+      <h1 class="headline">La renonciation civile <span class="hl">n'arrête pas le pénal</span></h1>
+      <div class="split-2">
+        <div class="stack">
+          <div class="ui-card warn" id="p3-c1">
+            <div class="ui-icon bg-amber">💵</div>
+            <div><div class="ui-title">Lettre contre 300 000 FCFA en liquide</div><div class="ui-sub">« Renonciation définitive à toute action civile »</div></div>
+          </div>
+          <div class="ui-card danger" id="p3-c2">
+            <div class="ui-icon bg-red">⚖️</div>
+            <div><div class="ui-title">Règle : art. 7 al. 2 CPP</div><div class="ui-sub">Ne peut ni arrêter ni suspendre l'action publique (pas de plainte préalable requise)</div></div>
+            <div class="badge-right b-red">SANS EFFET</div>
+          </div>
+          <div class="ui-card ok" id="p3-c3">
+            <div class="ui-icon bg-green">→</div>
+            <div><div class="ui-title">L'OPJ ne pouvait pas clore la procédure</div><div class="ui-sub">Le procureur conserve l'entier pouvoir de poursuivre</div></div>
+          </div>
         </div>
-        <div class="ui-card" id="ou-ep3" style="flex-direction:column; align-items:flex-start; justify-content:center; padding:42px;">
-          <div class="ui-icon bg-green" style="margin-bottom:16px;">3</div>
-          <div class="ui-title" style="font-size:32px;">Épisode 3 · Transaction &amp; Assureur</div>
-          <div class="ui-sub" style="font-size:22px; margin-top:10px;">Problèmes 1, 11 à 14 · art. 6, 14–17 &amp; 21 CPP · art. 467 C. pén.</div>
-        </div>
-      </div>
-      <div class="timeline-row">
-        <div class="tl-node"><div class="tl-date">18 nov.</div><div class="tl-txt">2,4M détournés</div></div>
-        <div class="tl-node"><div class="tl-date">19–25 nov.</div><div class="tl-txt">Plainte &amp; parquet</div></div>
-        <div class="tl-node"><div class="tl-date">14 janv.</div><div class="tl-txt">Accident Koumassi</div></div>
-        <div class="tl-node"><div class="tl-date">22–25 janv.</div><div class="tl-txt">Lettre 300k</div></div>
-        <div class="tl-node"><div class="tl-date">5–10 fév.</div><div class="tl-txt">Civil vs Pénal</div></div>
-        <div class="tl-node"><div class="tl-date">26 fév.</div><div class="tl-txt">Audience</div></div>
-        <div class="tl-node"><div class="tl-date">12–14 mars</div><div class="tl-txt">Transaction</div></div>
+        <div class="cast-stage" id="cast-p3"></div>
       </div>
     </div>
 
-    <!-- Liquid Wave Transition -->
-    <div id="wave-transition" class="clip" data-start="0" data-duration="320" data-track-index="60"></div>
+    <!-- P4 CUMUL -->
+    <div id="p4_cumul" class="clip scene light" data-start="0" data-duration="340" data-track-index="5">
+      <div class="kicker">PROBLÈME 4 · ART. 8 AL. 1 &amp; 2 CPP (ART. 428–431)</div>
+      <h1 class="headline">Cumul intégral : <span class="hl">2 550 000 FCFA</span></h1>
+      <div class="split-2">
+        <div class="stack">
+          <div class="ui-card ok" id="p4-c1">
+            <div class="ui-icon bg-cyan">1</div>
+            <div><div class="ui-title">Frais médicaux (corporel)</div><div class="ui-sub">CHU de Treichville · ITT 21 jours</div></div>
+            <div class="badge-right b-cyan">650 000 FCFA</div>
+          </div>
+          <div class="ui-card ok" id="p4-c2">
+            <div class="ui-icon bg-cyan">2</div>
+            <div><div class="ui-title">Manque à gagner (économique)</div><div class="ui-sub">Conséquence directe de l'incapacité</div></div>
+            <div class="badge-right b-cyan">400 000 FCFA</div>
+          </div>
+          <div class="ui-card ok" id="p4-c3">
+            <div class="ui-icon bg-green">3</div>
+            <div><div class="ui-title">Préjudice moral</div><div class="ui-sub">Recevable jusqu'au prononcé / mise en délibéré</div></div>
+            <div class="badge-right b-ok">1 500 000 FCFA</div>
+          </div>
+        </div>
+        <div class="cast-stage" id="cast-p4"></div>
+      </div>
+    </div>
 
-    <!-- Dynamic Bottom Subtitles -->
-    <div id="sub-wrap" class="clip" data-start="0" data-duration="320" data-track-index="55">
+    <!-- P5 MATÉRIEL -->
+    <div id="p5_materiel" class="clip scene dark" data-start="0" data-duration="340" data-track-index="6">
+      <div class="kicker">PROBLÈME 5 · ART. 8 AL. 4 CPP</div>
+      <h1 class="headline">Préjudice matériel <span class="hl">sans contravention connexe</span></h1>
+      <div class="split-2">
+        <div class="stack">
+          <div class="ui-card warn" id="p5-c1">
+            <div class="ui-icon bg-amber">⚠️</div>
+            <div><div class="ui-title">Omission du parquet</div><div class="ui-sub">Aucune contravention connexe visée pour la boutique</div></div>
+          </div>
+          <div class="ui-card ok" id="p5-c2">
+            <div class="ui-icon bg-green">✓</div>
+            <div><div class="ui-title">Règle expresse : art. 8 al. 4 CPP</div><div class="ui-sub">Même fait d'embardée → réparation matérielle possible au pénal</div></div>
+            <div class="badge-right b-ok">3 650 000 FCFA</div>
+          </div>
+        </div>
+        <div class="cast-stage" id="cast-p5"></div>
+      </div>
+    </div>
+
+    <!-- P6 ASSOCIATION -->
+    <div id="p6_assoc" class="clip scene light" data-start="0" data-duration="340" data-track-index="7">
+      <div class="kicker">PROBLÈME 6 · ART. 8 AL. 3 CPP</div>
+      <h1 class="headline">Association <span class="hl">Sécurité Routière Abidjan-Sud</span></h1>
+      <div class="split-2">
+        <div class="stack">
+          <div class="ui-card ok" id="p6-c1">
+            <div class="ui-icon bg-green">✓</div>
+            <div><div class="ui-title">Intérêt collectif : RECEVABLE</div><div class="ui-sub">Déclarée légalement depuis mars 2019 · conforme aux statuts</div></div>
+          </div>
+          <div class="ui-card warn" id="p6-c2">
+            <div class="ui-icon bg-amber">📝</div>
+            <div><div class="ui-title">Intérêt individuel : SOUS CONDITIONS</div><div class="ui-sub">Mandat / accord exprès de la victime exigé</div></div>
+          </div>
+        </div>
+        <div class="cast-stage" id="cast-p6"></div>
+      </div>
+    </div>
+
+    <!-- P7 & P8 RELAXE -->
+    <div id="p7_p8_relaxe" class="clip scene dark" data-start="0" data-duration="340" data-track-index="8">
+      <div class="kicker">PROBLÈMES 7 &amp; 8 · ART. 8 AL. 5 À 7 CPP · ART. 1384 AL. 1ER C. CIV.</div>
+      <h1 class="headline">Relaxe pénale ≠ <span class="hl">zéro indemnisation</span></h1>
+      <div class="split-2">
+        <div class="stack">
+          <div class="ui-card ok" id="p7-c1">
+            <div class="ui-icon bg-cyan">7</div>
+            <div><div class="ui-title">Art. 8 al. 6 CPP · Dérogation expresse</div><div class="ui-sub">Blessures involontaires : le juge répressif reste compétent même après relaxe</div></div>
+          </div>
+          <div class="ui-card ok" id="p7-c2">
+            <div class="ui-icon bg-green">🚚</div>
+            <div><div class="ui-title">Responsabilité du fait des choses (art. 1384 al. 1er)</div><div class="ui-sub">Gardien juridique du camion : Ivoire-Béton SARL</div></div>
+          </div>
+          <div class="ui-card warn" id="p8-c1">
+            <div class="ui-icon bg-amber">8</div>
+            <div><div class="ui-title">Art. 8 al. 7 CPP · Frais et dépens</div><div class="ui-sub">Supportés par la partie civilement condamnée (sauf dispense spécialement motivée)</div></div>
+          </div>
+        </div>
+        <div class="cast-stage" id="cast-p7"></div>
+      </div>
+    </div>
+
+    <!-- P9 SURSIS -->
+    <div id="p9_sursis" class="clip scene light" data-start="0" data-duration="340" data-track-index="9">
+      <div class="kicker">PROBLÈME 9 · ART. 9 AL. 1 &amp; 2 CPP</div>
+      <h1 class="headline">Le criminel tient <span class="hl">le civil en l'état</span></h1>
+      <div class="split-2">
+        <div class="stack">
+          <div class="ui-card" id="p9-c1">
+            <div class="ui-icon bg-cyan">📅</div>
+            <div><div class="ui-title">5 fév. (Civil) → 10 fév. (Correctionnel)</div><div class="ui-sub">L'action publique est désormais mise en mouvement</div></div>
+          </div>
+          <div class="ui-card ok" id="p9-c2">
+            <div class="ui-icon bg-green">⏸️</div>
+            <div><div class="ui-title">Sursis à statuer OBLIGATOIRE (ordre public)</div><div class="ui-sub">Jusqu'à décision définitive sur l'action publique</div></div>
+          </div>
+          <div class="ui-card danger" id="p9-c3">
+            <div class="ui-icon bg-red">⚠️</div>
+            <div><div class="ui-title">Sanction si violation</div><div class="ui-sub">Annulation ou infirmation du jugement civil</div></div>
+            <div class="badge-right b-red">ORDRE PUBLIC</div>
+          </div>
+        </div>
+        <div class="cast-stage" id="cast-p9"></div>
+      </div>
+    </div>
+
+    <!-- P10 ELECTA UNA VIA -->
+    <div id="p10_electa" class="clip scene dark" data-start="0" data-duration="340" data-track-index="10">
+      <div class="kicker">PROBLÈME 10 · ART. 10 AL. 1 &amp; 2 CPP</div>
+      <h1 class="headline">Quitter le civil : <span class="hl">exception recevable</span></h1>
+      <div class="split-2">
+        <div class="stack">
+          <div class="ui-card danger" id="p10-c1">
+            <div class="ui-icon bg-red">✕</div>
+            <div><div class="ui-title">Principe : electa una via (art. 10 al. 1er)</div><div class="ui-sub">En principe interdit de passer du civil au pénal</div></div>
+          </div>
+          <div class="ui-card ok" id="p10-c2">
+            <div class="ui-icon bg-green">1</div>
+            <div><div class="ui-title">Exception · Condition 1 remplie</div><div class="ui-sub">Poursuite initiée par le seul ministère public (10 fév. 2025)</div></div>
+          </div>
+          <div class="ui-card ok" id="p10-c3">
+            <div class="ui-icon bg-green">2</div>
+            <div><div class="ui-title">Exception · Condition 2 remplie</div><div class="ui-sub">Aucun jugement sur le fond rendu au civil</div></div>
+            <div class="badge-right b-ok">RECEVABLE</div>
+          </div>
+        </div>
+        <div class="cast-stage" id="cast-p10"></div>
+      </div>
+    </div>
+
+    <div id="wave-transition" class="clip" data-start="0" data-duration="340" data-track-index="60"></div>
+    <div id="sub-wrap" class="clip" data-start="0" data-duration="340" data-track-index="55">
       <div id="sub-box"></div>
     </div>
   </div>
 
   <script>
     (function () {
-      // --- 12 Clean Flat-Design SVG Avatars ---
       const ACTORS = {
-        kouassi: { name: "M. Kouassi", role: "Victime · Marcory", skin: "#8d5524", shirt: "#eab308", hair: "#1e293b", acc: "glasses" },
-        yeo: { name: "M. Yéo Lacina", role: "Chef-gérant · 34 ans", skin: "#6d4226", shirt: "#1e293b", hair: "#0f172a", acc: "laptop" },
         opj: { name: "OPJ · 26e Arr.", role: "Police judiciaire", skin: "#7c4a2d", shirt: "#1d4ed8", hair: "#0f172a", acc: "cap" },
         procureur: { name: "Procureur", role: "Parquet Plateau", skin: "#5c3820", shirt: "#0f172a", hair: "#0f172a", acc: "robe" },
-        konan: { name: "Me Konan", role: "Avocat de Yéo", skin: "#8d5524", shirt: "#334155", hair: "#0f172a", acc: "robe" },
         diallo: { name: "M. Diallo", role: "Chauffeur salarié", skin: "#6b3e26", shirt: "#f97316", hair: "#0f172a", acc: "cap_orange" },
         bamba: { name: "Mme Bamba", role: "Ivoire-Béton SARL", skin: "#7c4a2d", shirt: "#9f1239", hair: "#0f172a", acc: "scarf" },
-        serge: { name: "M. Gnahoré S.", role: "Piéton · 41 ans", skin: "#8d5524", shirt: "#059669", hair: "#0f172a", acc: "sling" },
+        serge: { name: "M. Gnahoré S.", role: "Victime directe", skin: "#8d5524", shirt: "#059669", hair: "#0f172a", acc: "sling" },
         eric: { name: "M. Gnahoré É.", role: "Frère · Bouaké", skin: "#8d5524", shirt: "#7c3aed", hair: "#0f172a", acc: "none" },
         toure: { name: "Mme Touré", role: "Commerçante", skin: "#7c4a2d", shirt: "#ea580c", hair: "#0f172a", acc: "headwrap" },
-        lagune: { name: "Lagune Assur.", role: "Plafond 5M FCFA", badge: "🛡️", bg: "#0284c7" },
-        assoc: { name: "Sécurité Rout.", role: "Assoc. · Mars 2019", badge: "🚦", bg: "#10b981" }
+        assoc: { name: "Sécurité Rout.", role: "Assoc. · 2019", badge: "🚦", bg: "#10b981" }
       };
 
       function avatarSVG(key) {
         const a = ACTORS[key];
-        if (a.badge) {
-          return `<svg viewBox="0 0 120 120">
-            <rect width="120" height="120" rx="60" fill="${a.bg}"/>
-            <text x="60" y="72" font-size="48" text-anchor="middle">${a.badge}</text>
-          </svg>`;
-        }
+        if (a.badge) return `<svg viewBox="0 0 120 120"><rect width="120" height="120" rx="60" fill="${a.bg}"/><text x="60" y="72" font-size="48" text-anchor="middle">${a.badge}</text></svg>`;
         let extra = "";
         if (a.acc === "robe") extra = `<polygon points="50,82 70,82 60,99" fill="#ffffff"/>`;
-        if (a.acc === "glasses") extra = `<circle cx="51" cy="50" r="6" fill="none" stroke="#0f172a" stroke-width="2.5"/><circle cx="69" cy="50" r="6" fill="none" stroke="#0f172a" stroke-width="2.5"/><line x1="57" y1="50" x2="63" y2="50" stroke="#0f172a" stroke-width="2.5"/>`;
         if (a.acc === "cap") extra = `<path d="M36 42 Q60 22 84 42 Z" fill="#1e3a8a"/><rect x="34" y="40" width="52" height="6" rx="3" fill="#0f172a"/>`;
         if (a.acc === "cap_orange") extra = `<path d="M36 42 Q60 24 84 42 Z" fill="#ea580c"/><rect x="34" y="40" width="52" height="6" rx="3" fill="#9a3412"/>`;
         if (a.acc === "headwrap") extra = `<path d="M36 42 Q60 16 84 42 Q60 34 36 42 Z" fill="#fbbf24"/>`;
         if (a.acc === "sling") extra = `<path d="M38 96 L82 88 L82 108 L38 112 Z" fill="#e2e8f0"/>`;
-        if (a.acc === "laptop") extra = `<rect x="38" y="94" width="44" height="22" rx="4" fill="#94a3b8"/>`;
         if (a.acc === "scarf") extra = `<circle cx="60" cy="84" r="10" fill="#fda4af"/>`;
-
-        return `<svg viewBox="0 0 120 120">
-          <rect width="120" height="120" rx="60" fill="#0f3451"/>
-          <path d="M22 120 Q60 72 98 120 Z" fill="${a.shirt}"/>
-          <rect x="53" y="68" width="14" height="18" rx="6" fill="${a.skin}"/>
-          <circle cx="60" cy="49" r="21" fill="${a.skin}"/>
-          <path d="M39 47 Q60 22 81 47 Q72 34 60 34 Q48 34 39 47 Z" fill="${a.hair}"/>
-          <circle cx="52" cy="50" r="2.6" fill="#0f172a"/>
-          <circle cx="68" cy="50" r="2.6" fill="#0f172a"/>
-          <path d="M53 59 Q60 64 67 59" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
-          ${extra}
-        </svg>`;
+        return `<svg viewBox="0 0 120 120"><rect width="120" height="120" rx="60" fill="#0f3451"/><path d="M22 120 Q60 72 98 120 Z" fill="${a.shirt}"/><rect x="53" y="68" width="14" height="18" rx="6" fill="${a.skin}"/><circle cx="60" cy="49" r="21" fill="${a.skin}"/><path d="M39 47 Q60 22 81 47 Q72 34 60 34 Q48 34 39 47 Z" fill="${a.hair}"/><circle cx="52" cy="50" r="2.6" fill="#0f172a"/><circle cx="68" cy="50" r="2.6" fill="#0f172a"/><path d="M53 59 Q60 64 67 59" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>${extra}</svg>`;
       }
 
-      function renderCast(containerId, keys, small) {
-        const host = document.getElementById(containerId);
-        if (!host) return;
-        host.innerHTML = keys.map((k) => {
+      function renderCast(id, keys, sm) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = keys.map((k) => {
           const a = ACTORS[k];
-          return `<div class="actor-card ${small ? "sm" : ""}" data-actor="${k}">
-            <div class="actor-halo">${avatarSVG(k)}</div>
-            <div class="actor-name">${a.name}</div>
-            <div class="actor-role">${a.role}</div>
-          </div>`;
+          return `<div class="actor-card ${sm ? "sm" : ""}"><div class="actor-halo">${avatarSVG(k)}</div><div class="actor-name">${a.name}</div><div class="actor-role">${a.role}</div></div>`;
         }).join("");
       }
 
-      renderCast("intro-cast", Object.keys(ACTORS), true);
-      renderCast("cast-s2", ["kouassi", "yeo"], false);
-      renderCast("cast-s3", ["kouassi", "opj", "procureur"], true);
-      renderCast("cast-s4", ["diallo", "bamba", "lagune", "serge", "toure"], true);
-      renderCast("cast-s5", ["serge", "toure", "eric", "assoc"], true);
-      renderCast("cast-s6", ["diallo", "serge", "opj", "toure", "procureur"], true);
-      renderCast("cast-s7", ["toure", "diallo", "procureur", "lagune"], true);
-      renderCast("cast-s8", ["procureur", "yeo", "konan", "kouassi"], true);
+      renderCast("cast-e2i", ["serge", "toure", "eric", "assoc", "diallo", "bamba"], true);
+      renderCast("cast-p2", ["serge", "toure", "eric"], true);
+      renderCast("cast-p3", ["diallo", "serge", "opj", "procureur"], true);
+      renderCast("cast-p4", ["serge"], false);
+      renderCast("cast-p5", ["toure", "procureur"], false);
+      renderCast("cast-p6", ["assoc", "serge", "toure"], true);
+      renderCast("cast-p7", ["diallo", "bamba", "serge", "toure"], true);
+      renderCast("cast-p9", ["toure", "procureur"], false);
+      renderCast("cast-p10", ["toure", "procureur"], false);
 
-      // --- GSAP Timeline ---
-      const T = window.TIMINGS || {
-        totalDuration: 230,
-        scenes: {
-          sc1_intro: { start: 0, end: 22, title: "01 · INTRODUCTION" },
-          sc2_marcory: { start: 22.5, end: 48, title: "02 · MARCORY" },
-          sc3_plainte: { start: 48.5, end: 74, title: "03 · PLAINTE" },
-          sc4_accident: { start: 74.5, end: 108, title: "04 · KOUMASSI" },
-          sc5_prejudices: { start: 108.5, end: 142, title: "05 · PRÉJUDICES" },
-          sc6_renonciation: { start: 142.5, end: 170, title: "06 · RENONCIATION" },
-          sc7_audience: { start: 170.5, end: 196, title: "07 · AUDIENCE" },
-          sc8_transaction: { start: 196.5, end: 220, title: "08 · TRANSACTION" },
-          sc9_outro: { start: 220.5, end: 230, title: "09 · SUITE" }
-        },
-        subtitles: [],
-        cues: {}
-      };
-
-      const total = T.totalDuration || 230;
+      const T = window.TIMINGS || { totalDuration: 240, scenes: {}, subtitles: [], cues: {} };
+      const total = T.totalDuration || 240;
       const S = T.scenes;
       const C = T.cues || {};
       const cue = (id, fb) => (typeof C[id] === "number" ? C[id] : fb);
-
       const tl = gsap.timeline({ paused: true });
       tl.to("#progress-fill", { width: "100%", duration: total, ease: "none" }, 0);
 
-      function showScene(id, sceneObj, keepAtEnd) {
-        const st = sceneObj.start;
-        const en = sceneObj.end;
-        // Liquid cyan wave wipe on scene changes (skip very first scene)
+      function showScene(id, obj, keep) {
+        if (!obj) return;
+        const st = obj.start, en = obj.end;
         if (st > 0.5) {
-          tl.fromTo("#wave-transition",
-            { y: 1080, opacity: 1 },
-            { y: -1080, opacity: 1, duration: 0.65, ease: "power2.inOut" },
-            Math.max(0, st - 0.35)
-          );
-          tl.set("#wave-transition", { opacity: 0 }, st + 0.35);
+          tl.fromTo("#wave-transition", { y: 1080, opacity: 1 }, { y: -1080, opacity: 1, duration: 0.6, ease: "power2.inOut" }, Math.max(0, st - 0.32));
+          tl.set("#wave-transition", { opacity: 0 }, st + 0.32);
         }
         tl.set(id, { autoAlpha: 1 }, st);
-        tl.call(() => {
-          const el = document.getElementById("chapter-label");
-          if (el) el.textContent = sceneObj.title;
-        }, [], st);
-        if (!keepAtEnd) {
-          tl.set(id, { autoAlpha: 0 }, en + 0.05);
-        }
+        tl.call(() => { const el = document.getElementById("chapter-label"); if (el) el.textContent = obj.title; }, [], st);
+        if (!keep) tl.set(id, { autoAlpha: 0 }, en + 0.05);
       }
+      const pop = (sel, at) => tl.to(sel, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, at);
+      const popCast = (sel, at, st) => tl.to(`${sel} .actor-card`, { opacity: 1, scale: 1, duration: 0.35, stagger: st || 0.16, ease: "back.out(1.6)" }, at);
 
-      const popCard = (sel, at) => tl.to(sel, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, at);
-      const popCast = (sel, at, stag) => tl.to(`${sel} .actor-card`, { opacity: 1, scale: 1, duration: 0.35, stagger: stag || 0.14, ease: "back.out(1.6)" }, at);
+      showScene("#e2_intro", S.e2_intro, false);
+      popCast("#cast-e2i", (S.e2_intro?.start || 0) + 1.0, 0.12);
 
-      // SC1 INTRO
-      showScene("#sc1_intro", S.sc1_intro, false);
-      tl.to("#in-badge", { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)" }, S.sc1_intro.start + 0.6);
-      popCast("#intro-cast", S.sc1_intro.start + 1.2, 0.09);
+      showScene("#p2_qualite", S.p2_qualite, false);
+      pop("#p2-c1", cue("p2_ok", 16)); pop("#p2-c2", cue("p2_ok", 16) + 1.4); pop("#p2-c3", cue("p2_no", 22));
+      popCast("#cast-p2", (S.p2_qualite?.start || 12) + 1.2, 0.3);
 
-      // SC2 MARCORY
-      showScene("#sc2_marcory", S.sc2_marcory, false);
-      popCard("#m-c1", S.sc2_marcory.start + 0.8);
-      popCast("#cast-s2", cue("m_yeo", S.sc2_marcory.start + 4), 0.35);
-      popCard("#m-c2", cue("m_amount", S.sc2_marcory.start + 8));
-      popCard("#m-c3", cue("m_pc", S.sc2_marcory.start + 12));
+      showScene("#p3_renonciation", S.p3_renonciation, false);
+      pop("#p3-c1", (S.p3_renonciation?.start || 30) + 1.2); pop("#p3-c2", cue("p3_non", 35)); pop("#p3-c3", cue("p3_opj", 42));
+      popCast("#cast-p3", (S.p3_renonciation?.start || 30) + 1.8, 0.28);
 
-      // SC3 PLAINTE
-      showScene("#sc3_plainte", S.sc3_plainte, false);
-      popCard("#p-c1", cue("p_comm", S.sc3_plainte.start + 1.5));
-      popCard("#p-c2", cue("p_parquet", S.sc3_plainte.start + 6));
-      popCard("#p-c3", cue("p_2mois", S.sc3_plainte.start + 11));
-      popCast("#cast-s3", S.sc3_plainte.start + 2.0, 0.35);
+      showScene("#p4_cumul", S.p4_cumul, false);
+      pop("#p4-c1", cue("p4_sum", 55)); pop("#p4-c2", cue("p4_sum", 55) + 1.8); pop("#p4-c3", cue("p4_sum", 55) + 3.6);
+      popCast("#cast-p4", (S.p4_cumul?.start || 50) + 1.2);
 
-      // SC4 ACCIDENT
-      showScene("#sc4_accident", S.sc4_accident, false);
-      popCard("#a-c1", cue("a_camion", S.sc4_accident.start + 2));
-      popCard("#a-c2", cue("a_lagune", S.sc4_accident.start + 7));
-      popCard("#a-c3", cue("a_victimes", S.sc4_accident.start + 13));
-      popCast("#cast-s4", S.sc4_accident.start + 2.5, 0.25);
+      showScene("#p5_materiel", S.p5_materiel, false);
+      pop("#p5-c1", (S.p5_materiel?.start || 75) + 1.4); pop("#p5-c2", cue("p5_no", 80));
+      popCast("#cast-p5", (S.p5_materiel?.start || 75) + 1.8, 0.3);
 
-      // SC5 PREJUDICES
-      showScene("#sc5_prejudices", S.sc5_prejudices, false);
-      popCard("#pr-c1", cue("pr_serge", S.sc5_prejudices.start + 1.5));
-      popCard("#pr-c2", cue("pr_toure", S.sc5_prejudices.start + 7));
-      popCard("#pr-c3", cue("pr_total", S.sc5_prejudices.start + 12));
-      popCard("#pr-c4", cue("pr_eric", S.sc5_prejudices.start + 17));
-      popCast("#cast-s5", S.sc5_prejudices.start + 2.0, 0.3);
+      showScene("#p6_assoc", S.p6_assoc, false);
+      pop("#p6-c1", cue("p6_ok", 102)); pop("#p6-c2", cue("p6_cond", 108));
+      popCast("#cast-p6", (S.p6_assoc?.start || 95) + 1.2, 0.28);
 
-      // SC6 RENONCIATION
-      showScene("#sc6_renonciation", S.sc6_renonciation, false);
-      popCard("#r-c1", cue("r_300k", S.sc6_renonciation.start + 2));
-      popCard("#r-c2", cue("r_opj", S.sc6_renonciation.start + 7));
-      popCard("#r-c3", cue("r_civil", S.sc6_renonciation.start + 13));
-      popCard("#r-c4", cue("r_corr", S.sc6_renonciation.start + 18));
-      popCast("#cast-s6", S.sc6_renonciation.start + 1.5, 0.25);
+      showScene("#p7_p8_relaxe", S.p7_p8_relaxe, false);
+      pop("#p7-c1", cue("p7_rule", 125)); pop("#p7-c2", cue("p7_sarl", 132)); pop("#p8-c1", cue("p8_depens", 140));
+      popCast("#cast-p7", (S.p7_p8_relaxe?.start || 120) + 1.5, 0.28);
 
-      // SC7 AUDIENCE
-      showScene("#sc7_audience", S.sc7_audience, false);
-      popCard("#au-c1", cue("au_toure", S.sc7_audience.start + 2.5));
-      popCard("#au-c2", cue("au_relaxe", S.sc7_audience.start + 8));
-      popCard("#au-c3", cue("au_lagune", S.sc7_audience.start + 14));
-      popCast("#cast-s7", S.sc7_audience.start + 1.8, 0.3);
+      showScene("#p9_sursis", S.p9_sursis, false);
+      pop("#p9-c1", (S.p9_sursis?.start || 155) + 1.2); pop("#p9-c2", cue("p9_rule", 162)); pop("#p9-c3", cue("p9_sanc", 168));
+      popCast("#cast-p9", (S.p9_sursis?.start || 155) + 1.5, 0.3);
 
-      // SC8 TRANSACTION
-      showScene("#sc8_transaction", S.sc8_transaction, false);
-      popCard("#tr-c1", cue("tr_1m5", S.sc8_transaction.start + 2));
-      popCard("#tr-c2", cue("tr_omit", S.sc8_transaction.start + 7));
-      popCard("#tr-c3", cue("tr_saisie", S.sc8_transaction.start + 12));
-      popCard("#tr-c4", cue("tr_pv", S.sc8_transaction.start + 17));
-      popCast("#cast-s8", S.sc8_transaction.start + 1.5, 0.3);
+      showScene("#p10_electa", S.p10_electa, true);
+      pop("#p10-c1", cue("p10_princ", 185)); pop("#p10-c2", cue("p10_c1", 191)); pop("#p10-c3", cue("p10_c2", 197));
+      popCast("#cast-p10", (S.p10_electa?.start || 180) + 1.5, 0.3);
 
-      // SC9 OUTRO (stays visible till the end!)
-      showScene("#sc9_outro", S.sc9_outro, true);
-      popCard("#ou-ep2", S.sc9_outro.start + 0.8);
-      popCard("#ou-ep3", S.sc9_outro.start + 1.6);
-      tl.to(".tl-node", { opacity: 1, y: 0, duration: 0.3, stagger: 0.14, ease: "power2.out" }, S.sc9_outro.start + 2.2);
-
-      // Dynamic Subtitles
       const subBox = document.getElementById("sub-box");
       if (Array.isArray(T.subtitles)) {
         T.subtitles.forEach((sub) => {
