@@ -1,80 +1,63 @@
 {
-  "voice": "fr-FR-HenriNeural",
-  "rate": "+3%",
-  "gap_seconds": 0.4,
-  "episode": "EP3",
-  "title": "Procédure Pénale — Épisode 3 : Marcory, Transaction pénale & Assureur (Problèmes 1, 11 à 14)",
+  "gap_seconds": 0.25,
+  "episode": "DRAMA_DEMO",
+  "title": "Le Virement de Minuit — Démo Drama 30s",
   "scenes": [
     {
-      "id": "e3_intro",
-      "theme": "dark",
-      "title": "01 · INTRO ÉPISODE 3",
-      "text": "Épisode trois, le final de notre cas pratique ! Nous résolvons ici le volet de Marcory — problèmes un, onze, douze et treize — ainsi que le plafond de Lagune Assurances au problème quatorze. Monopole du parquet, transaction pénale, homologation, appel interdit et limite de garantie : tout s'éclaire article par article.",
+      "id": "d1_nuit",
+      "speaker": "NARRATEUR",
+      "voice": "fr-FR-HenriNeural",
+      "rate": "-4%",
+      "pitch": "-4Hz",
+      "text": "Minuit quatre. La pluie battait contre la vitre. Marc lui avait juré qu'il dormait.",
       "cues": [
-        { "id": "e3i_start", "match": ["final", "marcory", "quatorze"] }
+        { "id": "d1_pluie", "match": ["pluie", "vitre"] },
+        { "id": "d1_jure", "match": ["juré", "dormait"] }
       ]
     },
     {
-      "id": "p1_action",
-      "theme": "light",
-      "title": "PROBLÈME 1 · ART. 6 CPP",
-      "text": "Problème un : face à deux mois d'inaction du parquet, Monsieur Kouassi peut-il déclencher seul les poursuites pénales ? L'article six alinéa premier du CPP confère le monopole de l'exercice de l'action publique au ministère public : seul le procureur conduit les réquisitions. Mais par exception, l'article six alinéa deux permet à la victime de mettre l'action publique en mouvement, soit par plainte avec constitution de partie civile devant le juge d'instruction, soit par citation directe devant le tribunal correctionnel, sous réserve de consignation et d'élection de domicile. Attention toutefois : la partie civile téméraire s'expose à des dommages-intérêts.",
+      "id": "d2_clara",
+      "speaker": "CLARA",
+      "voice": "fr-FR-DeniseNeural",
+      "rate": "+0%",
+      "pitch": "+2Hz",
+      "text": "Tu es sûr d'être à la maison ? Ton téléphone ne sonne plus.",
       "cues": [
-        { "id": "p1_mono", "match": ["monopole", "exercice", "réquisitions"] },
-        { "id": "p1_excep", "match": ["exception", "constitution", "citation directe"] },
-        { "id": "p1_warn", "match": ["téméraire", "consignation", "dommages"] }
+        { "id": "d2_msg", "match": ["maison", "sonne"] }
       ]
     },
     {
-      "id": "p11_fond",
-      "theme": "dark",
-      "title": "PROBLÈME 11 · ART. 14 CPP",
-      "text": "Problème onze : analysons les conditions de fond de la transaction pénale du douze mars deux mille vingt-cinq. Le montant de l'amende, un million cinq cent mille francs, est régulier car l'abus de confiance de l'article quatre cent soixante-sept du Code pénal prévoit une amende de trois cent mille à trois millions. La présence de Maître Konan David est régulière. En revanche, deux violations graves vicient la transaction : premièrement, l'omission d'aviser Monsieur Kouassi et de recueillir ses observations préalables ; deuxièmement, l'absence de saisie obligatoire de l'ordinateur portable et des huit cent cinquante mille francs logés sur Mobile Money.",
+      "id": "d3_marc",
+      "speaker": "MARC",
+      "voice": "fr-FR-HenriNeural",
+      "rate": "+5%",
+      "pitch": "+2Hz",
+      "text": "Oui mon cœur, je dors déjà. Ne t'inquiète pas.",
       "cues": [
-        { "id": "p11_ok", "match": ["régulier", "trois cent mille", "konan"] },
-        { "id": "p11_v1", "match": ["omission", "aviser", "observations"] },
-        { "id": "p11_v2", "match": ["saisie", "ordinateur", "huit cent cinquante"] }
+        { "id": "d3_reply", "match": ["dors", "inquiète"] }
       ]
     },
     {
-      "id": "p12_forme",
-      "theme": "light",
-      "title": "PROBLÈME 12 · ART. 15 À 17 CPP",
-      "text": "Problème douze : le formalisme du procès-verbal de transaction. Les articles quinze, seize et dix-sept du CPP exigent l'inscription sur un registre spécial du parquet, l'accord signé de l'auteur et de la victime sur le volet civil et le montant des réparations, l'homologation par le président du tribunal, et la formule exécutoire apposée par le greffier en chef. Faute de toutes ces formalités, le procès-verbal est irrégulier, inopposable à Monsieur Kouassi, dépourvu de force exécutoire et d'effet extinctif définitif.",
+      "id": "d4_alerte",
+      "speaker": "NARRATEUR",
+      "voice": "fr-FR-HenriNeural",
+      "rate": "+2%",
+      "pitch": "-5Hz",
+      "text": "Deux minutes plus tard, son écran s'alluma. Quatre cent cinquante mille francs. Hôtel de luxe. Carte commune.",
       "cues": [
-        { "id": "p12_reg", "match": ["registre", "spécial", "signé"] },
-        { "id": "p12_homo", "match": ["homologation", "exécutoire", "greffier"] },
-        { "id": "p12_sanc", "match": ["irrégulier", "inopposable", "dépourvu"] }
+        { "id": "d4_ecran", "match": ["écran", "alluma"] },
+        { "id": "d4_montant", "match": ["quatre cent", "hôtel", "commune"] }
       ]
     },
     {
-      "id": "p13_appel",
-      "theme": "dark",
-      "title": "PROBLÈME 13 · ART. 17 AL. 5 CPP",
-      "text": "Problème treize : le quatorze mars, pris de remords financiers, Monsieur Yéo demande s'il peut faire appel contre un procès-verbal de transaction homologué. La réponse est non, radicalement non ! Selon l'article dix-sept alinéa cinq du CPP, le procès-verbal homologué fait foi jusqu'à inscription de faux et n'est susceptible d'aucune voie de recours : ni appel, ni opposition, ni pourvoi ordinaire. Son appel encourt l'irrecevabilité d'ordre public.",
+      "id": "d5_twist",
+      "speaker": "CLARA",
+      "voice": "fr-FR-DeniseNeural",
+      "rate": "-6%",
+      "pitch": "-2Hz",
+      "text": "Bonne nuit Marc. Demain matin, la serrure aura changé.",
       "cues": [
-        { "id": "p13_non", "match": ["non", "radicalement", "aucune"] },
-        { "id": "p13_sanc", "match": ["irrecevabilité", "ordre public", "faux"] }
-      ]
-    },
-    {
-      "id": "p14_assureur",
-      "theme": "light",
-      "title": "PROBLÈME 14 · ART. 21 CPP",
-      "text": "Problème quatorze : enfin, le sort de Lagune Assurances SA. Connue dès le constat de gendarmerie, elle aurait dû être citée dès la première instance selon l'article vingt et un alinéa premier du CPP. À défaut, la décision civile lui est inopposable, mais l'alinéa deux lui permet d'intervenir volontairement pour la première fois en appel. Dans tous les cas, l'alinéa trois limite strictement sa condamnation à son plafond contractuel de cinq millions de francs. Face aux six millions deux cent mille réclamés, le surplus d'un million deux cent mille francs reste à la charge personnelle de l'assuré ou du civilement responsable.",
-      "cues": [
-        { "id": "p14_cite", "match": ["citée", "inopposable", "alinéa deux"] },
-        { "id": "p14_plaf", "match": ["cinq millions", "plafond", "alinéa trois"] },
-        { "id": "p14_surp", "match": ["surplus", "un million deux cent", "personnelle"] }
-      ]
-    },
-    {
-      "id": "e3_outro",
-      "theme": "dark",
-      "title": "CONCLUSION · 14/14 RÉSOLUS",
-      "text": "Bravo ! Vous venez de parcourir l'intégralité des deux affaires et des quatorze problèmes atomiques du cas pratique, article par article, sanction par sanction. Gardez bien ce découpage pour vos révisions : chaque règle est désormais claire, visuelle et mémorable.",
-      "cues": [
-        { "id": "e3o_end", "match": ["bravo", "quatorze", "révisions"] }
+        { "id": "d5_serrure", "match": ["demain", "serrure", "changé"] }
       ]
     }
   ]
