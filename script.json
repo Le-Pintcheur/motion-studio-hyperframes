@@ -1,63 +1,57 @@
 {
-  "gap_seconds": 0.25,
-  "episode": "DRAMA_DEMO",
-  "title": "Le Virement de Minuit — Démo Drama 30s",
+  "voice": "fr-FR-EloiseNeural",
+  "rate": "+2%",
+  "pitch": "+4Hz",
+  "gap_seconds": 0.3,
+  "episode": "TITI_STORYTIME",
+  "title": "Story Time de Titi — La Bêtise de la Fibre Optique",
   "scenes": [
     {
-      "id": "d1_nuit",
-      "speaker": "NARRATEUR",
-      "voice": "fr-FR-HenriNeural",
-      "rate": "-4%",
-      "pitch": "-4Hz",
-      "text": "Minuit quatre. La pluie battait contre la vitre. Marc lui avait juré qu'il dormait.",
+      "id": "t1_intro",
+      "panel": "intro",
+      "text": "Coucou tout le monde ! Moi c'est Marie-Chancelle, mais à la maison tout le monde m'appelle Titi ! Story time du jour, le vingt-sept décembre deux mille vingt-six ! Je vais vous raconter la grosse bêtise que j'ai faite ce matin !",
       "cues": [
-        { "id": "d1_pluie", "match": ["pluie", "vitre"] },
-        { "id": "d1_jure", "match": ["juré", "dormait"] }
+        { "id": "ti_name", "match": ["titi", "marie-chancelle"] },
+        { "id": "ti_betise", "match": ["bêtise", "matin"] }
       ]
     },
     {
-      "id": "d2_clara",
-      "speaker": "CLARA",
-      "voice": "fr-FR-DeniseNeural",
-      "rate": "+0%",
-      "pitch": "+2Hz",
-      "text": "Tu es sûr d'être à la maison ? Ton téléphone ne sonne plus.",
+      "id": "t2_maison",
+      "panel": "intro",
+      "text": "Je suis venue passer les congés de Noël à la maison, à Abidjan, Yopougon, Songon, quartier Brembrinso, pendant que mes parents sont en déplacement. À la maison, il y a mes frères, mes sœurs, mes cousins et mes cousines. Il y a aussi mon tonton qui est toujours collé à son ordinateur à étudier, il ne joue jamais avec moi ! Et puis mon grand frère Émo : comme lui il aime taquiner, c'est toujours sur moi qu'il vient se défouler !",
       "cues": [
-        { "id": "d2_msg", "match": ["maison", "sonne"] }
+        { "id": "ti_lieu", "match": ["yopougon", "songon", "brembrinso"] },
+        { "id": "ti_tonton", "match": ["tonton", "ordinateur", "étudier"] },
+        { "id": "ti_emo", "match": ["émo", "emo", "défouler"] }
       ]
     },
     {
-      "id": "d3_marc",
-      "speaker": "MARC",
-      "voice": "fr-FR-HenriNeural",
-      "rate": "+5%",
-      "pitch": "+2Hz",
-      "text": "Oui mon cœur, je dors déjà. Ne t'inquiète pas.",
+      "id": "t3_cable",
+      "panel": "cable",
+      "text": "Ce matin, je jouais avec mes frères, puis à un moment je m'ennuyais vraiment. Je ne savais plus quoi faire ! Alors j'ai vu un joli petit fil blanc sur le mur : le fil de la fibre optique ! Je me suis mise à jouer avec… un petit peu… puis un peu plus fort…",
       "cues": [
-        { "id": "d3_reply", "match": ["dors", "inquiète"] }
+        { "id": "ti_ennui", "match": ["ennuyais", "quoi faire"] },
+        { "id": "ti_fibre", "match": ["fibre", "optique", "blanc"] }
       ]
     },
     {
-      "id": "d4_alerte",
-      "speaker": "NARRATEUR",
-      "voice": "fr-FR-HenriNeural",
-      "rate": "+2%",
-      "pitch": "-5Hz",
-      "text": "Deux minutes plus tard, son écran s'alluma. Quatre cent cinquante mille francs. Hôtel de luxe. Carte commune.",
+      "id": "t4_oops",
+      "panel": "oops",
+      "text": "Et crac ! J'ai détaché le fil du mur ! Aïe aïe aïe ! J'ai tellement eu peur que j'ai commencé à pleurer très fort ! Ma grande sœur voulait même me frapper ! Oh la la ! Et mon grand frère Loba m'a punie : il m'a dit de rester debout près du mur et de tenir le fil pendant dix à quinze minutes pour que ça me serve de leçon !",
       "cues": [
-        { "id": "d4_ecran", "match": ["écran", "alluma"] },
-        { "id": "d4_montant", "match": ["quatre cent", "hôtel", "commune"] }
+        { "id": "ti_crac", "match": ["crac", "détaché", "mur"] },
+        { "id": "ti_pleur", "match": ["pleurer", "peur"] },
+        { "id": "ti_soeur", "match": ["grande sœur", "frapper"] },
+        { "id": "ti_loba", "match": ["loba", "punie", "quinze"] }
       ]
     },
     {
-      "id": "d5_twist",
-      "speaker": "CLARA",
-      "voice": "fr-FR-DeniseNeural",
-      "rate": "-6%",
-      "pitch": "-2Hz",
-      "text": "Bonne nuit Marc. Demain matin, la serrure aura changé.",
+      "id": "t5_moral",
+      "panel": "moral",
+      "text": "Donc voilà les amis, la grande leçon à retenir de ma story time : ne jouez jamais avec les fils qui sont dans la maison, parce que c'est très dangereux ! Promis, moi je ne recommence plus ! Bisous !",
       "cues": [
-        { "id": "d5_serrure", "match": ["demain", "serrure", "changé"] }
+        { "id": "ti_lecon", "match": ["leçon", "jamais", "dangereux"] },
+        { "id": "ti_bisous", "match": ["bisous", "promis"] }
       ]
     }
   ]
