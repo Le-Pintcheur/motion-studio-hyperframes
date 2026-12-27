@@ -30,16 +30,14 @@
     }
     .clip { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
 
-    /* Vignette + Letterbox cinematic look */
     .vignette {
       z-index: 45;
       background: radial-gradient(circle at 50% 45%, transparent 45%, rgba(0,0,0,0.78) 100%);
     }
     #flash {
-      z-index: 65; background: #ffffff; opacity: 0;
+      z-index: 65; background: #ffffff; opacity: 0; visibility: hidden;
     }
 
-    /* Rain streaks */
     #rain-layer { z-index: 5; overflow: hidden; opacity: 0.45; }
     .raindrop {
       position: absolute; width: 2px; height: 120px;
@@ -47,7 +45,6 @@
       border-radius: 99px;
     }
 
-    /* Scenes */
     .scene {
       z-index: 20; opacity: 0; visibility: hidden;
       padding: 150px 72px 260px;
@@ -77,7 +74,6 @@
       text-shadow: 0 8px 28px rgba(0,0,0,0.75);
     }
 
-    /* Character Portraits */
     .portrait-ring {
       width: 280px; height: 280px; border-radius: 50%; padding: 8px;
       box-shadow: 0 0 65px rgba(255, 42, 95, 0.45);
@@ -87,7 +83,6 @@
     .portrait-ring.marc { background: linear-gradient(135deg, #0284c7, #38bdf8); box-shadow: 0 0 65px rgba(56, 189, 248, 0.45); }
     .portrait-ring svg { width: 100%; height: 100%; border-radius: 50%; display: block; }
 
-    /* Phone Chat Bubbles */
     .phone-frame {
       width: 100%; max-width: 860px; padding: 38px 34px; border-radius: 40px;
       background: rgba(18, 9, 26, 0.90);
@@ -110,7 +105,6 @@
     }
     .bubble-meta { font-size: 18px; font-weight: 800; letter-spacing: 1px; opacity: 0.85; margin-bottom: 6px; text-transform: uppercase; }
 
-    /* Bank Alert Explosion Card */
     #bank-card {
       width: 100%; max-width: 900px; padding: 48px 42px; border-radius: 36px;
       background: linear-gradient(145deg, #4c0519, #881337);
@@ -124,12 +118,9 @@
       margin: 18px 0; letter-spacing: 2px;
       text-shadow: 0 0 35px rgba(255, 42, 95, 0.8);
     }
-    .bank-details {
-      font-size: 32px; font-weight: 800; color: #fde68a; letter-spacing: 1px;
-    }
+    .bank-details { font-size: 32px; font-weight: 800; color: #fde68a; letter-spacing: 1px; }
     .bank-time { font-size: 24px; font-weight: 700; color: #fecdd3; margin-top: 12px; }
 
-    /* Dramatic Stamp */
     .stamp {
       font-family: 'Anton', sans-serif; font-size: 98px; letter-spacing: 8px;
       padding: 18px 54px; border: 10px solid var(--crimson); border-radius: 20px;
@@ -142,7 +133,6 @@
       color: var(--gold); text-transform: uppercase; opacity: 0;
     }
 
-    /* Speaker Subtitles */
     #sub-wrap { z-index: 55; display: flex; align-items: flex-end; justify-content: center; padding: 0 60px 104px; }
     #sub-box {
       max-width: 960px; padding: 20px 36px; border-radius: 22px;
@@ -167,7 +157,7 @@
       <div class="story-line" id="d1-text" style="opacity:0;">Marc lui avait juré qu'il dormait.</div>
     </div>
 
-    <!-- SCENE 2 & 3 : LE SMS (Clara + Marc) -->
+    <!-- SCENE 2 & 3 : LE SMS -->
     <div id="d2_chat" class="clip scene" data-start="0" data-duration="35" data-track-index="11">
       <div style="display:flex; gap:44px; margin-bottom:28px;">
         <div class="portrait-ring clara" style="width:190px; height:190px; margin:0;">
@@ -204,7 +194,7 @@
       </div>
     </div>
 
-    <!-- SCENE 4 : L'ALERTE BANCAIRE -->
+    <!-- SCENE 4 : ALERTE BANCAIRE -->
     <div id="d4_alerte" class="clip scene" data-start="0" data-duration="35" data-track-index="12">
       <div class="kicker">NOTIFICATION BANCAIRE · 00:06</div>
       <div id="bank-card">
@@ -215,7 +205,7 @@
       </div>
     </div>
 
-    <!-- SCENE 5 : LE TWIST -->
+    <!-- SCENE 5 : TWIST -->
     <div id="d5_twist" class="clip scene" data-start="0" data-duration="35" data-track-index="13">
       <div class="portrait-ring clara">
         <svg viewBox="0 0 120 120">
@@ -244,7 +234,6 @@
 
   <script>
     (function () {
-      // Generate animated rain drops
       const rain = document.getElementById("rain-layer");
       for (let i = 0; i < 42; i++) {
         const d = document.createElement("div");
@@ -263,20 +252,19 @@
 
       const tl = gsap.timeline({ paused: true });
 
-      // Rain animation across full duration
       document.querySelectorAll(".raindrop").forEach((d, idx) => {
         tl.to(d, { y: 2600, duration: 1.4 + (idx % 4) * 0.25, repeat: Math.ceil(total / 1.4), ease: "none" }, (idx % 10) * 0.12);
       });
 
-      // SCENE 1: Night intro
+      // SCENE 1
       const s1 = S.d1_nuit || { start: 0, end: 5.5 };
       tl.set("#d1_nuit", { autoAlpha: 1 }, s1.start);
-      tl.fromTo("#d1-clock", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "power3.out" }, s1.start);
+      tl.fromTo("#d1-clock", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "power3.out", immediateRender: false }, s1.start);
       tl.to("#d1-clock", { scale: 1.08, duration: s1.end - s1.start, ease: "none" }, s1.start);
       tl.to("#d1-text", { opacity: 1, y: -12, duration: 0.5 }, cue("d1_jure", s1.start + 2.5));
       tl.set("#d1_nuit", { autoAlpha: 0 }, s1.end + 0.1);
 
-      // SCENE 2 & 3: Chat Exchange (Clara + Marc)
+      // SCENE 2 & 3
       const s2 = S.d2_clara || { start: 5.7, end: 10.5 };
       const s3 = S.d3_marc || { start: 10.7, end: 15.0 };
       tl.set("#d2_chat", { autoAlpha: 1 }, s2.start);
@@ -284,22 +272,23 @@
       tl.to("#bub-marc", { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.4)" }, s3.start + 0.15);
       tl.set("#d2_chat", { autoAlpha: 0 }, s3.end + 0.1);
 
-      // SCENE 4: Bank Alert + Flash + Camera Shake!
+      // SCENE 4 — FIXED: immediateRender: false so #flash stays hidden until exact cue!
       const s4 = S.d4_alerte || { start: 15.2, end: 22.0 };
+      const flashAt = cue("d4_montant", s4.start + 1.8);
       tl.set("#d4_alerte", { autoAlpha: 1 }, s4.start);
-      tl.fromTo("#flash", { opacity: 0.9 }, { opacity: 0, duration: 0.35 }, cue("d4_montant", s4.start + 1.8));
       tl.to("#bank-card", { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, cue("d4_ecran", s4.start + 0.8));
-      tl.to("#root", { x: -16, duration: 0.06, yoyo: true, repeat: 7 }, cue("d4_montant", s4.start + 1.8));
-      tl.set("#root", { x: 0 }, cue("d4_montant", s4.start + 1.8) + 0.5);
+      tl.set("#flash", { autoAlpha: 0.85 }, flashAt);
+      tl.to("#flash", { autoAlpha: 0, duration: 0.32, ease: "power2.out" }, flashAt);
+      tl.to("#root", { x: -16, duration: 0.06, yoyo: true, repeat: 7 }, flashAt);
+      tl.set("#root", { x: 0 }, flashAt + 0.5);
       tl.set("#d4_alerte", { autoAlpha: 0 }, s4.end + 0.1);
 
-      // SCENE 5: Twist + TRAHISON Stamp (stays visible!)
+      // SCENE 5
       const s5 = S.d5_twist || { start: 22.2, end: total };
       tl.set("#d5_twist", { autoAlpha: 1 }, s5.start);
-      tl.fromTo("#st-trahison", { opacity: 0, scale: 2.3, rotation: -14 }, { opacity: 1, scale: 1, rotation: -7, duration: 0.28, ease: "back.out(2)" }, cue("d5_serrure", s5.start + 1.8));
+      tl.fromTo("#st-trahison", { opacity: 0, scale: 2.3, rotation: -14 }, { opacity: 1, scale: 1, rotation: -7, duration: 0.28, ease: "back.out(2)", immediateRender: false }, cue("d5_serrure", s5.start + 1.8));
       tl.to("#next-ep", { opacity: 1, duration: 0.45 }, Math.min(total - 1.5, s5.end - 0.8));
 
-      // Dynamic speaker subtitles
       const subBox = document.getElementById("sub-box");
       const subSpk = document.getElementById("sub-speaker");
       const subTxt = document.getElementById("sub-text");
