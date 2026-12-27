@@ -1,0 +1,9 @@
+{
+  "name": "motion-studio-hyperframes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Studio de motion design automatise (HyperFrames + edge-tts + GitHub Actions -> Google Drive)",
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}
