@@ -3,306 +3,263 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
-  <title>Le Virement de Minuit — Démo Drama 30s</title>
+  <title>Story Time de Titi — La Bêtise de la Fibre Optique</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@800;900&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="assets/timings.js"></script>
   <style>
-    :root {
-      --bg-noir: #09040c;
-      --crimson: #ff2a5f;
-      --crimson-glow: rgba(255, 42, 95, 0.55);
-      --gold: #fbbf24;
-      --ice: #38bdf8;
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 1080px; height: 1920px; overflow: hidden;
-      background: var(--bg-noir); color: #fff;
-      font-family: 'Inter', sans-serif;
+      background: #fff7ed; font-family: 'Fredoka', 'Nunito', sans-serif;
     }
     #root {
       position: relative; width: 1080px; height: 1920px; overflow: hidden;
-      background: radial-gradient(circle at 50% 30%, #2a0a1e 0%, #100514 55%, #050207 100%);
+      background: linear-gradient(160deg, #ffe4e6 0%, #fef3c7 50%, #e0f2fe 100%);
     }
     .clip { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
 
-    .vignette {
-      z-index: 45;
-      background: radial-gradient(circle at 50% 45%, transparent 45%, rgba(0,0,0,0.78) 100%);
+    /* Full-bleed manga panel containers */
+    .scene { z-index: 10; opacity: 0; visibility: hidden; overflow: hidden; }
+    .panel-img {
+      position: absolute; inset: 0; width: 1080px; height: 1920px;
+      object-fit: cover; object-position: center;
+      transform-origin: center center;
     }
-    #flash {
-      z-index: 65; background: #ffffff; opacity: 0; visibility: hidden;
-    }
-
-    #rain-layer { z-index: 5; overflow: hidden; opacity: 0.45; }
-    .raindrop {
-      position: absolute; width: 2px; height: 120px;
-      background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.55));
-      border-radius: 99px;
+    .panel-tint {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.18) 0%, transparent 25%, transparent 72%, rgba(28, 25, 23, 0.38) 100%);
     }
 
-    .scene {
-      z-index: 20; opacity: 0; visibility: hidden;
-      padding: 150px 72px 260px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    /* Missing image friendly pastel fallback */
+    .img-fallback {
+      display: none; position: absolute; inset: 0;
+      align-items: center; justify-content: center; flex-direction: column;
+      background: linear-gradient(160deg, #fde68a, #fbcfe8, #bae6fd);
+      color: #4c1d95; font-size: 54px; font-weight: 700; text-align: center; padding: 60px;
     }
 
-    .tag-ep {
-      position: absolute; top: 76px; left: 50%; transform: translateX(-50%);
-      z-index: 50; padding: 10px 28px; border-radius: 999px;
-      background: rgba(255, 42, 95, 0.18); border: 2px solid var(--crimson);
-      font-size: 22px; font-weight: 900; letter-spacing: 3px; color: #fda4af;
-      text-transform: uppercase;
+    /* Top Story Time Header Pill */
+    #top-pill {
+      position: absolute; top: 68px; left: 50%; transform: translateX(-50%);
+      z-index: 40; padding: 14px 36px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 4px solid #f43f5e;
+      box-shadow: 0 12px 28px rgba(244, 63, 94, 0.25);
+      color: #e11d48; font-size: 28px; font-weight: 700; letter-spacing: 1px;
+      white-space: nowrap;
     }
 
-    .clock {
-      font-family: 'Anton', sans-serif; font-size: 190px; line-height: 1;
-      letter-spacing: 8px; color: #ffffff;
-      text-shadow: 0 0 60px var(--crimson-glow), 0 12px 30px rgba(0,0,0,0.8);
+    /* Comic Sticker Popups */
+    .sticker {
+      position: absolute; z-index: 30;
+      padding: 16px 32px; border-radius: 26px;
+      font-size: 34px; font-weight: 700;
+      border: 5px solid #1e1b4b;
+      box-shadow: 0 10px 0 #1e1b4b, 0 18px 34px rgba(0,0,0,0.25);
+      opacity: 0; transform: scale(0.5);
+      white-space: nowrap;
     }
-    .kicker {
-      font-size: 28px; font-weight: 800; letter-spacing: 5px; color: var(--crimson);
-      text-transform: uppercase; margin-bottom: 24px; text-align: center;
-    }
-    .story-line {
-      font-size: 46px; font-weight: 800; text-align: center; line-height: 1.25;
-      max-width: 880px; margin-top: 34px; color: #f8fafc;
-      text-shadow: 0 8px 28px rgba(0,0,0,0.75);
+    .st-pink { background: #fda4af; color: #4c0519; }
+    .st-yellow { background: #fde047; color: #422006; }
+    .st-blue { background: #7dd3fc; color: #082f49; }
+    .st-red { background: #fb7185; color: #ffffff; border-color: #4c0519; box-shadow: 0 10px 0 #4c0519; }
+    .st-green { background: #86efac; color: #14532d; }
+
+    /* Big comic sound effect */
+    #sfx-crac {
+      position: absolute; top: 260px; left: 50%; z-index: 35;
+      transform: translateX(-50%) rotate(-9deg) scale(2.0);
+      font-size: 132px; font-weight: 700; color: #fde047;
+      -webkit-text-stroke: 8px #4c0519;
+      text-shadow: 0 14px 0 #e11d48;
+      opacity: 0;
     }
 
-    .portrait-ring {
-      width: 280px; height: 280px; border-radius: 50%; padding: 8px;
-      box-shadow: 0 0 65px rgba(255, 42, 95, 0.45);
-      margin-bottom: 36px;
+    /* Karaoke Subtitles (elialody style!) */
+    #sub-wrap {
+      z-index: 55; display: flex; align-items: flex-end; justify-content: center;
+      padding: 0 48px 150px;
     }
-    .portrait-ring.clara { background: linear-gradient(135deg, #ff2a5f, #fb7185); }
-    .portrait-ring.marc { background: linear-gradient(135deg, #0284c7, #38bdf8); box-shadow: 0 0 65px rgba(56, 189, 248, 0.45); }
-    .portrait-ring svg { width: 100%; height: 100%; border-radius: 50%; display: block; }
-
-    .phone-frame {
-      width: 100%; max-width: 860px; padding: 38px 34px; border-radius: 40px;
-      background: rgba(18, 9, 26, 0.90);
-      border: 2px solid rgba(255,255,255,0.16);
-      box-shadow: 0 30px 70px rgba(0,0,0,0.65);
-      display: flex; flex-direction: column; gap: 22px;
+    #karaoke-line {
+      max-width: 980px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px;
+      text-align: center;
     }
-    .bubble {
-      max-width: 85%; padding: 24px 30px; border-radius: 28px;
-      font-size: 34px; font-weight: 700; line-height: 1.3;
-      opacity: 0; transform: translateY(20px);
+    .k-word {
+      font-family: 'Nunito', sans-serif;
+      font-size: 54px; font-weight: 900; line-height: 1.15;
+      color: #ffffff;
+      -webkit-text-stroke: 11px #1e1b4b;
+      paint-order: stroke fill;
+      padding: 4px 12px; border-radius: 16px;
+      display: inline-block;
+      transition: none;
     }
-    .bubble.clara {
-      align-self: flex-end; background: linear-gradient(135deg, #e11d48, #ff2a5f);
-      color: #fff; border-bottom-right-radius: 8px;
-    }
-    .bubble.marc {
-      align-self: flex-start; background: rgba(30, 41, 59, 0.96);
-      color: #e2e8f0; border: 2px solid rgba(56, 189, 248, 0.45); border-bottom-left-radius: 8px;
-    }
-    .bubble-meta { font-size: 18px; font-weight: 800; letter-spacing: 1px; opacity: 0.85; margin-bottom: 6px; text-transform: uppercase; }
-
-    #bank-card {
-      width: 100%; max-width: 900px; padding: 48px 42px; border-radius: 36px;
-      background: linear-gradient(145deg, #4c0519, #881337);
-      border: 4px solid #ff2a5f;
-      box-shadow: 0 0 90px rgba(255, 42, 95, 0.65), 0 30px 70px rgba(0,0,0,0.85);
-      text-align: center; opacity: 0; transform: scale(0.75);
-    }
-    .bank-label { font-size: 26px; font-weight: 900; letter-spacing: 4px; color: #fda4af; text-transform: uppercase; }
-    .bank-amount {
-      font-family: 'Anton', sans-serif; font-size: 112px; color: #ffffff;
-      margin: 18px 0; letter-spacing: 2px;
-      text-shadow: 0 0 35px rgba(255, 42, 95, 0.8);
-    }
-    .bank-details { font-size: 32px; font-weight: 800; color: #fde68a; letter-spacing: 1px; }
-    .bank-time { font-size: 24px; font-weight: 700; color: #fecdd3; margin-top: 12px; }
-
-    .stamp {
-      font-family: 'Anton', sans-serif; font-size: 98px; letter-spacing: 8px;
-      padding: 18px 54px; border: 10px solid var(--crimson); border-radius: 20px;
-      color: #fecdd3; background: rgba(136, 19, 55, 0.90);
-      transform: rotate(-8deg) scale(2.2); opacity: 0;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.8); margin-top: 40px;
-    }
-    .next-ep {
-      margin-top: 48px; font-size: 34px; font-weight: 900; letter-spacing: 3px;
-      color: var(--gold); text-transform: uppercase; opacity: 0;
+    .k-word.active {
+      background: #f43f5e;
+      color: #ffffff;
+      -webkit-text-stroke: 0px transparent;
+      box-shadow: 0 8px 22px rgba(244, 63, 94, 0.55);
+      transform: scale(1.08);
     }
 
-    #sub-wrap { z-index: 55; display: flex; align-items: flex-end; justify-content: center; padding: 0 60px 104px; }
-    #sub-box {
-      max-width: 960px; padding: 20px 36px; border-radius: 22px;
-      background: rgba(5, 2, 10, 0.88); border: 2px solid rgba(255,255,255,0.16);
-      font-size: 36px; font-weight: 800; text-align: center; line-height: 1.28; opacity: 0;
-    }
-    #sub-speaker { font-size: 20px; letter-spacing: 2px; font-weight: 900; color: var(--gold); margin-bottom: 6px; text-transform: uppercase; }
+    /* White flash */
+    #flash { z-index: 65; background: #fff; opacity: 0; visibility: hidden; }
   </style>
 </head>
 <body>
-  <div id="root" data-composition-id="main" data-start="0" data-duration="35" data-width="1080" data-height="1920">
-    <audio id="voice-audio" class="clip" src="assets/voice.mp3" data-start="0" data-duration="35" data-track-index="1"></audio>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="120" data-width="1080" data-height="1920">
+    <audio id="voice-audio" class="clip" src="assets/voice.mp3" data-start="0" data-duration="120" data-track-index="1"></audio>
 
-    <div id="rain-layer" class="clip" data-start="0" data-duration="35" data-track-index="2"></div>
-    <div class="clip vignette" data-start="0" data-duration="35" data-track-index="45"></div>
-    <div class="tag-ep">MINI-DRAMA · DÉMO</div>
+    <div id="top-pill">✨ STORY TIME DE TITI · 27 DÉC. 2026</div>
 
-    <!-- SCENE 1 : LA NUIT -->
-    <div id="d1_nuit" class="clip scene" data-start="0" data-duration="35" data-track-index="10">
-      <div class="kicker">LE VIREMENT DE MINUIT</div>
-      <div class="clock" id="d1-clock">00:04</div>
-      <div class="story-line" id="d1-text" style="opacity:0;">Marc lui avait juré qu'il dormait.</div>
-    </div>
+    <!-- PANEL 1 : INTRO & MAISON (t1_intro + t2_maison) -->
+    <div id="sc_intro" class="clip scene" data-start="0" data-duration="120" data-track-index="10">
+      <img id="img-intro" class="panel-img" src="assets/titi/intro.jpg" alt="Titi" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+      <div class="img-fallback">🌸<br/>Titi · Marie-Chancelle<br/><small>(ajoute assets/titi/intro.jpg)</small></div>
+      <div class="panel-tint"></div>
 
-    <!-- SCENE 2 & 3 : LE SMS -->
-    <div id="d2_chat" class="clip scene" data-start="0" data-duration="35" data-track-index="11">
-      <div style="display:flex; gap:44px; margin-bottom:28px;">
-        <div class="portrait-ring clara" style="width:190px; height:190px; margin:0;">
-          <svg viewBox="0 0 120 120">
-            <rect width="120" height="120" rx="60" fill="#2a0a1e"/>
-            <path d="M22 120 Q60 72 98 120 Z" fill="#e11d48"/>
-            <circle cx="60" cy="49" r="21" fill="#8d5524"/>
-            <path d="M36 52 Q60 14 84 52 Q88 70 80 76 L76 48 Q60 32 44 48 L40 76 Q32 70 36 52 Z" fill="#0f172a"/>
-            <circle cx="52" cy="50" r="2.6" fill="#0f172a"/><circle cx="68" cy="50" r="2.6" fill="#0f172a"/>
-            <path d="M54 61 Q60 58 66 61" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="portrait-ring marc" style="width:190px; height:190px; margin:0;">
-          <svg viewBox="0 0 120 120">
-            <rect width="120" height="120" rx="60" fill="#0b1f33"/>
-            <path d="M22 120 Q60 72 98 120 Z" fill="#1e293b"/>
-            <circle cx="60" cy="49" r="21" fill="#6b3e26"/>
-            <path d="M39 46 Q60 22 81 46 Q72 34 60 34 Q48 34 39 46 Z" fill="#0f172a"/>
-            <circle cx="52" cy="50" r="2.6" fill="#0f172a"/><circle cx="68" cy="50" r="2.6" fill="#0f172a"/>
-            <path d="M53 59 Q60 64 67 59" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
-          </svg>
-        </div>
+      <div id="st-titi" class="sticker st-pink" style="top: 210px; left: 50%; margin-left: -270px; transform: rotate(-4deg) scale(0.5);">
+        👋 Marie-Chancelle « Titi »
       </div>
-
-      <div class="phone-frame">
-        <div class="bubble clara" id="bub-clara">
-          <div class="bubble-meta">Clara · 00:04</div>
-          Tu es sûr d'être à la maison ? Ton téléphone ne sonne plus.
-        </div>
-        <div class="bubble marc" id="bub-marc">
-          <div class="bubble-meta">Marc · 00:05</div>
-          Oui mon cœur, je dors déjà. Ne t'inquiète pas.
-        </div>
+      <div id="st-lieu" class="sticker st-blue" style="top: 210px; left: 50%; margin-left: -300px; transform: rotate(3deg) scale(0.5);">
+        📍 Yopougon · Songon · Brembrinso
+      </div>
+      <div id="st-tonton" class="sticker st-yellow" style="top: 330px; left: 50%; margin-left: -280px; transform: rotate(-3deg) scale(0.5);">
+        💻 Tonton : toujours à étudier !
+      </div>
+      <div id="st-emo" class="sticker st-pink" style="top: 450px; left: 50%; margin-left: -260px; transform: rotate(3deg) scale(0.5);">
+        😜 Grand frère Émo : taquin !
       </div>
     </div>
 
-    <!-- SCENE 4 : ALERTE BANCAIRE -->
-    <div id="d4_alerte" class="clip scene" data-start="0" data-duration="35" data-track-index="12">
-      <div class="kicker">NOTIFICATION BANCAIRE · 00:06</div>
-      <div id="bank-card">
-        <div class="bank-label">⚠ DÉBIT CARTE COMMUNE</div>
-        <div class="bank-amount">-450 000 FCFA</div>
-        <div class="bank-details">SUITE · HÔTEL DE LUXE</div>
-        <div class="bank-time">Paiement confirmé · 00:06</div>
+    <!-- PANEL 2 : CABLE (t3_cable) -->
+    <div id="sc_cable" class="clip scene" data-start="0" data-duration="120" data-track-index="11">
+      <img id="img-cable" class="panel-img" src="assets/titi/cable.jpg" alt="Titi fibre optique" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+      <div class="img-fallback">🤔<br/>Le fil de la fibre optique<br/><small>(ajoute assets/titi/cable.jpg)</small></div>
+      <div class="panel-tint"></div>
+
+      <div id="st-fibre" class="sticker st-blue" style="top: 220px; left: 50%; margin-left: -250px; transform: rotate(-4deg) scale(0.5);">
+        🔌 Le fil de la fibre optique !
       </div>
     </div>
 
-    <!-- SCENE 5 : TWIST -->
-    <div id="d5_twist" class="clip scene" data-start="0" data-duration="35" data-track-index="13">
-      <div class="portrait-ring clara">
-        <svg viewBox="0 0 120 120">
-          <rect width="120" height="120" rx="60" fill="#2a0a1e"/>
-          <path d="M22 120 Q60 72 98 120 Z" fill="#881337"/>
-          <circle cx="60" cy="49" r="21" fill="#8d5524"/>
-          <path d="M36 52 Q60 14 84 52 Q88 70 80 76 L76 48 Q60 32 44 48 L40 76 Q32 70 36 52 Z" fill="#0f172a"/>
-          <circle cx="52" cy="50" r="2.6" fill="#0f172a"/><circle cx="68" cy="50" r="2.6" fill="#0f172a"/>
-          <line x1="53" y1="60" x2="67" y2="60" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
-        </svg>
+    <!-- PANEL 3 : OOPS & PUNITION (t4_oops) -->
+    <div id="sc_oops" class="clip scene" data-start="0" data-duration="120" data-track-index="12">
+      <img id="img-oops" class="panel-img" src="assets/titi/oops.jpg" alt="Titi surprise" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+      <div class="img-fallback">😭<br/>CRAC ! Fil détaché !<br/><small>(ajoute assets/titi/oops.jpg)</small></div>
+      <div class="panel-tint"></div>
+
+      <div id="sfx-crac">CRAC !</div>
+      <div id="st-soeur" class="sticker st-red" style="top: 240px; left: 50%; margin-left: -280px; transform: rotate(-3deg) scale(0.5);">
+        😡 Grande sœur pas contente !
       </div>
-      <div class="story-line" style="margin-top:10px;">« Bonne nuit Marc.<br/>Demain matin, la serrure aura changé. »</div>
-      <div class="stamp" id="st-trahison">TRAHISON</div>
-      <div class="next-ep" id="next-ep">À SUIVRE · ÉPISODE 2 ?</div>
+      <div id="st-loba" class="sticker st-yellow" style="top: 370px; left: 50%; margin-left: -305px; transform: rotate(2deg) scale(0.5);">
+        ⏱️ Loba : 10–15 min près du mur !
+      </div>
     </div>
 
-    <div id="flash" class="clip" data-start="0" data-duration="35" data-track-index="65"></div>
+    <!-- PANEL 4 : MORAL (t5_moral) -->
+    <div id="sc_moral" class="clip scene" data-start="0" data-duration="120" data-track-index="13">
+      <img id="img-moral" class="panel-img" src="assets/titi/moral.jpg" alt="Titi leçon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+      <div class="img-fallback">💖<br/>La leçon de Titi !<br/><small>(ajoute assets/titi/moral.jpg)</small></div>
+      <div class="panel-tint"></div>
 
-    <div id="sub-wrap" class="clip" data-start="0" data-duration="35" data-track-index="55">
-      <div id="sub-box">
-        <div id="sub-speaker"></div>
-        <div id="sub-text"></div>
+      <div id="st-lecon" class="sticker st-green" style="top: 220px; left: 50%; margin-left: -335px; transform: rotate(-2deg) scale(0.5); font-size:32px;">
+        ⚠️ Ne jouez JAMAIS avec les fils !
       </div>
+      <div id="st-bisous" class="sticker st-pink" style="top: 350px; left: 50%; margin-left: -175px; transform: rotate(4deg) scale(0.5);">
+        😘 Bisous !
+      </div>
+    </div>
+
+    <div id="flash" class="clip" data-start="0" data-duration="120" data-track-index="65"></div>
+
+    <!-- Karaoke Word-by-Word Subtitles -->
+    <div id="sub-wrap" class="clip" data-start="0" data-duration="120" data-track-index="55">
+      <div id="karaoke-line"></div>
     </div>
   </div>
 
   <script>
     (function () {
-      const rain = document.getElementById("rain-layer");
-      for (let i = 0; i < 42; i++) {
-        const d = document.createElement("div");
-        d.className = "raindrop";
-        d.style.left = `${(i * 27) % 1080}px`;
-        d.style.top = `${-((i * 93) % 600)}px`;
-        d.style.opacity = `${0.2 + (i % 5) * 0.12}`;
-        rain.appendChild(d);
-      }
-
-      const T = window.TIMINGS || { totalDuration: 30, scenes: {}, subtitles: [], cues: {} };
-      const total = T.totalDuration || 30;
+      const T = window.TIMINGS || { totalDuration: 68, scenes: {}, karaoke: [], cues: {} };
+      const total = T.totalDuration || 68;
       const S = T.scenes;
       const C = T.cues || {};
       const cue = (id, fb) => (typeof C[id] === "number" ? C[id] : fb);
-
       const tl = gsap.timeline({ paused: true });
 
-      document.querySelectorAll(".raindrop").forEach((d, idx) => {
-        tl.to(d, { y: 2600, duration: 1.4 + (idx % 4) * 0.25, repeat: Math.ceil(total / 1.4), ease: "none" }, (idx % 10) * 0.12);
-      });
+      const popSticker = (sel, at, rot, hideAt) => {
+        tl.to(sel, { opacity: 1, scale: 1, rotation: rot, duration: 0.32, ease: "back.out(1.8)" }, at);
+        if (hideAt) tl.to(sel, { opacity: 0, scale: 0.8, duration: 0.22 }, hideAt);
+      };
 
-      // SCENE 1
-      const s1 = S.d1_nuit || { start: 0, end: 5.5 };
-      tl.set("#d1_nuit", { autoAlpha: 1 }, s1.start);
-      tl.fromTo("#d1-clock", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "power3.out", immediateRender: false }, s1.start);
-      tl.to("#d1-clock", { scale: 1.08, duration: s1.end - s1.start, ease: "none" }, s1.start);
-      tl.to("#d1-text", { opacity: 1, y: -12, duration: 0.5 }, cue("d1_jure", s1.start + 2.5));
-      tl.set("#d1_nuit", { autoAlpha: 0 }, s1.end + 0.1);
+      // --- PANEL 1: INTRO + HOUSEHOLD ---
+      const s1 = S.t1_intro || { start: 0, end: 11 };
+      const s2 = S.t2_maison || { start: 11.3, end: 31 };
+      tl.set("#sc_intro", { autoAlpha: 1 }, s1.start);
+      tl.fromTo("#img-intro", { scale: 1.0 }, { scale: 1.12, duration: s2.end - s1.start, ease: "none", immediateRender: false }, s1.start);
+      popSticker("#st-titi", cue("ti_name", 1.5), -3, s2.start + 0.2);
+      popSticker("#st-lieu", cue("ti_lieu", s2.start + 3), 2, cue("ti_tonton", s2.start + 10));
+      popSticker("#st-tonton", cue("ti_tonton", s2.start + 10), -3);
+      popSticker("#st-emo", cue("ti_emo", s2.start + 15), 3);
+      tl.set("#sc_intro", { autoAlpha: 0 }, s2.end + 0.15);
 
-      // SCENE 2 & 3
-      const s2 = S.d2_clara || { start: 5.7, end: 10.5 };
-      const s3 = S.d3_marc || { start: 10.7, end: 15.0 };
-      tl.set("#d2_chat", { autoAlpha: 1 }, s2.start);
-      tl.to("#bub-clara", { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.4)" }, s2.start + 0.15);
-      tl.to("#bub-marc", { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.4)" }, s3.start + 0.15);
-      tl.set("#d2_chat", { autoAlpha: 0 }, s3.end + 0.1);
+      // --- PANEL 2: FIBER CABLE ---
+      const s3 = S.t3_cable || { start: 31.3, end: 44 };
+      tl.set("#sc_cable", { autoAlpha: 1 }, s3.start);
+      tl.fromTo("#img-cable", { scale: 1.02, y: 12 }, { scale: 1.16, y: -14, duration: s3.end - s3.start, ease: "none", immediateRender: false }, s3.start);
+      popSticker("#st-fibre", cue("ti_fibre", s3.start + 5), -3);
+      tl.set("#sc_cable", { autoAlpha: 0 }, s3.end + 0.15);
 
-      // SCENE 4 — FIXED: immediateRender: false so #flash stays hidden until exact cue!
-      const s4 = S.d4_alerte || { start: 15.2, end: 22.0 };
-      const flashAt = cue("d4_montant", s4.start + 1.8);
-      tl.set("#d4_alerte", { autoAlpha: 1 }, s4.start);
-      tl.to("#bank-card", { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, cue("d4_ecran", s4.start + 0.8));
-      tl.set("#flash", { autoAlpha: 0.85 }, flashAt);
-      tl.to("#flash", { autoAlpha: 0, duration: 0.32, ease: "power2.out" }, flashAt);
-      tl.to("#root", { x: -16, duration: 0.06, yoyo: true, repeat: 7 }, flashAt);
-      tl.set("#root", { x: 0 }, flashAt + 0.5);
-      tl.set("#d4_alerte", { autoAlpha: 0 }, s4.end + 0.1);
+      // --- PANEL 3: OOPS! + CRAC! + PUNISHMENT ---
+      const s4 = S.t4_oops || { start: 44.3, end: 58 };
+      const cracAt = cue("ti_crac", s4.start + 0.5);
+      tl.set("#sc_oops", { autoAlpha: 1 }, s4.start);
+      tl.set("#flash", { autoAlpha: 0.75 }, cracAt);
+      tl.to("#flash", { autoAlpha: 0, duration: 0.25 }, cracAt);
+      tl.fromTo("#sfx-crac", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.25, ease: "back.out(2)", immediateRender: false }, cracAt);
+      tl.to("#sfx-crac", { opacity: 0, duration: 0.25 }, cracAt + 2.4);
+      tl.to("#root", { x: -14, duration: 0.05, yoyo: true, repeat: 7 }, cracAt);
+      tl.set("#root", { x: 0 }, cracAt + 0.45);
+      tl.fromTo("#img-oops", { scale: 1.08 }, { scale: 1.0, duration: 0.7, ease: "power2.out", immediateRender: false }, s4.start);
+      popSticker("#st-soeur", cue("ti_soeur", s4.start + 5.5), -3);
+      popSticker("#st-loba", cue("ti_loba", s4.start + 8.5), 2);
+      tl.set("#sc_oops", { autoAlpha: 0 }, s4.end + 0.15);
 
-      // SCENE 5
-      const s5 = S.d5_twist || { start: 22.2, end: total };
-      tl.set("#d5_twist", { autoAlpha: 1 }, s5.start);
-      tl.fromTo("#st-trahison", { opacity: 0, scale: 2.3, rotation: -14 }, { opacity: 1, scale: 1, rotation: -7, duration: 0.28, ease: "back.out(2)", immediateRender: false }, cue("d5_serrure", s5.start + 1.8));
-      tl.to("#next-ep", { opacity: 1, duration: 0.45 }, Math.min(total - 1.5, s5.end - 0.8));
+      // --- PANEL 4: MORAL ---
+      const s5 = S.t5_moral || { start: 58.3, end: total };
+      tl.set("#sc_moral", { autoAlpha: 1 }, s5.start);
+      tl.fromTo("#img-moral", { scale: 1.0 }, { scale: 1.1, duration: Math.max(2, total - s5.start), ease: "none", immediateRender: false }, s5.start);
+      popSticker("#st-lecon", cue("ti_lecon", s5.start + 2), -2);
+      popSticker("#st-bisous", cue("ti_bisous", s5.end - 2), 4);
 
-      const subBox = document.getElementById("sub-box");
-      const subSpk = document.getElementById("sub-speaker");
-      const subTxt = document.getElementById("sub-text");
-      const colors = { CLARA: "#fb7185", MARC: "#38bdf8", NARRATEUR: "#fbbf24" };
-
-      if (Array.isArray(T.subtitles)) {
-        T.subtitles.forEach((sub) => {
+      // --- KARAOKE WORD-BY-WORD SUBTITLES (elialody style) ---
+      const kHost = document.getElementById("karaoke-line");
+      if (Array.isArray(T.karaoke)) {
+        T.karaoke.forEach((grp) => {
           tl.call(() => {
-            subSpk.textContent = sub.speaker || "";
-            subSpk.style.color = colors[sub.speaker] || "#fbbf24";
-            subTxt.textContent = sub.text;
-          }, [], sub.start);
-          tl.to(subBox, { opacity: 1, duration: 0.08 }, sub.start);
-          tl.to(subBox, { opacity: 0, duration: 0.08 }, Math.max(sub.start + 0.15, sub.end - 0.05));
+            kHost.innerHTML = grp.words
+              .map((w, i) => `<span class="k-word" id="kw-${i}">${w.text}</span>`)
+              .join("");
+          }, [], grp.start);
+
+          grp.words.forEach((w, i) => {
+            tl.call(() => {
+              const all = kHost.querySelectorAll(".k-word");
+              all.forEach((el, j) => {
+                if (j === i) el.classList.add("active");
+                else el.classList.remove("active");
+              });
+            }, [], w.start);
+          });
+
+          tl.call(() => {
+            kHost.innerHTML = "";
+          }, [], grp.end + 0.06);
         });
       }
 
