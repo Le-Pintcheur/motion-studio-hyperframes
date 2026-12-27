@@ -1,1 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Story Time de Titi — V5 (12 scènes synchronisées)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="assets/timings.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #fff5f7;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+    }
 
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #fff1c9 0%, #ffd6e7 38%, #f8d8f6 68%, #9cb0b8 100%);
+    }
+
+    #camera {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: center center;
+    }
+
+    .panel {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      opacity: 0;
+      visibility: hidden;
+      overflow: hidden;
+    }
+
+    .panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      transform-origin: center center;
+    }
+
+    .panel-fallback {
+      display: none;
+      position: absolute;
+      inset: 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px;
+      color: #4c1d95;
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.35;
+      background: linear-gradient(180deg, #fff1c9 0%, #ffd6e7 45%, #e9d5ff 100%);
+    }
+    .panel-fallback .emoji { font-size: 92px; margin-bottom: 18px; }
+    .panel-fallback .hint { font-size: 32px; opacity: 0.8; margin-top: 12px; }
+
+    .vignette-top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 360px;
+      background: linear-gradient(180deg, rgba(255,248,240,0.62) 0%, rgba(255,248,240,0) 100%);
+      pointer-events: none;
+      z-index: 15;
+    }
+    .vignette-bottom {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 500px;
+      background: linear-gradient(0deg, rgba(24,14,42,0.68) 0%, rgba(24,14,42,0.28) 55%, rgba(24,14,42,0) 100%);
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    #top-badge {
+      position: absolute;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      background: #ffffff;
+      border: 4px solid #f43f5e;
+      color: #be123c;
+      font-size: 29px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 13px 34px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(190, 18, 60, 0.22);
+    }
+
+    .sticker {
+      position: absolute;
+      top: 175px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 32;
+      padding: 16px 32px;
+      border-radius: 26px;
+      border: 5px solid #2e1065;
+      box-shadow: 0 11px 0 #2e1065, 0 18px 30px rgba(46, 16, 101, 0.24);
+      font-size: 36px;
+      font-weight: 700;
+      color: #2e1065;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    #stk-titi     { background: #f9a8d4; }
+    #stk-noel     { background: #fde68a; }
+    #stk-famille  { background: #bae6fd; }
+    #stk-tonton   { background: #fef08a; }
+    #stk-emo      { background: #fda4af; }
+    #stk-ennui    { background: #e9d5ff; }
+    #stk-cable    { background: #cffafe; }
+    #stk-soeur    { background: #fed7aa; }
+    #stk-punition { background: #fde68a; }
+    #stk-moral    { background: #bbf7d0; color: #14532d; border-color: #14532d; box-shadow: 0 11px 0 #14532d; }
+    #stk-bisous   { background: #fbcfe8; color: #831843; border-color: #831843; box-shadow: 0 11px 0 #831843; }
+
+    #stk-crac {
+      top: 390px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-6deg);
+      width: 470px;
+      text-align: center;
+      font-size: 92px;
+      font-weight: 900;
+      color: #fff;
+      background: #ef4444;
+      border: 8px solid #fef08a;
+      border-radius: 36px;
+      padding: 20px 30px;
+      box-shadow: 0 14px 0 #450a0a;
+      z-index: 40;
+    }
+
+    #flash {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 45;
+    }
+
+    /* Deterministic pre-rendered Karaoke */
+    #karaoke-wrap {
+      position: absolute;
+      left: 60px;
+      right: 60px;
+      bottom: 130px;
+      min-height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .k-group {
+      display: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px 14px;
+      max-width: 960px;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .k-word {
+      display: inline-block;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 54px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #ffffff;
+      padding: 8px 18px;
+      border-radius: 20px;
+      background: rgba(30, 14, 58, 0.56);
+      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+      transform-origin: center center;
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="94.2">
+    <audio id="audio" src="assets/voice.mp3"></audio>
+
+    <div id="camera">
+      <!-- 1. Intro -->
+      <div class="panel" id="p-intro">
+        <img src="assets/titi/intro.jpeg" alt="Titi intro" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="panel-fallback"><div class="emoji">🌸</div><div>Titi · intro</div><div class="hint">(assets/titi/intro.jpeg)</div></div>
+      </div>
+
+      <!-- 2. Noël à Abidjan -->
+      <div class="panel" id="p-noel">
+        <img src="assets/titi/noel.jpeg" alt="Noël à Abidjan" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="panel-fallback"><div class="emoji">🎄</div><div>Noël à Abidjan</div><div class="hint">(assets/titi/noel.jpeg)</div></div>
+      </div>
+
+      <!-- 3. Grande famille -->
+      <div class="panel" id="p-famille">
+        <img src="assets/titi/famille.jpeg" alt="Famille" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="panel-fallback"><div class="emoji">👨‍👩‍👧‍👦</div><div>Frères, sœurs & cousins</div><div class="hint">(assets/titi/famille.jpeg)</div></div>
+      </div>
+
+      <!-- 4. Tonton à l'ordinateur -->
+      <div class="panel" id="p-tonton">
+        <img src="assets/titi/tonton.jpeg" alt="Tonton ordinateur" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="panel-fallback"><div class="emoji">💻</div><div>Tonton à l'ordinateur</div><div class="hint">(assets/titi/tonton.jpeg)</div></div>
+      </div>
+
+      <!-- 5. Grand frère Émo taquin -->
+      <div class="panel" id="p-emo">
+        <img src="assets/titi/emo.jpeg" alt="Grand frère Émo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="panel-fallback"><div class="emoji">😜</div><div>Grand frère Émo</div><div class="hint">(assets/titi/emo.jpeg)</div></div>
+      </div>
+
+      <!-- 6. Ennui -->
+      <div class="panel" id="p-ennui">
+        <img src="assets/titi/ennui.jpeg" alt="Titi s'ennuie" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="panel-fallback"><div class="emoji">😮‍💨</div><div>Titi s'ennuie</div><div class="hint">(assets/titi/ennui.jpeg)</div></div>
+      </div>
+
+      <!-- 7. Petit fil blanc -->
+      <div class="panel" id="p-cable">
+        <img src="assets/titi/cable.jpeg" alt="Le fil blanc" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="panel-fallback"><div class="emoji">🔌</div><div>Le fil blanc</div><div class="hint">(assets/titi/cable.jpeg)</div></div>
+      </div>
+
+      <!-- 8. CRAC ! -->
+      <div class="panel" id="p-oops">
+        <img src="assets/titi/oops.jpeg" alt="CRAC" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="panel-fallback"><div class="emoji">😭</div><div>CRAC ! Fil détaché</div><div class="hint">(assets/titi/oops.jpeg)</div></div>
+      </div>
+
+      <!-- 9. Grande sœur fâchée -->
+      <div class="panel" id="p-soeur">
+        <img src="assets/titi/soeur.jpeg" alt="Grande sœur" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="panel-fallback"><div class="emoji">😤</div><div>Grande sœur fâchée</div><div class="hint">(assets/titi/soeur.jpeg)</div></div>
+      </div>
+
+      <!-- 10. Punition de Loba -->
+      <div class="panel" id="p-punition">
+        <img src="assets/titi/punition.jpeg" alt="Punition Loba" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="panel-fallback"><div class="emoji">⏳</div><div>Punition face au mur</div><div class="hint">(assets/titi/punition.jpeg)</div></div>
+      </div>
+
+      <!-- 11. Morale -->
+      <div class="panel" id="p-moral">
+        <img src="assets/titi/moral.jpeg" alt="La morale" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="panel-fallback"><div class="emoji">💖</div><div>La leçon de Titi</div><div class="hint">(assets/titi/moral.jpeg)</div></div>
+      </div>
+
+      <!-- 12. Bisous final -->
+      <div class="panel" id="p-bisous">
+        <img src="assets/titi/bisous.jpeg" alt="Bisous" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="panel-fallback"><div class="emoji">😘</div><div>Bisous !</div><div class="hint">(assets/titi/bisous.jpeg)</div></div>
+      </div>
+    </div>
+
+    <div class="vignette-top"></div>
+    <div class="vignette-bottom"></div>
+
+    <div id="top-badge">✨ STORY TIME DE TITI · 27 DÉC. 2026</div>
+
+    <div class="sticker" id="stk-titi">👋 Marie-Chancelle « Titi »</div>
+    <div class="sticker" id="stk-noel">🎄 Noël à Abidjan · Songon</div>
+    <div class="sticker" id="stk-famille">👨‍👩‍👧‍👦 Frères, sœurs & cousins</div>
+    <div class="sticker" id="stk-tonton">💻 Tonton : toujours à étudier !</div>
+    <div class="sticker" id="stk-emo">😜 Grand frère Émo : taquin !</div>
+    <div class="sticker" id="stk-ennui">😮‍💨 Trop d’ennui…</div>
+    <div class="sticker" id="stk-cable">🔌 Un joli petit fil blanc…</div>
+    <div class="sticker" id="stk-crac">CRAC !</div>
+    <div class="sticker" id="stk-soeur">😤 Grande sœur fâchée !</div>
+    <div class="sticker" id="stk-punition">⏳ 15 minutes face au mur</div>
+    <div class="sticker" id="stk-moral">💖 Ne touchez jamais aux fils !</div>
+    <div class="sticker" id="stk-bisous">😘 Promis ! Bisous !</div>
+
+    <div id="flash"></div>
+    <div id="karaoke-wrap"></div>
+  </div>
+
+  <script>
+    (function () {
+      const T = window.TIMINGS || { totalDuration: 94.2, karaoke: [] };
+      const totalDur = Number(T.totalDuration || T.duration) || 94.2;
+      const root = document.getElementById("root");
+      if (root) root.setAttribute("data-duration", String(totalDur));
+
+      const groups = Array.isArray(T.karaoke) ? T.karaoke : [];
+
+      function norm(str) {
+        return String(str || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9]/g, "");
+      }
+
+      const allWords = [];
+      groups.forEach((g) => {
+        (g.words || []).forEach((w) => {
+          allWords.push({
+            n: norm(w.text || w.word || ""),
+            start: Number(w.start),
+          });
+        });
+      });
+
+      function atWord(candidates, fallbackSec, afterSec = 0) {
+        const wanted = candidates.map(norm);
+        for (const w of allWords) {
+          if (w.start < afterSec || Number.isNaN(w.start)) continue;
+          if (wanted.some((k) => w.n === k || (k.length >= 4 && w.n.includes(k)))) {
+            return Math.max(0, w.start - 0.12);
+          }
+        }
+        return fallbackSec;
+      }
+
+      const tIntro    = 0;
+      const tNoel     = atWord(["conges", "noel"], 14.0, 10.0);
+      const tFamille  = atWord(["freres", "soeurs"], 23.0, tNoel + 2.0);
+      const tTonton   = atWord(["tonton", "ordinateur"], 28.5, tFamille + 1.5);
+      const tEmo      = atWord(["emo", "taquiner"], 34.0, tTonton + 1.5);
+      const tEnnui    = atWord(["matin", "jouais"], 40.0, tEmo + 1.5);
+      const tCable    = atWord(["joli", "blanc", "fibre"], 48.0, tEnnui + 2.0);
+      const tOops     = atWord(["crac"], 57.8, tCable + 2.0);
+      const tSoeur    = atWord(["frapper", "grande"], 67.0, tOops + 4.0);
+      const tPunition = atWord(["loba", "puni"], 71.0, tSoeur + 1.0);
+      const tMoral    = atWord(["lecon", "voila", "donc"], 80.0, tPunition + 3.0);
+      const tBisous   = atWord(["promis", "bisous"], 88.2, tMoral + 3.0);
+
+      const scenes = [
+        { id: "#p-intro",    stk: "#stk-titi",     start: tIntro,    end: tNoel,     s1: 1.00, s2: 1.08, stkDur: 5.0 },
+        { id: "#p-noel",     stk: "#stk-noel",     start: tNoel,     end: tFamille,  s1: 1.02, s2: 1.10, stkDur: 4.5 },
+        { id: "#p-famille",  stk: "#stk-famille",  start: tFamille,  end: tTonton,   s1: 1.00, s2: 1.08, stkDur: 4.0 },
+        { id: "#p-tonton",   stk: "#stk-tonton",   start: tTonton,   end: tEmo,      s1: 1.02, s2: 1.10, stkDur: 4.5 },
+        { id: "#p-emo",      stk: "#stk-emo",      start: tEmo,      end: tEnnui,    s1: 1.00, s2: 1.09, stkDur: 4.5 },
+        { id: "#p-ennui",    stk: "#stk-ennui",    start: tEnnui,    end: tCable,    s1: 1.00, s2: 1.08, stkDur: 4.2 },
+        { id: "#p-cable",    stk: "#stk-cable",    start: tCable,    end: tOops,     s1: 1.02, s2: 1.12, stkDur: 4.5 },
+        { id: "#p-oops",     stk: null,            start: tOops,     end: tSoeur,    s1: 1.08, s2: 1.00, stkDur: 0 },
+        { id: "#p-soeur",    stk: "#stk-soeur",    start: tSoeur,    end: tPunition, s1: 1.02, s2: 1.10, stkDur: 3.5 },
+        { id: "#p-punition", stk: "#stk-punition", start: tPunition, end: tMoral,    s1: 1.00, s2: 1.08, stkDur: 5.5 },
+        { id: "#p-moral",    stk: "#stk-moral",    start: tMoral,    end: tBisous,   s1: 1.00, s2: 1.08, stkDur: 5.0 },
+        { id: "#p-bisous",   stk: "#stk-bisous",   start: tBisous,   end: totalDur,  s1: 1.00, s2: 1.07, stkDur: 5.0 },
+      ];
+
+      const tl = gsap.timeline({ paused: true });
+      gsap.set("#p-intro", { autoAlpha: 1 });
+
+      scenes.forEach((sc, idx) => {
+        const el = document.querySelector(sc.id);
+        if (!el) return;
+        const img = el.querySelector("img");
+        const dur = Math.max(0.6, sc.end - sc.start);
+
+        if (idx > 0) tl.set(el, { autoAlpha: 1 }, sc.start);
+        if (img) {
+          tl.fromTo(img, { scale: sc.s1 }, { scale: sc.s2, duration: dur, ease: "none", immediateRender: false }, sc.start);
+        }
+        if (idx < scenes.length - 1) tl.set(el, { autoAlpha: 0 }, sc.end);
+
+        if (sc.stk) {
+          const stStart = sc.start + 0.15;
+          const stEnd = Math.min(sc.end - 0.25, stStart + sc.stkDur);
+          tl.fromTo(
+            sc.stk,
+            { autoAlpha: 0, scale: 0.72, y: 20 },
+            { autoAlpha: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.7)", immediateRender: false },
+            stStart
+          );
+          if (stEnd > stStart + 0.4) {
+            tl.to(sc.stk, { autoAlpha: 0, scale: 0.85, duration: 0.22, ease: "power2.in" }, stEnd);
+          }
+        }
+      });
+
+      tl.fromTo("#flash", { opacity: 0.92 }, { opacity: 0, duration: 0.36, ease: "power2.out", immediateRender: false }, tOops);
+      tl.fromTo("#camera", { x: -18, y: 10 }, { x: 0, y: 0, duration: 0.44, ease: "elastic.out(1.5, 0.26)", immediateRender: false }, tOops);
+      tl.fromTo("#stk-crac", { autoAlpha: 0, scale: 0.45 }, { autoAlpha: 1, scale: 1, duration: 0.28, ease: "back.out(2.2)", immediateRender: false }, tOops);
+      tl.to("#stk-crac", { autoAlpha: 0, scale: 0.85, duration: 0.25, ease: "power2.in" }, tOops + 2.2);
+
+      const kWrap = document.getElementById("karaoke-wrap");
+      if (kWrap && groups.length > 0) {
+        groups.forEach((grp) => {
+          const words = Array.isArray(grp.words) ? grp.words : [];
+          if (!words.length) return;
+
+          const gEl = document.createElement("div");
+          gEl.className = "k-group";
+
+          words.forEach((w) => {
+            const wEl = document.createElement("span");
+            wEl.className = "k-word";
+            wEl.textContent = w.text || w.word || "";
+            gEl.appendChild(wEl);
+
+            const wStart = Number(w.start);
+            const wEnd = Number(w.end);
+            if (!Number.isNaN(wStart)) {
+              tl.set(wEl, { backgroundColor: "#f43f5e", color: "#ffffff", scale: 1.09 }, wStart);
+              if (!Number.isNaN(wEnd) && wEnd > wStart) {
+                tl.set(wEl, { backgroundColor: "rgba(30, 14, 58, 0.56)", color: "#ffffff", scale: 1.0 }, wEnd);
+              }
+            }
+          });
+
+          kWrap.appendChild(gEl);
+
+          const gStart = Number(grp.start);
+          const gEnd = Number(grp.end);
+          if (!Number.isNaN(gStart)) tl.set(gEl, { display: "flex", autoAlpha: 1 }, gStart);
+          if (!Number.isNaN(gEnd)) tl.set(gEl, { display: "none", autoAlpha: 0 }, gEnd + 0.08);
+        });
+      }
+
+      tl.to({}, { duration: 0.01 }, totalDur);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      window.mainTimeline = tl;
+    })();
+  </script>
+</body>
+</html>
