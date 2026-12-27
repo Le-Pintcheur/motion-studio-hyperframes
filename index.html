@@ -2,15 +2,16 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <title>Test Studio HyperFrames</title>
+  <title>Messi vs CR7 — La vérité sur les buts en sélection</title>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="assets/timings.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 1080px;
       height: 1920px;
       overflow: hidden;
-      background: #071911;
+      background: #061710;
       font-family: "Inter", "Segoe UI", Arial, sans-serif;
       color: #f4f7f5;
     }
@@ -20,7 +21,7 @@
       height: 1920px;
       overflow: hidden;
       background:
-        radial-gradient(circle at 50% 35%, rgba(28, 128, 76, 0.42) 0%, rgba(10, 36, 23, 0.92) 55%, #05110b 100%);
+        radial-gradient(circle at 50% 34%, rgba(28, 128, 76, 0.44) 0%, rgba(9, 34, 22, 0.94) 55%, #04100a 100%);
     }
     .grid-bg {
       position: absolute;
@@ -29,225 +30,622 @@
         linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
       background-size: 72px 72px;
-      opacity: 0.55;
+      opacity: 0.5;
+    }
+    .rays {
+      position: absolute;
+      inset: -300px;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(43, 217, 124, 0.05) 0deg 10deg,
+        transparent 10deg 20deg
+      );
+      pointer-events: none;
     }
     .nav-bar {
       position: absolute;
-      top: 72px;
+      top: 66px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
-      gap: 16px;
-      z-index: 10;
+      gap: 12px;
+      z-index: 20;
     }
     .pill {
-      padding: 12px 26px;
+      padding: 11px 22px;
       border-radius: 999px;
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
       border: 2px solid rgba(56, 224, 132, 0.35);
-      color: rgba(244, 247, 245, 0.65);
-      background: rgba(7, 25, 17, 0.65);
+      color: rgba(244, 247, 245, 0.62);
+      background: rgba(7, 25, 17, 0.72);
     }
-    .pill.active {
-      background: #2bd97c;
-      color: #05160d;
-      border-color: #2bd97c;
-      box-shadow: 0 0 28px rgba(43, 217, 124, 0.45);
+    .scene {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
     }
     .chapter-badge {
       position: absolute;
-      top: 195px;
+      top: 176px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
     }
     .elem-box {
-      width: 96px;
-      height: 96px;
+      width: 92px;
+      height: 92px;
       border: 4px solid #35e085;
       border-radius: 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: rgba(16, 62, 38, 0.72);
-      box-shadow: 0 0 24px rgba(53, 224, 133, 0.25);
+      background: rgba(16, 62, 38, 0.78);
+      box-shadow: 0 0 24px rgba(53, 224, 133, 0.28);
     }
-    .elem-num { font-size: 18px; color: #7af2b0; font-weight: 700; align-self: flex-start; margin-left: 10px; line-height: 1; }
-    .elem-sym { font-size: 46px; font-weight: 900; color: #ffffff; line-height: 1; }
-    .elem-word { font-size: 58px; font-weight: 900; letter-spacing: 0.05em; }
+    .elem-num { font-size: 16px; color: #7af2b0; font-weight: 800; align-self: flex-start; margin-left: 10px; line-height: 1; }
+    .elem-sym { font-size: 46px; font-weight: 900; color: #fff; line-height: 1; }
+    .elem-word { font-size: 54px; font-weight: 900; letter-spacing: 0.05em; }
 
-    .counter-stage {
+    .vs-row {
       position: absolute;
-      top: 430px;
-      left: 0;
-      width: 1080px;
+      top: 390px;
+      left: 54px;
+      width: 972px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .player-card {
+      width: 446px;
+      padding: 40px 28px;
+      border-radius: 30px;
+      background: rgba(8, 28, 19, 0.92);
+      text-align: center;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+    }
+    .card-messi { border: 5px solid #2bd97c; }
+    .card-cr7   { border: 5px solid #e5b84b; }
+    .avatar-circle {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 62px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+    .av-messi { background: linear-gradient(135deg, #1b9aaa, #2bd97c); color: #05160d; border: 6px solid #7af2b0; }
+    .av-cr7   { background: linear-gradient(135deg, #b83b3b, #e5b84b); color: #1a0d08; border: 6px solid #f6d57a; }
+    .p-name { font-size: 40px; font-weight: 900; letter-spacing: 0.04em; }
+    .p-team { font-size: 24px; font-weight: 700; opacity: 0.72; margin-top: 6px; letter-spacing: 0.08em; }
+    .p-big  { font-size: 122px; font-weight: 900; margin-top: 22px; line-height: 1; }
+    .p-sub  { font-size: 26px; font-weight: 800; margin-top: 10px; opacity: 0.85; letter-spacing: 0.06em; }
+    .vs-badge {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: #0b2418;
+      border: 4px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 900;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      box-shadow: 0 0 30px rgba(0,0,0,0.7);
+    }
+
+    .hook-banner {
+      position: absolute;
+      top: 1050px;
+      left: 80px;
+      width: 920px;
       text-align: center;
     }
-    .counter-val {
-      font-size: 188px;
+    .hook-line { font-size: 48px; font-weight: 900; margin-bottom: 16px; }
+
+    .stamp {
+      position: absolute;
+      top: 1120px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-8deg) scale(2.1);
+      border: 9px solid #ff4d4d;
+      color: #ff4d4d;
+      background: rgba(25, 6, 6, 0.9);
+      padding: 16px 46px;
+      border-radius: 18px;
+      font-size: 68px;
       font-weight: 900;
-      color: #ffffff;
-      text-shadow: 0 10px 45px rgba(43, 217, 124, 0.35);
-      line-height: 1;
+      letter-spacing: 0.1em;
+      opacity: 0;
+      z-index: 15;
+      box-shadow: 0 0 40px rgba(255, 77, 77, 0.45);
+      white-space: nowrap;
     }
-    .counter-label {
-      margin-top: 20px;
-      font-size: 42px;
+
+    .panel {
+      position: absolute;
+      top: 340px;
+      left: 72px;
+      width: 936px;
+      background: rgba(9, 29, 20, 0.92);
+      border: 4px solid rgba(53, 224, 133, 0.4);
+      border-radius: 30px;
+      padding: 46px 48px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+    .panel-title {
+      font-size: 32px;
       font-weight: 800;
       letter-spacing: 0.08em;
       color: #7af2b0;
       text-transform: uppercase;
+      margin-bottom: 32px;
+      text-align: center;
     }
+    .bar-row { margin-bottom: 32px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 34px; font-weight: 800; margin-bottom: 12px; }
+    .bar-track { width: 100%; height: 42px; border-radius: 21px; background: rgba(255,255,255,0.1); overflow: hidden; }
+    .bar-fill-green { height: 100%; width: 0%; background: linear-gradient(90deg, #169a55, #3df293); border-radius: 21px; }
+    .bar-fill-gold  { height: 100%; width: 0%; background: linear-gradient(90deg, #b88424, #f4cb5a); border-radius: 21px; }
 
-    .card-stage {
+    .prey-grid {
       position: absolute;
-      top: 760px;
-      left: 110px;
-      width: 860px;
-      background: rgba(10, 32, 21, 0.92);
-      border: 4px solid #e5b84b;
-      border-radius: 30px;
-      padding: 46px 50px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      top: 860px;
+      left: 72px;
+      width: 936px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
     }
-    .card-title {
-      font-size: 38px;
-      font-weight: 800;
-      color: #e5b84b;
-      margin-bottom: 26px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .bar-row { margin-bottom: 24px; }
-    .bar-head {
+    .prey-item {
+      background: rgba(16, 42, 29, 0.9);
+      border: 3px solid rgba(229, 184, 75, 0.45);
+      border-radius: 18px;
+      padding: 20px 26px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       font-size: 30px;
-      font-weight: 700;
-      margin-bottom: 10px;
+      font-weight: 800;
     }
-    .bar-track {
-      width: 100%;
-      height: 28px;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.1);
-      overflow: hidden;
-    }
-    .bar-fill-green { height: 100%; width: 0%; background: linear-gradient(90deg, #1aa35b, #3df293); border-radius: 14px; }
-    .bar-fill-gold  { height: 100%; width: 0%; background: linear-gradient(90deg, #c9942c, #f4cb5a); border-radius: 14px; }
+    .prey-goals { color: #f4cb5a; font-size: 36px; font-weight: 900; }
 
-    .stamp {
-      position: absolute;
-      top: 1130px;
-      left: 50%;
-      transform: translateX(-50%) rotate(-8deg) scale(2.2);
-      border: 9px solid #2bd97c;
-      color: #2bd97c;
-      background: rgba(5, 22, 13, 0.85);
-      padding: 18px 46px;
-      border-radius: 18px;
-      font-size: 68px;
-      font-weight: 900;
-      letter-spacing: 0.12em;
-      opacity: 0;
-      box-shadow: 0 0 36px rgba(43, 217, 124, 0.4);
+    .stat-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 10px;
     }
+    .stat-box {
+      border-radius: 24px;
+      padding: 36px 24px;
+      text-align: center;
+      background: rgba(6, 20, 14, 0.85);
+    }
+    .stat-box.messi { border: 4px solid #2bd97c; }
+    .stat-box.cr7   { border: 4px solid #e5b84b; }
+    .stat-big { font-size: 108px; font-weight: 900; line-height: 1; }
+    .stat-lbl { font-size: 26px; font-weight: 800; margin-top: 12px; opacity: 0.82; text-transform: uppercase; }
+    .stat-sub { font-size: 28px; font-weight: 800; margin-top: 14px; }
+
+    .dot-row {
+      margin: 26px 0 38px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .star-dot {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      font-weight: 900;
+    }
+    .dot-messi { background: #2bd97c; color: #05160d; box-shadow: 0 0 22px rgba(43,217,124,0.55); }
+    .dot-cr7   { background: #e5b84b; color: #1a1004; box-shadow: 0 0 22px rgba(229,184,75,0.45); }
+    .dot-empty { background: transparent; border: 3px dashed rgba(255,255,255,0.28); color: rgba(255,255,255,0.35); }
+    .ko-label  { font-size: 32px; font-weight: 900; letter-spacing: 0.04em; margin-bottom: 10px; }
+
+    .trophy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 16px;
+    }
+    .trophy-item {
+      border-radius: 22px;
+      padding: 26px;
+      text-align: center;
+      background: rgba(6, 22, 15, 0.9);
+      border: 3px solid rgba(53,224,133,0.4);
+    }
+    .trophy-num { font-size: 64px; font-weight: 900; color: #3df293; }
+    .trophy-txt { font-size: 26px; font-weight: 800; margin-top: 8px; }
+
+    .final-verdict-box {
+      position: absolute;
+      top: 990px;
+      left: 72px;
+      width: 936px;
+      padding: 40px;
+      border-radius: 28px;
+      background: rgba(10, 32, 22, 0.94);
+      border: 4px solid #f4cb5a;
+      text-align: center;
+    }
+    .fv-line { font-size: 44px; font-weight: 900; margin-bottom: 16px; }
 
     .subtitle-box {
       position: absolute;
-      bottom: 230px;
-      left: 70px;
-      width: 940px;
+      bottom: 210px;
+      left: 60px;
+      width: 960px;
       text-align: center;
-      font-size: 46px;
-      font-weight: 800;
+      font-size: 44px;
+      font-weight: 900;
       line-height: 1.3;
-      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.9);
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.95);
+      background: rgba(4, 14, 10, 0.55);
+      padding: 16px 26px;
+      border-radius: 18px;
+      z-index: 30;
     }
     .hl { color: #3df293; }
     .hl-gold { color: #f4cb5a; }
+    .hl-red { color: #ff5e5e; }
   </style>
 </head>
 <body>
-  <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
-    <div class="grid-bg clip" data-start="0" data-duration="10" data-track-index="0"></div>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="150" data-width="1080" data-height="1920">
+    <div class="rays clip" data-start="0" data-duration="150" data-track-index="0"></div>
+    <div class="grid-bg clip" data-start="0" data-duration="150" data-track-index="1"></div>
 
-    <audio class="clip" data-start="0" data-duration="10" data-track-index="1" data-volume="1" src="assets/voice.mp3"></audio>
+    <audio class="clip" data-start="0" data-duration="150" data-track-index="2" data-volume="1" src="assets/voice.mp3"></audio>
 
-    <div class="nav-bar clip" data-start="0" data-duration="10" data-track-index="2">
-      <div class="pill active" id="p1">TEST</div>
-      <div class="pill" id="p2">TECH</div>
-      <div class="pill" id="p3">DRIVE</div>
+    <div class="nav-bar clip" data-start="0" data-duration="150" data-track-index="3">
+      <div class="pill" id="p-qualifs">QUALIFS</div>
+      <div class="pill" id="p-mondial">MONDIAL</div>
+      <div class="pill" id="p-knockout">K.O.</div>
+      <div class="pill" id="p-passes">PASSES</div>
+      <div class="pill" id="p-verdict">VERDICT</div>
     </div>
 
-    <div class="chapter-badge clip" id="chapter" data-start="0" data-duration="10" data-track-index="3">
-      <div class="elem-box">
-        <div class="elem-num">01</div>
-        <div class="elem-sym">Te</div>
+    <div class="scene clip" id="sc-intro" data-start="0" data-duration="150" data-track-index="4">
+      <div class="chapter-badge">
+        <div class="elem-box"><div class="elem-num">00</div><div class="elem-sym">Vs</div></div>
+        <div class="elem-word">SÉLECTIONS</div>
       </div>
-      <div class="elem-word">ST PIPELINE</div>
-    </div>
 
-    <div class="counter-stage clip" id="counter-stage" data-start="0" data-duration="10" data-track-index="4">
-      <div class="counter-val"><span id="num">0</span>%</div>
-      <div class="counter-label">Crédits Flow économisés</div>
-    </div>
-
-    <div class="card-stage clip" id="card" data-start="0" data-duration="10" data-track-index="5">
-      <div class="card-title">Bilan du test technique</div>
-      <div class="bar-row">
-        <div class="bar-head"><span>Animation HyperFrames</span><span class="hl">100%</span></div>
-        <div class="bar-track"><div class="bar-fill-green" id="bar1"></div></div>
+      <div class="vs-row">
+        <div class="player-card card-cr7">
+          <div class="avatar-circle av-cr7">CR7</div>
+          <div class="p-name">RONALDO</div>
+          <div class="p-team">PORTUGAL</div>
+          <div class="p-big hl-gold" id="cnt-cr7">0</div>
+          <div class="p-sub">BUTS EN SÉLECTION</div>
+        </div>
+        <div class="vs-badge">VS</div>
+        <div class="player-card card-messi">
+          <div class="avatar-circle av-messi">LM10</div>
+          <div class="p-name">MESSI</div>
+          <div class="p-team">ARGENTINE</div>
+          <div class="p-big hl" id="cnt-messi">0</div>
+          <div class="p-sub">BUTS EN SÉLECTION</div>
+        </div>
       </div>
-      <div class="bar-row">
-        <div class="bar-head"><span>Voix off edge-tts</span><span class="hl-gold">GRATUIT</span></div>
-        <div class="bar-track"><div class="bar-fill-gold" id="bar2"></div></div>
+
+      <div class="hook-banner">
+        <div class="hook-line">« RONALDO ÉCRASE MESSI ? »</div>
+        <div class="hook-line hl-gold" style="font-size:36px;">20 buts d'écart sur le papier...</div>
+      </div>
+
+      <div class="stamp" id="st-naive">TRÈS NAÏVE</div>
+    </div>
+
+    <div class="scene clip" id="sc-qualifs" data-start="0" data-duration="150" data-track-index="5">
+      <div class="chapter-badge">
+        <div class="elem-box"><div class="elem-num">01</div><div class="elem-sym">Qu</div></div>
+        <div class="elem-word">ALIFICATIONS</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Part des buts inscrits en éliminatoires</div>
+        <div class="bar-row">
+          <div class="bar-head"><span>CR7 · Euro + Mondial (82 / 146)</span><span class="hl-gold">56%</span></div>
+          <div class="bar-track"><div class="bar-fill-gold" id="q-bar-cr7"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>MESSI · Zone CONMEBOL (36 / 126)</span><span class="hl">29%</span></div>
+          <div class="bar-track"><div class="bar-fill-green" id="q-bar-messi"></div></div>
+        </div>
+        <div style="text-align:center;font-size:28px;font-weight:800;opacity:0.8;margin-top:14px;">
+          Argentine : Brésil, Uruguay, Colombie, Chili en boucle
+        </div>
+      </div>
+
+      <div class="prey-grid" id="prey-grid">
+        <div class="prey-item"><span>Lituanie</span><span class="prey-goals">7 buts</span></div>
+        <div class="prey-item"><span>Andorre</span><span class="prey-goals">6 buts</span></div>
+        <div class="prey-item"><span>Luxembourg</span><span class="prey-goals">5 buts</span></div>
+        <div class="prey-item"><span>Arménie</span><span class="prey-goals">5 buts</span></div>
+        <div class="prey-item"><span>Lettonie</span><span class="prey-goals">5 buts</span></div>
+        <div class="prey-item"><span>Îles Féroé</span><span class="prey-goals">4 buts</span></div>
+        <div class="prey-item"><span>Estonie</span><span class="prey-goals">4 buts</span></div>
+        <div class="prey-item"><span>Suède</span><span class="prey-goals">7 buts</span></div>
+      </div>
+
+      <div class="stamp" id="st-pad" style="top:1320px;">STAT PADDING</div>
+    </div>
+
+    <div class="scene clip" id="sc-mondial" data-start="0" data-duration="150" data-track-index="6">
+      <div class="chapter-badge">
+        <div class="elem-box"><div class="elem-num">02</div><div class="elem-sym">Mo</div></div>
+        <div class="elem-word">NDIAL (2006–2026)</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Phase finale de la Coupe du Monde</div>
+        <div class="stat-compare">
+          <div class="stat-box messi">
+            <div class="p-name hl">MESSI</div>
+            <div class="stat-big hl" id="wc-messi">0</div>
+            <div class="stat-lbl">BUTS · 34 MATCHS</div>
+            <div class="stat-sub hl">12 passes déc.</div>
+          </div>
+          <div class="stat-box cr7">
+            <div class="p-name hl-gold">CR7</div>
+            <div class="stat-big hl-gold" id="wc-cr7">0</div>
+            <div class="stat-lbl">BUTS · 27 MATCHS</div>
+            <div class="stat-sub hl-gold">2 passes déc.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:46px;">
+          <div class="panel-title" style="margin-bottom:22px;">Implication (Buts + Passes) / 90 min</div>
+          <div class="bar-row">
+            <div class="bar-head"><span>MESSI</span><span class="hl">0.97 / 90 min</span></div>
+            <div class="bar-track"><div class="bar-fill-green" id="ga-messi"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>CR7</span><span class="hl-gold">0.53 / 90 min</span></div>
+            <div class="bar-track"><div class="bar-fill-gold" id="ga-cr7"></div></div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="stamp clip" id="stamp" data-start="0" data-duration="10" data-track-index="6">VALIDÉ</div>
+    <div class="scene clip" id="sc-knockout" data-start="0" data-duration="150" data-track-index="7">
+      <div class="chapter-badge">
+        <div class="elem-box"><div class="elem-num">03</div><div class="elem-sym">Ko</div></div>
+        <div class="elem-word">ÉLIMINATION DIRECTE</div>
+      </div>
 
-    <div class="subtitle-box clip" id="sub1" data-start="0" data-duration="3.5" data-track-index="7">
-      Test du studio <span class="hl">motion design</span> réussi.
+      <div class="panel">
+        <div class="panel-title">Buts en phase à élimination directe (Mondial)</div>
+
+        <div class="ko-label hl">MESSI · 7 BUTS EN 17 MATCHS</div>
+        <div class="dot-row" id="ko-messi-dots">
+          <div class="star-dot dot-messi">★</div>
+          <div class="star-dot dot-messi">★</div>
+          <div class="star-dot dot-messi">★</div>
+          <div class="star-dot dot-messi">★</div>
+          <div class="star-dot dot-messi">★</div>
+          <div class="star-dot dot-messi">★</div>
+          <div class="star-dot dot-messi">★</div>
+        </div>
+        <div style="font-size:26px;font-weight:700;opacity:0.85;margin-top:-18px;margin-bottom:44px;">
+          Dont <span class="hl">2 buts en Finale 2022</span> vs France
+        </div>
+
+        <div class="ko-label hl-gold">CR7 · 1 BUT EN 10 MATCHS</div>
+        <div class="dot-row" id="ko-cr7-dots">
+          <div class="star-dot dot-cr7">1</div>
+          <div class="star-dot dot-empty">0</div>
+          <div class="star-dot dot-empty">0</div>
+          <div class="star-dot dot-empty">0</div>
+          <div class="star-dot dot-empty">0</div>
+          <div class="star-dot dot-empty">0</div>
+          <div class="star-dot dot-empty">0</div>
+        </div>
+        <div style="font-size:26px;font-weight:700;opacity:0.85;margin-top:-18px;">
+          1 penalty (2026) · <span class="hl-red">0 but de 2006 à 2022</span>
+        </div>
+      </div>
+
+      <div class="stamp" id="st-ghost" style="top:1160px;">FANTÔME</div>
     </div>
-    <div class="subtitle-box clip" id="sub2" data-start="3.5" data-duration="3.5" data-track-index="8">
-      <span class="hl-gold">HyperFrames</span> anime, la voix off est gratuite.
+
+    <div class="scene clip" id="sc-passes" data-start="0" data-duration="150" data-track-index="8">
+      <div class="chapter-badge">
+        <div class="elem-box"><div class="elem-num">04</div><div class="elem-sym">Pa</div></div>
+        <div class="elem-word">SSES DÉCISIVES</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Création en phase finale de Coupe du Monde</div>
+        <div class="stat-compare">
+          <div class="stat-box messi">
+            <div class="p-name hl">MESSI</div>
+            <div class="stat-big hl">12</div>
+            <div class="stat-lbl">PASSES DÉCISIVES</div>
+          </div>
+          <div class="stat-box cr7">
+            <div class="p-name hl-gold">CR7</div>
+            <div class="stat-big hl-gold">2</div>
+            <div class="stat-lbl">PASSES DÉCISIVES</div>
+          </div>
+        </div>
+
+        <div style="margin-top:46px;text-align:center;">
+          <div style="font-size:74px;font-weight:900;color:#3df293;">6× PLUS</div>
+          <div style="font-size:32px;font-weight:800;margin-top:12px;opacity:0.88;">
+            Un vrai meneur fait marquer toute son équipe
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="subtitle-box clip" id="sub3" data-start="7" data-duration="3" data-track-index="9">
-      Le MP4 part dans ton <span class="hl">Google Drive</span>.
+
+    <div class="scene clip" id="sc-verdict" data-start="0" data-duration="150" data-track-index="9">
+      <div class="chapter-badge">
+        <div class="elem-box"><div class="elem-num">05</div><div class="elem-sym">Ve</div></div>
+        <div class="elem-word">RDICT FINAL</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Palmarès & Grands Rendez-Vous (Messi)</div>
+        <div class="trophy-grid">
+          <div class="trophy-item">
+            <div class="trophy-num">1×</div>
+            <div class="trophy-txt">Coupe du Monde (2022)</div>
+          </div>
+          <div class="trophy-item">
+            <div class="trophy-num">2×</div>
+            <div class="trophy-txt">Copa América (2021, 2024)</div>
+          </div>
+          <div class="trophy-item">
+            <div class="trophy-num">2×</div>
+            <div class="trophy-txt">Ballon d'Or du Mondial</div>
+          </div>
+          <div class="trophy-item">
+            <div class="trophy-num">2</div>
+            <div class="trophy-txt">Buts en finale de Mondial</div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:34px;font-size:30px;font-weight:800;color:#f4cb5a;">
+          CR7 : 0 Coupe du Monde · 0 but en finale d'Euro ou Mondial
+        </div>
+      </div>
+
+      <div class="final-verdict-box">
+        <div class="fv-line">PLUS DE BUTS ? <span class="hl-gold">OUI (146 vs 126)</span></div>
+        <div class="fv-line" style="margin-bottom:0;">PLUS IMPORTANTS ?</div>
+      </div>
+
+      <div class="stamp" id="st-no" style="top:1220px;font-size:110px;padding:18px 80px;">NON</div>
     </div>
+
+    <div class="subtitle-box clip" id="sub-display" data-start="0" data-duration="150" data-track-index="10"></div>
   </div>
 
   <script>
+    const T = window.__STUDIO_TIMINGS__ || {
+      totalDuration: 150,
+      scenes: {
+        intro:    { start: 0,   duration: 24 },
+        qualifs:  { start: 24,  duration: 30 },
+        mondial:  { start: 54,  duration: 26 },
+        knockout: { start: 80,  duration: 28 },
+        passes:   { start: 108, duration: 20 },
+        verdict:  { start: 128, duration: 22 }
+      },
+      subtitles: []
+    };
+
+    const S = T.scenes;
     const tl = gsap.timeline({ paused: true });
-    const counter = { val: 0 };
 
-    tl.from("#chapter", { opacity: 0, y: -40, duration: 0.6, ease: "power3.out" }, 0.1);
-    tl.from("#counter-stage", { opacity: 0, scale: 0.85, duration: 0.5, ease: "back.out(1.4)" }, 0.4);
-    tl.to(counter, {
-      val: 100,
-      duration: 2.0,
-      ease: "power2.out",
+    function activatePill(id, at) {
+      ["#p-qualifs", "#p-mondial", "#p-knockout", "#p-passes", "#p-verdict"].forEach(p => {
+        tl.to(p, {
+          backgroundColor: p === id ? "#2bd97c" : "rgba(7,25,17,0.72)",
+          color: p === id ? "#05160d" : "rgba(244,247,245,0.62)",
+          borderColor: p === id ? "#2bd97c" : "rgba(56,224,132,0.35)",
+          duration: 0.25
+        }, at);
+      });
+    }
+
+    const cr7Obj = { v: 0 }, lmObj = { v: 0 };
+    tl.to("#sc-intro", { opacity: 1, duration: 0.4 }, S.intro.start);
+    tl.to(cr7Obj, {
+      v: 146, duration: 2.2, ease: "power2.out",
+      onUpdate: () => { document.getElementById("cnt-cr7").textContent = Math.round(cr7Obj.v); }
+    }, S.intro.start + 0.5);
+    tl.to(lmObj, {
+      v: 126, duration: 2.2, ease: "power2.out",
+      onUpdate: () => { document.getElementById("cnt-messi").textContent = Math.round(lmObj.v); }
+    }, S.intro.start + 0.9);
+    tl.to("#st-naive", { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, S.intro.start + Math.min(8.5, S.intro.duration * 0.45));
+    tl.to("#sc-intro", { opacity: 0, duration: 0.35 }, S.intro.start + S.intro.duration - 0.4);
+
+    activatePill("#p-qualifs", S.qualifs.start);
+    tl.to("#sc-qualifs", { opacity: 1, duration: 0.4 }, S.qualifs.start);
+    tl.to("#q-bar-cr7", { width: "56%", duration: 1.8, ease: "power2.out" }, S.qualifs.start + 1.2);
+    tl.to("#q-bar-messi", { width: "29%", duration: 1.8, ease: "power2.out" }, S.qualifs.start + 2.0);
+    tl.from("#prey-grid .prey-item", { opacity: 0, y: 24, stagger: 0.22, duration: 0.4, ease: "power2.out" }, S.qualifs.start + 4.5);
+    tl.to("#st-pad", { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, S.qualifs.start + S.qualifs.duration * 0.65);
+    tl.to("#sc-qualifs", { opacity: 0, duration: 0.35 }, S.qualifs.start + S.qualifs.duration - 0.4);
+
+    activatePill("#p-mondial", S.mondial.start);
+    const wcM = { v: 0 }, wcC = { v: 0 };
+    tl.to("#sc-mondial", { opacity: 1, duration: 0.4 }, S.mondial.start);
+    tl.to(wcM, {
+      v: 21, duration: 1.8, ease: "power2.out",
+      onUpdate: () => { document.getElementById("wc-messi").textContent = Math.round(wcM.v); }
+    }, S.mondial.start + 1.0);
+    tl.to(wcC, {
+      v: 11, duration: 1.8, ease: "power2.out",
+      onUpdate: () => { document.getElementById("wc-cr7").textContent = Math.round(wcC.v); }
+    }, S.mondial.start + 1.5);
+    tl.to("#ga-messi", { width: "97%", duration: 1.6, ease: "power2.out" }, S.mondial.start + 4.2);
+    tl.to("#ga-cr7", { width: "53%", duration: 1.6, ease: "power2.out" }, S.mondial.start + 4.8);
+    tl.to("#sc-mondial", { opacity: 0, duration: 0.35 }, S.mondial.start + S.mondial.duration - 0.4);
+
+    activatePill("#p-knockout", S.knockout.start);
+    tl.to("#sc-knockout", { opacity: 1, duration: 0.4 }, S.knockout.start);
+    tl.from("#ko-messi-dots .star-dot", { opacity: 0, scale: 0.3, stagger: 0.25, duration: 0.35, ease: "back.out(1.7)" }, S.knockout.start + 1.0);
+    tl.from("#ko-cr7-dots .star-dot", { opacity: 0, scale: 0.3, stagger: 0.2, duration: 0.35, ease: "back.out(1.5)" }, S.knockout.start + 5.0);
+    tl.to("#st-ghost", { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, S.knockout.start + S.knockout.duration * 0.72);
+    tl.to("#sc-knockout", { opacity: 0, duration: 0.35 }, S.knockout.start + S.knockout.duration - 0.4);
+
+    activatePill("#p-passes", S.passes.start);
+    tl.to("#sc-passes", { opacity: 1, duration: 0.4 }, S.passes.start);
+    tl.from("#sc-passes .stat-box", { opacity: 0, y: 40, stagger: 0.35, duration: 0.55, ease: "power3.out" }, S.passes.start + 0.6);
+    tl.to("#sc-passes", { opacity: 0, duration: 0.35 }, S.passes.start + S.passes.duration - 0.4);
+
+    activatePill("#p-verdict", S.verdict.start);
+    tl.to("#sc-verdict", { opacity: 1, duration: 0.4 }, S.verdict.start);
+    tl.from("#sc-verdict .trophy-item", { opacity: 0, scale: 0.85, stagger: 0.28, duration: 0.45, ease: "back.out(1.4)" }, S.verdict.start + 0.8);
+    tl.from(".final-verdict-box", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, S.verdict.start + S.verdict.duration * 0.48);
+    tl.to("#st-no", { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.0)" }, S.verdict.start + S.verdict.duration * 0.72);
+
+    const subEl = document.getElementById("sub-display");
+    const subs = T.subtitles || [];
+    const clock = { t: 0 };
+    tl.to(clock, {
+      t: T.totalDuration,
+      duration: T.totalDuration,
+      ease: "none",
       onUpdate: () => {
-        document.getElementById("num").textContent = Math.round(counter.val);
+        const cur = clock.t;
+        let text = "";
+        for (let i = 0; i < subs.length; i++) {
+          if (cur >= subs[i].start && cur <= subs[i].end) {
+            text = subs[i].text;
+            break;
+          }
+        }
+        subEl.textContent = text;
+        subEl.style.opacity = text ? "1" : "0";
       }
-    }, 0.5);
-
-    tl.from("#card", { opacity: 0, y: 80, duration: 0.7, ease: "power3.out" }, 2.6);
-    tl.to("#bar1", { width: "100%", duration: 1.4, ease: "power2.out" }, 3.2);
-    tl.to("#bar2", { width: "100%", duration: 1.4, ease: "power2.out" }, 3.8);
-
-    tl.to("#p1", { backgroundColor: "rgba(7,25,17,0.65)", color: "rgba(244,247,245,0.65)", duration: 0.2 }, 3.4);
-    tl.to("#p2", { backgroundColor: "#2bd97c", color: "#05160d", duration: 0.2 }, 3.4);
-    tl.to("#p2", { backgroundColor: "rgba(7,25,17,0.65)", color: "rgba(244,247,245,0.65)", duration: 0.2 }, 6.9);
-    tl.to("#p3", { backgroundColor: "#2bd97c", color: "#05160d", duration: 0.2 }, 6.9);
-
-    tl.to("#stamp", { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 6.8);
+    }, 0);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["main"] = tl;
