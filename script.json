@@ -1,31 +1,77 @@
 {
   "voice": "fr-FR-HenriNeural",
-  "rate": "+7%",
-  "pause_between_scenes": 0.35,
+  "rate": "+4%",
+  "gap_seconds": 0.4,
   "scenes": [
     {
       "id": "intro",
-      "text": "Cent quarante-six buts en sélection pour Cristiano Ronaldo. Cent vingt-six pour Lionel Messi. Vingt buts d'écart ! Et déjà, on entend partout que Ronaldo écrase Messi avec son pays. C'est une comparaison naïve. Très naïve. Les statistiques, c'est bien. Les comprendre, c'est mieux. Parce qu'en équipe nationale, ce qui compte, ce n'est pas combien de buts tu marques... C'est où, et contre qui, tu les marques."
+      "title": "01 · LE CHIFFRE BRUT",
+      "text": "Cent quarante-six buts pour Cristiano Ronaldo. Cent vingt-six pour Lionel Messi. À première vue, le débat semble plié : Ronaldo a vingt buts d'avance en sélection. Sauf que regarder juste le total sans regarder le contexte, c'est une lecture très naïve. Quand on trie ces buts par niveau, par compétition et par moment décisif, tout bascule.",
+      "cues": [
+        { "id": "intro_cr7", "match": ["quarante-six", "146", "ronaldo"] },
+        { "id": "intro_messi", "match": ["vingt-six", "126", "messi"] },
+        { "id": "intro_gap", "match": ["vingt", "avance"] },
+        { "id": "intro_naive", "match": ["naïve", "naive", "lecture"] },
+        { "id": "intro_bascule", "match": ["bascule", "décisif", "decisif"] }
+      ]
     },
     {
       "id": "qualifs",
-      "text": "Commençons par les qualifications. Cristiano Ronaldo totalise quatre-vingt-deux buts en éliminatoires de l'Euro et de la Coupe du Monde. Quatre-vingt-deux buts sur cent quarante-six ! Ça représente cinquante-six pour cent de tout son record. Contre qui ? Regarde la liste : Lituanie, sept buts. Andorre, six buts. Luxembourg, Arménie, Lettonie, cinq buts chacun. Îles Féroé et Estonie, quatre buts. Pendant ce temps, Lionel Messi, lui, ne marque que trente-six buts en éliminatoires... dans la zone Amérique du Sud, où tu affrontes en boucle le Brésil, l'Uruguay, la Colombie et le Chili, sans aucun petit poucet."
+      "title": "02 · LES QUALIFICATIONS",
+      "text": "Première vérité : où Ronaldo a-t-il marqué ? Quatre-vingt-deux de ses cent quarante-six buts viennent des qualifications, soit cinquante-six pour cent de son total ! Contre des géants comme la Lituanie, Andorre, le Luxembourg, l'Arménie, la Lettonie, les Îles Féroé ou l'Estonie. Pendant ce temps, Messi joue en Amérique du Sud, où il faut affronter le Brésil, l'Uruguay ou la Colombie. Trente-six buts en qualifs, soit seulement vingt-neuf pour cent de son total. Ce n'est pas du débat, c'est du stat padding.",
+      "cues": [
+        { "id": "qual_82", "match": ["quatre-vingt-deux", "82", "qualifications"] },
+        { "id": "qual_56", "match": ["cinquante-six", "56"] },
+        { "id": "qual_prey", "match": ["lituanie", "andorre", "luxembourg"] },
+        { "id": "qual_messi", "match": ["pendant", "amérique", "amerique", "brésil", "bresil"] },
+        { "id": "qual_36", "match": ["trente-six", "36", "vingt-neuf"] },
+        { "id": "qual_stamp", "match": ["stat", "padding", "débat", "debat"] }
+      ]
     },
     {
       "id": "mondial",
-      "text": "Maintenant, passons au tournoi qui met tout le monde d'accord : la phase finale de la Coupe du Monde, édition deux mille vingt-six comprise. Et là, l'histoire change totalement. Lionel Messi affiche vingt et un buts et douze passes décisives en trente-quatre matchs. Cristiano Ronaldo ? Seulement onze buts et deux petites passes décisives en vingt-sept matchs. Presque deux fois moins de buts ! En implication par quatre-vingt-dix minutes, Messi est à zéro virgule quatre-vingt-dix-sept. Ronaldo tombe à zéro virgule cinquante-trois."
+      "title": "03 · COUPE DU MONDE",
+      "text": "Oublions les petits matchs. Passons à la plus grande scène du football : la Coupe du monde, deux mille six à deux mille vingt-six. Résultat ? Messi affiche vingt et un buts et douze passes décisives en trente-quatre matchs. Ronaldo ? Onze buts et deux petites passes en vingt-sept matchs. En moyenne, Messi est à zéro virgule soixante-deux but par match, contre zéro virgule quarante et un pour CR7. Et sur le seul Mondial deux mille vingt-six, Messi a encore claqué huit buts et quatre passes, contre trois buts et zéro passe pour Ronaldo.",
+      "cues": [
+        { "id": "wc_messi_21", "match": ["vingt et un", "21", "douze"] },
+        { "id": "wc_cr7_11", "match": ["onze", "11", "petites"] },
+        { "id": "wc_avg", "match": ["moyenne", "soixante-deux", "0,62"] },
+        { "id": "wc_2026", "match": ["huit", "quatre", "trois"] }
+      ]
     },
     {
       "id": "knockout",
-      "text": "Et si on zoome sur les matchs à élimination directe de la Coupe du Monde, là où la pression est maximale, c'est un véritable K.O. Lionel Messi a marqué sept buts en dix-sept matchs à élimination directe. Australie, Pays-Bas, Croatie, Cap-Vert, Égypte... et surtout un doublé historique en finale de Coupe du Monde deux mille vingt-deux contre la France ! Cristiano Ronaldo ? Un seul but en dix matchs. Un penalty en seizième de finale contre la Croatie en deux mille vingt-six. Entre deux mille six et deux mille vingt-deux, en huit matchs à élimination directe... zéro but. Transparent."
+      "title": "04 · MATCHS À ÉLIMINATION",
+      "text": "Mais le coup de grâce arrive maintenant : les matchs à élimination directe en Coupe du monde. Là où les jambes tremblent. Messi a marqué sept buts en dix-sept matchs à élimination directe, dont un doublé historique en finale contre la France en deux mille vingt-deux. Ronaldo ? Un seul but en dix matchs ! Et c'était un penalty contre la Croatie en deux mille vingt-six. De deux mille six à deux mille vingt-deux, pendant seize ans, zéro but en phase finale. Un fantôme quand l'histoire s'écrit.",
+      "cues": [
+        { "id": "ko_messi_7", "match": ["sept", "7", "dix-sept"] },
+        { "id": "ko_final", "match": ["doublé", "double", "france"] },
+        { "id": "ko_cr7_1", "match": ["seul", "penalty", "croatie"] },
+        { "id": "ko_zero", "match": ["seize", "zéro", "zero"] },
+        { "id": "ko_ghost", "match": ["fantôme", "fantome", "histoire"] }
+      ]
     },
     {
       "id": "passes",
-      "text": "Et il n'y a pas que les buts. Dans un tournoi international, un leader crée aussi pour ses coéquipiers. En Coupe du Monde, Messi délivre douze passes décisives contre seulement deux pour Ronaldo. Six fois plus ! Même quand il ne marque pas, il fait gagner son équipe. Tandis que sans buts offerts par ses milieux de terrain, Ronaldo disparaît dès que le niveau monte."
+      "title": "05 · CRÉATION & IMPACT",
+      "text": "Et le football ne se résume pas à pousser le ballon au fond. En Coupe du monde, Messi tourne à zéro virgule quatre-vingt-dix-sept implication décisive par quatre-vingt-dix minutes. Ronaldo plafonne à zéro virgule cinquante-trois. Douze passes décisives contre deux. Quand Ronaldo attend dans la surface, Messi crée, accélère, distribue et marque. Tout est transparent : un joueur maximise les chiffres, l'autre décide des matchs.",
+      "cues": [
+        { "id": "pa_messi_ga", "match": ["quatre-vingt-dix-sept", "0,97", "implication"] },
+        { "id": "pa_cr7_ga", "match": ["cinquante-trois", "0,53", "plafonne"] },
+        { "id": "pa_assists", "match": ["douze", "12", "deux"] },
+        { "id": "pa_trans", "match": ["transparent", "maximise", "décide"] }
+      ]
     },
     {
       "id": "verdict",
-      "text": "Au-delà des chiffres bruts, regarde le verdict final. À la tête de l'Argentine, Messi a soulevé une Coupe du Monde, deux Copas América et une Finalissima. Il compte deux Ballons d'Or du Mondial et un doublé en finale. Ronaldo ? Zéro Coupe du Monde, et zéro but en finale d'Euro ou de Mondial. Alors oui, cent quarante-six buts c'est plus que cent vingt-six. Mais est-ce que ses buts pèsent plus lourd dans l'histoire du football ? Non. Absolument pas."
+      "title": "06 · LE VERDICT",
+      "text": "Alors, est-ce que Ronaldo a plus de buts en sélection ? Oui, cent quarante-six contre cent vingt-six. Est-ce que ses buts valent autant que ceux de Messi ? Non, absolument pas ! Messi a la Coupe du monde deux mille vingt-deux, deux Copa América, la Finalissima, deux Ballons d'or du Mondial et un doublé en finale. Ronaldo n'a aucune Coupe du monde et zéro but en finale d'Euro ou de Mondial. En sélection, la quantité est portugaise. L'importance et l'histoire sont argentines.",
+      "cues": [
+        { "id": "ve_no", "match": ["non", "absolument"] },
+        { "id": "ve_trophies", "match": ["copa", "finalissima", "ballons"] },
+        { "id": "ve_cr7_zero", "match": ["aucune", "euro"] },
+        { "id": "ve_final", "match": ["quantité", "quantite", "argentines"] }
+      ]
     }
   ]
 }
