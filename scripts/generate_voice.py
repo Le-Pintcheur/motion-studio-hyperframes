@@ -59,25 +59,32 @@ async def synth_scene(text: str, voice: str, rate: str, pitch: str, out_mp3: Pat
     return words
 
 
-def build_subtitles(words, speaker: str, scene_start: float, scene_dur: float, max_words: int = 6):
+def build_karaoke_groups(words, scene_start: float, scene_dur: float, max_words: int = 4):
+    """Build elialody-style short karaoke caption groups with exact active-word timestamps."""
     if not words:
         return []
-    subs = []
+    groups = []
     for i in range(0, len(words), max_words):
         chunk = words[i : i + max_words]
         s = scene_start + chunk[0]["start"]
         e = scene_start + chunk[-1]["end"]
         if e - s < 0.35:
             e = min(scene_start + scene_dur, s + 0.55)
-        subs.append(
+        groups.append(
             {
-                "speaker": speaker,
                 "start": round(s, 3),
                 "end": round(e, 3),
-                "text": " ".join(w["word"] for w in chunk),
+                "words": [
+                    {
+                        "text": w["word"],
+                        "start": round(scene_start + w["start"], 3),
+                        "end": round(scene_start + w["end"], 3),
+                    }
+                    for w in chunk
+                ],
             }
         )
-    return subs
+    return groups
 
 
 def find_cue_time(words, patterns, scene_start: float, scene_dur: float, default_frac: float = 0.4) -> float:
@@ -99,88 +106,49 @@ def find_cue_time(words, patterns, scene_start: float, scene_dur: float, default
 
 def make_silence_mp3(duration: float, out_path: Path):
     subprocess.run(
-        [
-            "ffmpeg",
-            "-y",
-            "-f",
-            "lavfi",
-            "-i",
-            "anullsrc=r=24000:cl=mono",
-            "-t",
-            f"{duration:.3f}",
-            "-q:a",
-            "9",
-            str(out_path),
-        ],
-        check=True,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
+        ["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{duration:.3f}", "-q:a", "9", str(out_path)],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
 
 
-def generate_drama_music(total_duration: float, out_wav: Path):
-    """Synthesize a tense noir cinematic drone + slow heartbeat pulse (60 BPM)."""
+def generate_playful_music(total_duration: float, out_wav: Path):
+    """Synthesize a bright, cheerful, soft music-box / pastel storytime bed via FFmpeg."""
     dur = max(5.0, total_duration)
     fade_out_start = max(0.5, dur - 2.2)
-    # Minor suspenseful drone (A1=55Hz, C2=65.41Hz, E2=82.41Hz) + heartbeat pulse at 1Hz
+    # Cheerful C-major pentatonic gentle bell/pad arpeggio pulse
     expr = (
-        "0.26*sin(2*PI*55*t)"
-        "+0.18*sin(2*PI*65.41*t)"
-        "+0.10*sin(2*PI*164.81*t)*sin(2*PI*0.18*t)"
-        "+0.28*sin(2*PI*46*t)*pow(0.5+0.5*sin(2*PI*1.0*t),10)"
+        "0.22*sin(2*PI*261.63*t)*pow(0.5+0.5*sin(2*PI*0.75*t),2)"
+        "+0.18*sin(2*PI*329.63*t)*pow(0.5+0.5*sin(2*PI*0.75*t+1.5),2)"
+        "+0.16*sin(2*PI*392.00*t)*pow(0.5+0.5*sin(2*PI*0.75*t+3.0),2)"
+        "+0.14*sin(2*PI*523.25*t)*pow(0.5+0.5*sin(2*PI*1.5*t),6)"
     )
     af = (
-        f"lowpass=f=620,"
-        f"volume=0.88,"
-        f"afade=t=in:st=0:d=0.8,"
+        f"lowpass=f=1100,"
+        f"volume=0.55,"
+        f"afade=t=in:st=0:d=0.9,"
         f"afade=t=out:st={fade_out_start:.2f}:d=2.0"
     )
     subprocess.run(
-        [
-            "ffmpeg",
-            "-y",
-            "-f",
-            "lavfi",
-            "-i",
-            f"aevalsrc='{expr}':s=44100:d={dur:.2f}",
-            "-af",
-            af,
-            str(out_wav),
-        ],
-        check=True,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
+        ["ffmpeg", "-y", "-f", "lavfi", "-i", f"aevalsrc='{expr}':s=44100:d={dur:.2f}", "-af", af, str(out_wav)],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
-    print(f"[MUSIC] Generated noir drama heartbeat bed ({dur:.1f}s)")
+    print(f"[MUSIC] Generated cheerful pastel storytime bed ({dur:.1f}s)")
 
 
 def mix_voice_and_music(voice_mp3: Path, music_wav: Path, out_mp3: Path):
     subprocess.run(
         [
-            "ffmpeg",
-            "-y",
-            "-i",
-            str(voice_mp3),
-            "-i",
-            str(music_wav),
+            "ffmpeg", "-y", "-i", str(voice_mp3), "-i", str(music_wav),
             "-filter_complex",
             "[0:a]volume=1.0,aresample=44100[v];"
-            "[1:a]volume=0.18,aresample=44100[m];"
+            "[1:a]volume=0.14,aresample=44100[m];"
             "[v][m]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,"
             "alimiter=limit=0.95[out]",
-            "-map",
-            "[out]",
-            "-c:a",
-            "libmp3lame",
-            "-b:a",
-            "192k",
-            str(out_mp3),
+            "-map", "[out]", "-c:a", "libmp3lame", "-b:a", "192k", str(out_mp3),
         ],
-        check=True,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
-    print(f"[AUDIO] Mixed multi-voice + drama music -> {out_mp3.name}")
+    print(f"[AUDIO] Mixed Titi voice + playful music -> {out_mp3.name}")
 
 
 def patch_index_html_durations(total_duration: float):
@@ -199,41 +167,30 @@ async def main():
     AUDIO_TMP.mkdir(parents=True, exist_ok=True)
 
     script_data = json.loads((ROOT / "script.json").read_text(encoding="utf-8"))
-    default_voice = script_data.get("voice", "fr-FR-HenriNeural")
-    default_rate = script_data.get("rate", "+0%")
-    gap_seconds = float(script_data.get("gap_seconds", 0.25))
+    voice = script_data.get("voice", "fr-FR-EloiseNeural")
+    rate = script_data.get("rate", "+2%")
+    pitch = script_data.get("pitch", "+4Hz")
+    gap_seconds = float(script_data.get("gap_seconds", 0.3))
 
     gap_mp3 = AUDIO_TMP / "gap.mp3"
     make_silence_mp3(gap_seconds, gap_mp3)
 
     concat_list = []
     scenes_meta = {}
-    all_subs = []
+    all_karaoke = []
     all_cues = {}
     cursor = 0.0
 
     for idx, scene in enumerate(script_data["scenes"]):
         sid = scene["id"]
-        speaker = scene.get("speaker", "NARRATEUR")
-        voice = scene.get("voice", default_voice)
-        rate = scene.get("rate", default_rate)
-        pitch = scene.get("pitch", "+0Hz")
         scene_mp3 = AUDIO_TMP / f"{sid}.mp3"
-
         words = await synth_scene(scene["text"], voice, rate, pitch, scene_mp3)
         dur = ffprobe_duration(scene_mp3)
         start = round(cursor, 3)
         end = round(cursor + dur, 3)
 
-        scenes_meta[sid] = {
-            "id": sid,
-            "speaker": speaker,
-            "start": start,
-            "end": end,
-            "duration": round(dur, 3),
-        }
-
-        all_subs.extend(build_subtitles(words, speaker, start, dur, max_words=6))
+        scenes_meta[sid] = {"id": sid, "panel": scene.get("panel", "intro"), "start": start, "end": end, "duration": round(dur, 3)}
+        all_karaoke.extend(build_karaoke_groups(words, start, dur, max_words=4))
 
         cue_defs = scene.get("cues", [])
         n_cues = max(1, len(cue_defs))
@@ -242,7 +199,7 @@ async def main():
             default_frac = (c_i + 0.5) / (n_cues + 0.5)
             t = find_cue_time(words, cdef.get("match", []), start, dur, default_frac)
             all_cues[cid] = t
-            print(f"[CUE] {sid}.{cid} = {t:.2f}s ({speaker})")
+            print(f"[CUE] {sid}.{cid} = {t:.2f}s")
 
         concat_list.append(scene_mp3)
         cursor += dur
@@ -250,30 +207,28 @@ async def main():
             concat_list.append(gap_mp3)
             cursor += gap_seconds
 
-    total_duration = round(cursor + 2.2, 2)
+    total_duration = round(cursor + 1.8, 2)
 
     list_file = AUDIO_TMP / "concat.txt"
     list_file.write_text("\n".join(f"file '{p.as_posix()}'" for p in concat_list), encoding="utf-8")
     raw_voice = AUDIO_TMP / "voice_raw.mp3"
     subprocess.run(
         ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(list_file), "-c:a", "libmp3lame", "-b:a", "192k", str(raw_voice)],
-        check=True,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
 
-    music_wav = AUDIO_TMP / "music_drama.wav"
+    music_wav = AUDIO_TMP / "music_playful.wav"
     final_voice = ASSETS / "voice.mp3"
     try:
-        generate_drama_music(total_duration, music_wav)
+        generate_playful_music(total_duration, music_wav)
         mix_voice_and_music(raw_voice, music_wav, final_voice)
     except Exception as e:
         print(f"[MUSIC] WARNING: Music mix failed ({e}), using raw voice.")
         final_voice.write_bytes(raw_voice.read_bytes())
 
-    timings = {"totalDuration": total_duration, "scenes": scenes_meta, "subtitles": all_subs, "cues": all_cues}
+    timings = {"totalDuration": total_duration, "scenes": scenes_meta, "karaoke": all_karaoke, "cues": all_cues}
     (ASSETS / "timings.js").write_text(f"window.TIMINGS = {json.dumps(timings, ensure_ascii=False, indent=2)};\n", encoding="utf-8")
-    print(f"[TIMINGS] Wrote assets/timings.js (totalDuration={total_duration:.2f}s)")
+    print(f"[TIMINGS] Wrote assets/timings.js (totalDuration={total_duration:.2f}s, {len(all_karaoke)} karaoke groups)")
     patch_index_html_durations(total_duration)
 
 
