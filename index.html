@@ -1,270 +1,424 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
-  <title>Story Time de Titi — La Bêtise de la Fibre Optique</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Story Time de Titi — Noël 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="assets/timings.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      width: 1080px; height: 1920px; overflow: hidden;
-      background: #fff7ed; font-family: 'Fredoka', 'Nunito', sans-serif;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #fff5f7;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
     }
-    #root {
-      position: relative; width: 1080px; height: 1920px; overflow: hidden;
-      background: linear-gradient(160deg, #ffe4e6 0%, #fef3c7 50%, #e0f2fe 100%);
-    }
-    .clip { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
 
-    /* Full-bleed manga panel containers */
-    .scene { z-index: 10; opacity: 0; visibility: hidden; overflow: hidden; }
-    .panel-img {
-      position: absolute; inset: 0; width: 1080px; height: 1920px;
-      object-fit: cover; object-position: center;
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #fff1c9 0%, #ffd6e7 38%, #f8d8f6 68%, #9cb0b8 100%);
+    }
+
+    #camera {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
       transform-origin: center center;
     }
-    .panel-tint {
-      position: absolute; inset: 0;
-      background: linear-gradient(to bottom, rgba(255,255,255,0.18) 0%, transparent 25%, transparent 72%, rgba(28, 25, 23, 0.38) 100%);
-    }
 
-    /* Missing image friendly pastel fallback */
-    .img-fallback {
-      display: none; position: absolute; inset: 0;
-      align-items: center; justify-content: center; flex-direction: column;
-      background: linear-gradient(160deg, #fde68a, #fbcfe8, #bae6fd);
-      color: #4c1d95; font-size: 54px; font-weight: 700; text-align: center; padding: 60px;
-    }
-
-    /* Top Story Time Header Pill */
-    #top-pill {
-      position: absolute; top: 68px; left: 50%; transform: translateX(-50%);
-      z-index: 40; padding: 14px 36px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 4px solid #f43f5e;
-      box-shadow: 0 12px 28px rgba(244, 63, 94, 0.25);
-      color: #e11d48; font-size: 28px; font-weight: 700; letter-spacing: 1px;
-      white-space: nowrap;
-    }
-
-    /* Comic Sticker Popups */
-    .sticker {
-      position: absolute; z-index: 30;
-      padding: 16px 32px; border-radius: 26px;
-      font-size: 34px; font-weight: 700;
-      border: 5px solid #1e1b4b;
-      box-shadow: 0 10px 0 #1e1b4b, 0 18px 34px rgba(0,0,0,0.25);
-      opacity: 0; transform: scale(0.5);
-      white-space: nowrap;
-    }
-    .st-pink { background: #fda4af; color: #4c0519; }
-    .st-yellow { background: #fde047; color: #422006; }
-    .st-blue { background: #7dd3fc; color: #082f49; }
-    .st-red { background: #fb7185; color: #ffffff; border-color: #4c0519; box-shadow: 0 10px 0 #4c0519; }
-    .st-green { background: #86efac; color: #14532d; }
-
-    /* Big comic sound effect */
-    #sfx-crac {
-      position: absolute; top: 260px; left: 50%; z-index: 35;
-      transform: translateX(-50%) rotate(-9deg) scale(2.0);
-      font-size: 132px; font-weight: 700; color: #fde047;
-      -webkit-text-stroke: 8px #4c0519;
-      text-shadow: 0 14px 0 #e11d48;
+    /* Full-bleed manga panels */
+    .panel {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
       opacity: 0;
+      visibility: hidden;
+      overflow: hidden;
     }
 
-    /* Karaoke Subtitles (elialody style!) */
-    #sub-wrap {
-      z-index: 55; display: flex; align-items: flex-end; justify-content: center;
-      padding: 0 48px 150px;
+    .panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      transform-origin: center center;
     }
-    #karaoke-line {
-      max-width: 980px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px;
+
+    .panel-fallback {
+      display: none;
+      position: absolute;
+      inset: 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
+      padding: 80px;
+      color: #4c1d95;
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.35;
+      background: linear-gradient(180deg, #fff1c9 0%, #ffd6e7 45%, #e9d5ff 100%);
     }
-    .k-word {
-      font-family: 'Nunito', sans-serif;
-      font-size: 54px; font-weight: 900; line-height: 1.15;
-      color: #ffffff;
-      -webkit-text-stroke: 11px #1e1b4b;
-      paint-order: stroke fill;
-      padding: 4px 12px; border-radius: 16px;
-      display: inline-block;
-      transition: none;
+    .panel-fallback .emoji { font-size: 92px; margin-bottom: 18px; }
+    .panel-fallback .hint { font-size: 32px; opacity: 0.8; margin-top: 12px; }
+
+    /* Soft readability vignettes */
+    .vignette-top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 360px;
+      background: linear-gradient(180deg, rgba(255,248,240,0.68) 0%, rgba(255,248,240,0) 100%);
+      pointer-events: none;
+      z-index: 15;
     }
-    .k-word.active {
-      background: #f43f5e;
-      color: #ffffff;
-      -webkit-text-stroke: 0px transparent;
-      box-shadow: 0 8px 22px rgba(244, 63, 94, 0.55);
-      transform: scale(1.08);
+    .vignette-bottom {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 520px;
+      background: linear-gradient(0deg, rgba(24,14,42,0.72) 0%, rgba(24,14,42,0.32) 55%, rgba(24,14,42,0) 100%);
+      pointer-events: none;
+      z-index: 15;
     }
 
-    /* White flash */
-    #flash { z-index: 65; background: #fff; opacity: 0; visibility: hidden; }
+    /* Top header badge */
+    #top-badge {
+      position: absolute;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      background: #ffffff;
+      border: 4px solid #f43f5e;
+      color: #be123c;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 14px 36px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(190, 18, 60, 0.22);
+    }
+
+    /* Comic stickers */
+    .sticker {
+      position: absolute;
+      z-index: 32;
+      padding: 18px 34px;
+      border-radius: 26px;
+      border: 5px solid #2e1065;
+      box-shadow: 0 12px 0 #2e1065, 0 18px 30px rgba(46, 16, 101, 0.24);
+      font-size: 38px;
+      font-weight: 700;
+      color: #2e1065;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    #stk-titi {
+      top: 205px;
+      left: 245px;
+      background: #f9a8d4;
+      transform: rotate(-3deg);
+    }
+
+    #stk-tonton {
+      top: 280px;
+      left: 225px;
+      background: #fef08a;
+      transform: rotate(-2deg);
+    }
+
+    #stk-emo {
+      top: 405px;
+      left: 265px;
+      background: #fda4af;
+      transform: rotate(2.5deg);
+    }
+
+    #stk-crac {
+      top: 430px;
+      left: 50%;
+      margin-left: -230px;
+      width: 460px;
+      text-align: center;
+      font-size: 92px;
+      font-weight: 900;
+      color: #fff;
+      background: #ef4444;
+      border: 8px solid #fef08a;
+      border-radius: 36px;
+      padding: 20px 30px;
+      box-shadow: 0 14px 0 #450a0a;
+      transform: rotate(-6deg);
+      z-index: 40;
+    }
+
+    #stk-punition {
+      top: 240px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      background: #fde68a;
+      font-size: 36px;
+      z-index: 34;
+    }
+
+    #stk-moral {
+      top: 215px;
+      left: 50%;
+      transform: translateX(-50%) rotate(1.5deg);
+      background: #bbf7d0;
+      color: #14532d;
+      border-color: #14532d;
+      box-shadow: 0 12px 0 #14532d;
+      font-size: 40px;
+      z-index: 34;
+    }
+
+    /* White flash on CRAC */
+    #flash {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 45;
+    }
+
+    /* Deterministic pre-rendered Karaoke container */
+    #karaoke-wrap {
+      position: absolute;
+      left: 60px;
+      right: 60px;
+      bottom: 150px;
+      min-height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .k-group {
+      display: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px 16px;
+      max-width: 960px;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .k-word {
+      display: inline-block;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1.22;
+      color: #ffffff;
+      padding: 8px 18px;
+      border-radius: 20px;
+      background: rgba(30, 14, 58, 0.56);
+      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+      transform-origin: center center;
+    }
   </style>
 </head>
 <body>
-  <div id="root" data-composition-id="main" data-start="0" data-duration="120" data-width="1080" data-height="1920">
-    <audio id="voice-audio" class="clip" src="assets/voice.mp3" data-start="0" data-duration="120" data-track-index="1"></audio>
+  <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="94.2">
+    <audio id="audio" src="assets/voiceover.mp3"></audio>
 
-    <div id="top-pill">✨ STORY TIME DE TITI · 27 DÉC. 2026</div>
-
-    <!-- PANEL 1 : INTRO & MAISON (t1_intro + t2_maison) -->
-    <div id="sc_intro" class="clip scene" data-start="0" data-duration="120" data-track-index="10">
-      <img id="img-intro" class="panel-img" src="assets/titi/intro.jpg" alt="Titi" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-      <div class="img-fallback">🌸<br/>Titi · Marie-Chancelle<br/><small>(ajoute assets/titi/intro.jpg)</small></div>
-      <div class="panel-tint"></div>
-
-      <div id="st-titi" class="sticker st-pink" style="top: 210px; left: 50%; margin-left: -270px; transform: rotate(-4deg) scale(0.5);">
-        👋 Marie-Chancelle « Titi »
+    <div id="camera">
+      <!-- Panel 1: Intro (Titi smiling & waving) -->
+      <div class="panel" id="p-intro">
+        <img src="assets/titi/intro.jpg" alt="Titi intro" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="panel-fallback"><div class="emoji">🌸</div><div>Titi · Marie-Chancelle</div><div class="hint">(ajoute assets/titi/intro.jpg)</div></div>
       </div>
-      <div id="st-lieu" class="sticker st-blue" style="top: 210px; left: 50%; margin-left: -300px; transform: rotate(3deg) scale(0.5);">
-        📍 Yopougon · Songon · Brembrinso
-      </div>
-      <div id="st-tonton" class="sticker st-yellow" style="top: 330px; left: 50%; margin-left: -280px; transform: rotate(-3deg) scale(0.5);">
-        💻 Tonton : toujours à étudier !
-      </div>
-      <div id="st-emo" class="sticker st-pink" style="top: 450px; left: 50%; margin-left: -260px; transform: rotate(3deg) scale(0.5);">
-        😜 Grand frère Émo : taquin !
-      </div>
-    </div>
 
-    <!-- PANEL 2 : CABLE (t3_cable) -->
-    <div id="sc_cable" class="clip scene" data-start="0" data-duration="120" data-track-index="11">
-      <img id="img-cable" class="panel-img" src="assets/titi/cable.jpg" alt="Titi fibre optique" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-      <div class="img-fallback">🤔<br/>Le fil de la fibre optique<br/><small>(ajoute assets/titi/cable.jpg)</small></div>
-      <div class="panel-tint"></div>
+      <!-- Panel 2: Cable (curious touching fiber-optic cable) -->
+      <div class="panel" id="p-cable">
+        <img src="assets/titi/cable.jpg" alt="Titi câble" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="panel-fallback"><div class="emoji">🔌</div><div>Le fil blanc au mur</div><div class="hint">(ajoute assets/titi/cable.jpg)</div></div>
+      </div>
 
-      <div id="st-fibre" class="sticker st-blue" style="top: 220px; left: 50%; margin-left: -250px; transform: rotate(-4deg) scale(0.5);">
-        🔌 Le fil de la fibre optique !
+      <!-- Panel 3: Oops (shocked, crying with detached cable) -->
+      <div class="panel" id="p-oops">
+        <img src="assets/titi/oops.jpg" alt="Titi bêtise" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="panel-fallback"><div class="emoji">😭</div><div>CRAC ! Fil détaché !</div><div class="hint">(ajoute assets/titi/oops.jpg)</div></div>
+      </div>
+
+      <!-- Panel 4: Moral (smiling wagging finger) -->
+      <div class="panel" id="p-moral">
+        <img src="assets/titi/moral.jpg" alt="Titi morale" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="panel-fallback"><div class="emoji">💖</div><div>La leçon de Titi !</div><div class="hint">(ajoute assets/titi/moral.jpg)</div></div>
       </div>
     </div>
 
-    <!-- PANEL 3 : OOPS & PUNITION (t4_oops) -->
-    <div id="sc_oops" class="clip scene" data-start="0" data-duration="120" data-track-index="12">
-      <img id="img-oops" class="panel-img" src="assets/titi/oops.jpg" alt="Titi surprise" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-      <div class="img-fallback">😭<br/>CRAC ! Fil détaché !<br/><small>(ajoute assets/titi/oops.jpg)</small></div>
-      <div class="panel-tint"></div>
+    <div class="vignette-top"></div>
+    <div class="vignette-bottom"></div>
 
-      <div id="sfx-crac">CRAC !</div>
-      <div id="st-soeur" class="sticker st-red" style="top: 240px; left: 50%; margin-left: -280px; transform: rotate(-3deg) scale(0.5);">
-        😡 Grande sœur pas contente !
-      </div>
-      <div id="st-loba" class="sticker st-yellow" style="top: 370px; left: 50%; margin-left: -305px; transform: rotate(2deg) scale(0.5);">
-        ⏱️ Loba : 10–15 min près du mur !
-      </div>
-    </div>
+    <div id="top-badge">✨ STORY TIME DE TITI · 27 DÉC. 2026</div>
 
-    <!-- PANEL 4 : MORAL (t5_moral) -->
-    <div id="sc_moral" class="clip scene" data-start="0" data-duration="120" data-track-index="13">
-      <img id="img-moral" class="panel-img" src="assets/titi/moral.jpg" alt="Titi leçon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-      <div class="img-fallback">💖<br/>La leçon de Titi !<br/><small>(ajoute assets/titi/moral.jpg)</small></div>
-      <div class="panel-tint"></div>
+    <div class="sticker" id="stk-titi">👋 Marie-Chancelle « Titi »</div>
+    <div class="sticker" id="stk-tonton">💻 Tonton : toujours à étudier !</div>
+    <div class="sticker" id="stk-emo">😜 Grand frère Émo : taquin !</div>
+    <div class="sticker" id="stk-crac">CRAC !</div>
+    <div class="sticker" id="stk-punition">⏳ 15 minutes face au mur</div>
+    <div class="sticker" id="stk-moral">💖 Ne touchez jamais aux fils !</div>
 
-      <div id="st-lecon" class="sticker st-green" style="top: 220px; left: 50%; margin-left: -335px; transform: rotate(-2deg) scale(0.5); font-size:32px;">
-        ⚠️ Ne jouez JAMAIS avec les fils !
-      </div>
-      <div id="st-bisous" class="sticker st-pink" style="top: 350px; left: 50%; margin-left: -175px; transform: rotate(4deg) scale(0.5);">
-        😘 Bisous !
-      </div>
-    </div>
-
-    <div id="flash" class="clip" data-start="0" data-duration="120" data-track-index="65"></div>
-
-    <!-- Karaoke Word-by-Word Subtitles -->
-    <div id="sub-wrap" class="clip" data-start="0" data-duration="120" data-track-index="55">
-      <div id="karaoke-line"></div>
-    </div>
+    <div id="flash"></div>
+    <div id="karaoke-wrap"></div>
   </div>
 
   <script>
     (function () {
-      const T = window.TIMINGS || { totalDuration: 68, scenes: {}, karaoke: [], cues: {} };
-      const total = T.totalDuration || 68;
-      const S = T.scenes;
-      const C = T.cues || {};
-      const cue = (id, fb) => (typeof C[id] === "number" ? C[id] : fb);
-      const tl = gsap.timeline({ paused: true });
+      const T = window.TIMINGS || { duration: 94.2, scenes: {}, karaoke: [] };
+      const totalDur = Number(T.duration) || 94.2;
+      const root = document.getElementById("root");
+      if (root) root.setAttribute("data-duration", String(totalDur));
 
-      const popSticker = (sel, at, rot, hideAt) => {
-        tl.to(sel, { opacity: 1, scale: 1, rotation: rot, duration: 0.32, ease: "back.out(1.8)" }, at);
-        if (hideAt) tl.to(sel, { opacity: 0, scale: 0.8, duration: 0.22 }, hideAt);
+      const s = (id, fbStart, fbEnd) => {
+        if (T.scenes && !Array.isArray(T.scenes) && T.scenes[id]) {
+          return T.scenes[id];
+        }
+        if (Array.isArray(T.scenes)) {
+          const found = T.scenes.find((x) => x.id === id);
+          if (found) return found;
+        }
+        return { start: fbStart, end: fbEnd, duration: fbEnd - fbStart };
       };
 
-      // --- PANEL 1: INTRO + HOUSEHOLD ---
-      const s1 = S.t1_intro || { start: 0, end: 11 };
-      const s2 = S.t2_maison || { start: 11.3, end: 31 };
-      tl.set("#sc_intro", { autoAlpha: 1 }, s1.start);
-      tl.fromTo("#img-intro", { scale: 1.0 }, { scale: 1.12, duration: s2.end - s1.start, ease: "none", immediateRender: false }, s1.start);
-      popSticker("#st-titi", cue("ti_name", 1.5), -3, s2.start + 0.2);
-      popSticker("#st-lieu", cue("ti_lieu", s2.start + 3), 2, cue("ti_tonton", s2.start + 10));
-      popSticker("#st-tonton", cue("ti_tonton", s2.start + 10), -3);
-      popSticker("#st-emo", cue("ti_emo", s2.start + 15), 3);
-      tl.set("#sc_intro", { autoAlpha: 0 }, s2.end + 0.15);
+      const s1 = s("t1_intro", 0, 18);
+      const s2 = s("t2_maison", 18, 38);
+      const s3 = s("t3_cable", 38, 56);
+      const s4 = s("t4_oops", 56, 76);
+      const s5 = s("t5_moral", 76, totalDur);
 
-      // --- PANEL 2: FIBER CABLE ---
-      const s3 = S.t3_cable || { start: 31.3, end: 44 };
-      tl.set("#sc_cable", { autoAlpha: 1 }, s3.start);
-      tl.fromTo("#img-cable", { scale: 1.02, y: 12 }, { scale: 1.16, y: -14, duration: s3.end - s3.start, ease: "none", immediateRender: false }, s3.start);
-      popSticker("#st-fibre", cue("ti_fibre", s3.start + 5), -3);
-      tl.set("#sc_cable", { autoAlpha: 0 }, s3.end + 0.15);
+      const tl = gsap.timeline({ paused: true });
 
-      // --- PANEL 3: OOPS! + CRAC! + PUNISHMENT ---
-      const s4 = S.t4_oops || { start: 44.3, end: 58 };
-      const cracAt = cue("ti_crac", s4.start + 0.5);
-      tl.set("#sc_oops", { autoAlpha: 1 }, s4.start);
-      tl.set("#flash", { autoAlpha: 0.75 }, cracAt);
-      tl.to("#flash", { autoAlpha: 0, duration: 0.25 }, cracAt);
-      tl.fromTo("#sfx-crac", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.25, ease: "back.out(2)", immediateRender: false }, cracAt);
-      tl.to("#sfx-crac", { opacity: 0, duration: 0.25 }, cracAt + 2.4);
-      tl.to("#root", { x: -14, duration: 0.05, yoyo: true, repeat: 7 }, cracAt);
-      tl.set("#root", { x: 0 }, cracAt + 0.45);
-      tl.fromTo("#img-oops", { scale: 1.08 }, { scale: 1.0, duration: 0.7, ease: "power2.out", immediateRender: false }, s4.start);
-      popSticker("#st-soeur", cue("ti_soeur", s4.start + 5.5), -3);
-      popSticker("#st-loba", cue("ti_loba", s4.start + 8.5), 2);
-      tl.set("#sc_oops", { autoAlpha: 0 }, s4.end + 0.15);
+      function showPanel(selector, start, end, scaleFrom, scaleTo) {
+        const el = document.querySelector(selector);
+        if (!el) return;
+        const img = el.querySelector("img");
+        tl.set(el, { autoAlpha: 1 }, start);
+        if (img) {
+          tl.fromTo(
+            img,
+            { scale: scaleFrom },
+            { scale: scaleTo, duration: Math.max(0.5, end - start), ease: "none", immediateRender: false },
+            start
+          );
+        }
+        if (end < totalDur - 0.1) {
+          tl.set(el, { autoAlpha: 0 }, end);
+        }
+      }
 
-      // --- PANEL 4: MORAL ---
-      const s5 = S.t5_moral || { start: 58.3, end: total };
-      tl.set("#sc_moral", { autoAlpha: 1 }, s5.start);
-      tl.fromTo("#img-moral", { scale: 1.0 }, { scale: 1.1, duration: Math.max(2, total - s5.start), ease: "none", immediateRender: false }, s5.start);
-      popSticker("#st-lecon", cue("ti_lecon", s5.start + 2), -2);
-      popSticker("#st-bisous", cue("ti_bisous", s5.end - 2), 4);
+      // Show intro immediately from frame 0
+      gsap.set("#p-intro", { autoAlpha: 1 });
+      showPanel("#p-intro", 0, s3.start, 1.0, 1.08);
+      showPanel("#p-cable", s3.start, s4.start, 1.02, 1.12);
+      showPanel("#p-oops", s4.start, s5.start, 1.06, 1.0);
+      showPanel("#p-moral", s5.start, totalDur, 1.0, 1.07);
 
-      // --- KARAOKE WORD-BY-WORD SUBTITLES (elialody style) ---
-      const kHost = document.getElementById("karaoke-line");
-      if (Array.isArray(T.karaoke)) {
-        T.karaoke.forEach((grp) => {
-          tl.call(() => {
-            kHost.innerHTML = grp.words
-              .map((w, i) => `<span class="k-word" id="kw-${i}">${w.text}</span>`)
-              .join("");
-          }, [], grp.start);
+      // Stickers helper
+      function popSticker(sel, start, end) {
+        tl.fromTo(
+          sel,
+          { autoAlpha: 0, scale: 0.72, y: 24 },
+          { autoAlpha: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(1.7)", immediateRender: false },
+          start
+        );
+        tl.to(sel, { autoAlpha: 0, scale: 0.85, duration: 0.25, ease: "power2.in" }, Math.max(start + 0.5, end));
+      }
 
-          grp.words.forEach((w, i) => {
-            tl.call(() => {
-              const all = kHost.querySelectorAll(".k-word");
-              all.forEach((el, j) => {
-                if (j === i) el.classList.add("active");
-                else el.classList.remove("active");
-              });
-            }, [], w.start);
+      popSticker("#stk-titi", s1.start + 0.5, s1.end - 0.4);
+      popSticker("#stk-tonton", s2.start + 0.6, s2.end - 0.4);
+      popSticker("#stk-emo", s2.start + 3.2, s2.end - 0.4);
+
+      // CRAC flash + camera shake at start of oops
+      const cracAt = s4.start;
+      tl.fromTo("#flash", { opacity: 0.92 }, { opacity: 0, duration: 0.38, ease: "power2.out", immediateRender: false }, cracAt);
+      tl.fromTo(
+        "#camera",
+        { x: -16, y: 10 },
+        { x: 0, y: 0, duration: 0.42, ease: "elastic.out(1.5, 0.28)", immediateRender: false },
+        cracAt
+      );
+      popSticker("#stk-crac", cracAt, cracAt + 1.8);
+      popSticker("#stk-punition", cracAt + 4.5, s4.end - 0.5);
+      popSticker("#stk-moral", s5.start + 0.8, totalDur - 0.3);
+
+      // Pre-rendered deterministic Karaoke (NO tl.call innerHTML mutation!)
+      const kWrap = document.getElementById("karaoke-wrap");
+      const groups = Array.isArray(T.karaoke) ? T.karaoke : [];
+
+      if (kWrap && groups.length > 0) {
+        groups.forEach((grp) => {
+          const words = Array.isArray(grp.words) ? grp.words : [];
+          if (!words.length) return;
+
+          const gEl = document.createElement("div");
+          gEl.className = "k-group";
+
+          const gStart = Number(grp.start);
+          const gEnd = Number(grp.end);
+
+          words.forEach((w) => {
+            const wEl = document.createElement("span");
+            wEl.className = "k-word";
+            wEl.textContent = w.text || w.word || "";
+            gEl.appendChild(wEl);
+
+            const wStart = Number(w.start);
+            const wEnd = Number(w.end);
+            if (!Number.isNaN(wStart)) {
+              tl.set(
+                wEl,
+                { backgroundColor: "#f43f5e", color: "#ffffff", scale: 1.09 },
+                wStart
+              );
+              if (!Number.isNaN(wEnd) && wEnd > wStart) {
+                tl.set(
+                  wEl,
+                  { backgroundColor: "rgba(30, 14, 58, 0.56)", color: "#ffffff", scale: 1.0 },
+                  wEnd
+                );
+              }
+            }
           });
 
-          tl.call(() => {
-            kHost.innerHTML = "";
-          }, [], grp.end + 0.06);
+          kWrap.appendChild(gEl);
+
+          if (!Number.isNaN(gStart)) {
+            tl.set(gEl, { display: "flex", autoAlpha: 1 }, gStart);
+          }
+          if (!Number.isNaN(gEnd)) {
+            tl.set(gEl, { display: "none", autoAlpha: 0 }, gEnd + 0.08);
+          }
         });
       }
 
+      // Ensure timeline spans full duration
+      tl.to({}, { duration: 0.01 }, totalDur);
+
+      // Register timeline for HyperFrames deterministic seeking
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
+      window.mainTimeline = tl;
     })();
   </script>
 </body>
