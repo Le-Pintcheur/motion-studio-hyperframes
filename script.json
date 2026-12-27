@@ -2,99 +2,79 @@
   "voice": "fr-FR-HenriNeural",
   "rate": "+3%",
   "gap_seconds": 0.4,
-  "episode": "EP2",
-  "title": "Procédure Pénale — Épisode 2 : Accident de Koumassi & Action civile (Problèmes 2 à 10)",
+  "episode": "EP3",
+  "title": "Procédure Pénale — Épisode 3 : Marcory, Transaction pénale & Assureur (Problèmes 1, 11 à 14)",
   "scenes": [
     {
-      "id": "e2_intro",
+      "id": "e3_intro",
       "theme": "dark",
-      "title": "01 · INTRO ÉPISODE 2",
-      "text": "Épisode deux : nous passons au corrigé du volet de Koumassi, problèmes deux à dix. Qualité pour agir, renonciation civile, cumul des préjudices, association, relaxe pénale, sursis à statuer et changement de voie : chaque règle du Code de procédure pénale ivoirien s'affiche devant vous avec ses articles exacts et ses sanctions.",
+      "title": "01 · INTRO ÉPISODE 3",
+      "text": "Épisode trois, le final de notre cas pratique ! Nous résolvons ici le volet de Marcory — problèmes un, onze, douze et treize — ainsi que le plafond de Lagune Assurances au problème quatorze. Monopole du parquet, transaction pénale, homologation, appel interdit et limite de garantie : tout s'éclaire article par article.",
       "cues": [
-        { "id": "e2i_start", "match": ["problèmes", "koumassi", "articles"] }
+        { "id": "e3i_start", "match": ["final", "marcory", "quatorze"] }
       ]
     },
     {
-      "id": "p2_qualite",
+      "id": "p1_action",
       "theme": "light",
-      "title": "PROBLÈME 2 · ART. 7 AL. 1ER CPP",
-      "text": "Problème deux : qui a qualité pour agir en réparation ? Selon l'article sept alinéa premier du CPP, l'action civile exige un préjudice personnel et un lien direct avec l'infraction. Monsieur Gnahoré Serge, piéton blessé, et Madame Touré Aïssata, dont la boutique est détruite, sont pleinement recevables. En revanche, Monsieur Gnahoré Éric, frère majeur autonome résidant à Bouaké, invoque un choc émotionnel à distance non établi : sa demande de cinq cent mille francs encourt l'irrecevabilité pour défaut de qualité et d'intérêt direct.",
+      "title": "PROBLÈME 1 · ART. 6 CPP",
+      "text": "Problème un : face à deux mois d'inaction du parquet, Monsieur Kouassi peut-il déclencher seul les poursuites pénales ? L'article six alinéa premier du CPP confère le monopole de l'exercice de l'action publique au ministère public : seul le procureur conduit les réquisitions. Mais par exception, l'article six alinéa deux permet à la victime de mettre l'action publique en mouvement, soit par plainte avec constitution de partie civile devant le juge d'instruction, soit par citation directe devant le tribunal correctionnel, sous réserve de consignation et d'élection de domicile. Attention toutefois : la partie civile téméraire s'expose à des dommages-intérêts.",
       "cues": [
-        { "id": "p2_rule", "match": ["article", "personnel", "direct"] },
-        { "id": "p2_ok", "match": ["serge", "touré", "recevables"] },
-        { "id": "p2_no", "match": ["éric", "bouaké", "irrecevabilité"] }
+        { "id": "p1_mono", "match": ["monopole", "exercice", "réquisitions"] },
+        { "id": "p1_excep", "match": ["exception", "constitution", "citation directe"] },
+        { "id": "p1_warn", "match": ["téméraire", "consignation", "dommages"] }
       ]
     },
     {
-      "id": "p3_renonciation",
+      "id": "p11_fond",
       "theme": "dark",
-      "title": "PROBLÈME 3 · ART. 7 AL. 2 CPP",
-      "text": "Problème trois : la lettre de renonciation civile signée contre trois cent mille francs arrête-t-elle l'enquête pénale ? Non ! L'article sept alinéa deux du CPP est catégorique : la renonciation à l'action civile ne peut ni arrêter ni suspendre l'exercice de l'action publique. La seule exception vise les infractions où la plainte est une condition préalable, ce qui n'est pas le cas des blessures involontaires. L'OPJ ne pouvait donc pas clore le dossier : le procureur garde l'entier pouvoir de poursuivre Monsieur Diallo.",
+      "title": "PROBLÈME 11 · ART. 14 CPP",
+      "text": "Problème onze : analysons les conditions de fond de la transaction pénale du douze mars deux mille vingt-cinq. Le montant de l'amende, un million cinq cent mille francs, est régulier car l'abus de confiance de l'article quatre cent soixante-sept du Code pénal prévoit une amende de trois cent mille à trois millions. La présence de Maître Konan David est régulière. En revanche, deux violations graves vicient la transaction : premièrement, l'omission d'aviser Monsieur Kouassi et de recueillir ses observations préalables ; deuxièmement, l'absence de saisie obligatoire de l'ordinateur portable et des huit cent cinquante mille francs logés sur Mobile Money.",
       "cues": [
-        { "id": "p3_non", "match": ["non", "catégorique", "alinéa"] },
-        { "id": "p3_opj", "match": ["opj", "clore", "procureur"] }
+        { "id": "p11_ok", "match": ["régulier", "trois cent mille", "konan"] },
+        { "id": "p11_v1", "match": ["omission", "aviser", "observations"] },
+        { "id": "p11_v2", "match": ["saisie", "ordinateur", "huit cent cinquante"] }
       ]
     },
     {
-      "id": "p4_cumul",
+      "id": "p12_forme",
       "theme": "light",
-      "title": "PROBLÈME 4 · ART. 8 AL. 1 & 2 CPP",
-      "text": "Problème quatre : Monsieur Gnahoré Serge peut-il cumuler tous ses préjudices devant le tribunal correctionnel ? Oui. L'article huit alinéas un et deux du CPP autorise l'exercice joint de l'action civile et de l'action publique pour tous les chefs de dommages : corporel, économique et moral. Six cent cinquante mille de frais médicaux, quatre cent mille de manque à gagner et un million cinq cent mille de préjudice moral : sa demande totale de deux millions cinq cent cinquante mille francs est pleinement recevable jusqu'au prononcé sur le siège ou à la mise en délibéré.",
+      "title": "PROBLÈME 12 · ART. 15 À 17 CPP",
+      "text": "Problème douze : le formalisme du procès-verbal de transaction. Les articles quinze, seize et dix-sept du CPP exigent l'inscription sur un registre spécial du parquet, l'accord signé de l'auteur et de la victime sur le volet civil et le montant des réparations, l'homologation par le président du tribunal, et la formule exécutoire apposée par le greffier en chef. Faute de toutes ces formalités, le procès-verbal est irrégulier, inopposable à Monsieur Kouassi, dépourvu de force exécutoire et d'effet extinctif définitif.",
       "cues": [
-        { "id": "p4_art", "match": ["huit", "cumuler", "corporel"] },
-        { "id": "p4_sum", "match": ["six cent", "deux millions", "recevable"] }
+        { "id": "p12_reg", "match": ["registre", "spécial", "signé"] },
+        { "id": "p12_homo", "match": ["homologation", "exécutoire", "greffier"] },
+        { "id": "p12_sanc", "match": ["irrégulier", "inopposable", "dépourvu"] }
       ]
     },
     {
-      "id": "p5_materiel",
+      "id": "p13_appel",
       "theme": "dark",
-      "title": "PROBLÈME 5 · ART. 8 AL. 4 CPP",
-      "text": "Problème cinq : le parquet n'a visé aucune contravention connexe pour la boutique détruite. Madame Touré est-elle bloquée au pénal ? Pas du tout ! Par une règle expresse, l'article huit alinéa quatre du CPP permet à la victime de réclamer devant le juge répressif la réparation du préjudice matériel causé par le même fait, même sans contravention connexe dans la poursuite. Madame Touré peut donc valablement réclamer ses trois millions six cent cinquante mille francs au correctionnel.",
+      "title": "PROBLÈME 13 · ART. 17 AL. 5 CPP",
+      "text": "Problème treize : le quatorze mars, pris de remords financiers, Monsieur Yéo demande s'il peut faire appel contre un procès-verbal de transaction homologué. La réponse est non, radicalement non ! Selon l'article dix-sept alinéa cinq du CPP, le procès-verbal homologué fait foi jusqu'à inscription de faux et n'est susceptible d'aucune voie de recours : ni appel, ni opposition, ni pourvoi ordinaire. Son appel encourt l'irrecevabilité d'ordre public.",
       "cues": [
-        { "id": "p5_no", "match": ["pas du tout", "expresse", "matériel"] },
-        { "id": "p5_sum", "match": ["trois millions", "correctionnel"] }
+        { "id": "p13_non", "match": ["non", "radicalement", "aucune"] },
+        { "id": "p13_sanc", "match": ["irrecevabilité", "ordre public", "faux"] }
       ]
     },
     {
-      "id": "p6_assoc",
+      "id": "p14_assureur",
       "theme": "light",
-      "title": "PROBLÈME 6 · ART. 8 AL. 3 CPP",
-      "text": "Problème six : l'association Sécurité Routière Abidjan-Sud peut-elle se constituer partie civile ? L'article huit alinéa trois du CPP l'autorise pour les associations légalement constituées agissant conformément à leurs statuts. Déclarée depuis mars deux mille dix-neuf avec un objet couvrant intérêts collectifs et individuels, elle est recevable pour l'intérêt collectif. Mais pour agir au nom individuel d'une victime, elle devra respecter strictement les conditions légales de mandat et d'accord individuel.",
+      "title": "PROBLÈME 14 · ART. 21 CPP",
+      "text": "Problème quatorze : enfin, le sort de Lagune Assurances SA. Connue dès le constat de gendarmerie, elle aurait dû être citée dès la première instance selon l'article vingt et un alinéa premier du CPP. À défaut, la décision civile lui est inopposable, mais l'alinéa deux lui permet d'intervenir volontairement pour la première fois en appel. Dans tous les cas, l'alinéa trois limite strictement sa condamnation à son plafond contractuel de cinq millions de francs. Face aux six millions deux cent mille réclamés, le surplus d'un million deux cent mille francs reste à la charge personnelle de l'assuré ou du civilement responsable.",
       "cues": [
-        { "id": "p6_ok", "match": ["recevable", "collectif", "2019"] },
-        { "id": "p6_cond", "match": ["individuel", "mandat", "accord"] }
+        { "id": "p14_cite", "match": ["citée", "inopposable", "alinéa deux"] },
+        { "id": "p14_plaf", "match": ["cinq millions", "plafond", "alinéa trois"] },
+        { "id": "p14_surp", "match": ["surplus", "un million deux cent", "personnelle"] }
       ]
     },
     {
-      "id": "p7_p8_relaxe",
+      "id": "e3_outro",
       "theme": "dark",
-      "title": "PROBLÈMES 7 & 8 · ART. 8 AL. 5 À 7 CPP",
-      "text": "Problèmes sept et huit : la thèse de la défense sur la relaxe pénale est fausse sur toute la ligne ! En vertu de l'article huit alinéa six du CPP, en matière d'homicide ou de blessures involontaires, même s'il relaxe Monsieur Diallo, le tribunal correctionnel reste compétent pour indemniser les victimes sur le fondement de la responsabilité du fait des choses, article mille trois cent quatre-vingt-quatre alinéa premier du Code civil, à la charge du gardien juridique du camion : Ivoire-Béton SARL. Et selon l'alinéa sept, la partie civilement condamnée supporte en principe les frais et dépens, sauf décision spécialement motivée du tribunal.",
+      "title": "CONCLUSION · 14/14 RÉSOLUS",
+      "text": "Bravo ! Vous venez de parcourir l'intégralité des deux affaires et des quatorze problèmes atomiques du cas pratique, article par article, sanction par sanction. Gardez bien ce découpage pour vos révisions : chaque règle est désormais claire, visuelle et mémorable.",
       "cues": [
-        { "id": "p7_rule", "match": ["fausse", "six", "choses"] },
-        { "id": "p7_sarl", "match": ["ivoire-béton", "gardien", "1384"] },
-        { "id": "p8_depens", "match": ["sept", "dépens", "motivée"] }
-      ]
-    },
-    {
-      "id": "p9_sursis",
-      "theme": "light",
-      "title": "PROBLÈME 9 · ART. 9 CPP",
-      "text": "Problème neuf : le criminel tient le civil en l'état. Même si Madame Touré a saisi la chambre civile le cinq février, soit cinq jours avant la saisine du correctionnel par le parquet le dix février, l'article neuf alinéa deux du CPP impose une règle d'ordre public : le juge civil est obligatoirement tenu de surseoir à statuer tant qu'il n'a pas été statué définitivement sur l'action publique. Sinon, son jugement encourt l'annulation ou l'infirmation.",
-      "cues": [
-        { "id": "p9_rule", "match": ["ordre public", "surseoir", "obligatoirement"] },
-        { "id": "p9_sanc", "match": ["annulation", "infirmation", "sinon"] }
-      ]
-    },
-    {
-      "id": "p10_electa",
-      "theme": "dark",
-      "title": "PROBLÈME 10 · ART. 10 AL. 2 CPP",
-      "text": "Problème dix : Madame Touré peut-elle quitter le civil pour rejoindre le procès pénal le vingt-six février ? En principe, la règle electa una via de l'article dix alinéa premier l'interdit. Mais l'article dix alinéa deux ouvre une exception si deux conditions cumulatives sont réunies : premièrement, le tribunal répressif a été saisi par le seul ministère public ; deuxièmement, aucun jugement sur le fond n'a encore été rendu au civil. Les deux conditions étant remplies, Madame Touré est exceptionnellement recevable. Rendez-vous dans l'épisode trois pour la transaction pénale de Marcory et le plafond de Lagune Assurances !",
-      "cues": [
-        { "id": "p10_princ", "match": ["electa", "interdit", "premier"] },
-        { "id": "p10_c1", "match": ["ministère public", "premièrement"] },
-        { "id": "p10_c2", "match": ["aucun jugement", "deuxièmement", "recevable"] }
+        { "id": "e3o_end", "match": ["bravo", "quatorze", "révisions"] }
       ]
     }
   ]
