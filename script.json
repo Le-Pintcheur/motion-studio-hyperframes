@@ -1,76 +1,110 @@
 {
   "voice": "fr-FR-HenriNeural",
-  "rate": "+4%",
-  "gap_seconds": 0.4,
+  "rate": "+3%",
+  "gap_seconds": 0.45,
+  "episode": "EP1",
+  "title": "Procédure Pénale — Épisode 1 : L'Histoire complète",
   "scenes": [
     {
-      "id": "intro",
-      "title": "01 · LE CHIFFRE BRUT",
-      "text": "Cent quarante-six buts pour Cristiano Ronaldo. Cent vingt-six pour Lionel Messi. À première vue, le débat semble plié : Ronaldo a vingt buts d'avance en sélection. Sauf que regarder juste le total sans regarder le contexte, c'est une lecture très naïve. Quand on trie ces buts par niveau, par compétition et par moment décisif, tout bascule.",
+      "id": "sc1_intro",
+      "theme": "dark",
+      "title": "01 · INTRODUCTION",
+      "text": "Deux affaires criminelles et civiles en Côte d'Ivoire. Douze acteurs. Quatorze pièges de procédure pénale. Bienvenue dans l'épisode un : le récit intégral du cas pratique de Marcory et de Koumassi, de novembre deux mille vingt-quatre à mars deux mille vingt-cinq. Retenez bien chaque date, chaque montant et chaque rôle, car chaque détail cache une règle de droit.",
       "cues": [
-        { "id": "intro_cr7", "match": ["quarante-six", "146", "ronaldo"] },
-        { "id": "intro_messi", "match": ["vingt-six", "126", "messi"] },
-        { "id": "intro_gap", "match": ["vingt", "avance"] },
-        { "id": "intro_naive", "match": ["naïve", "naive", "lecture"] },
-        { "id": "intro_bascule", "match": ["bascule", "décisif", "decisif"] }
+        { "id": "in_14", "match": ["quatorze", "14", "pièges"] },
+        { "id": "in_dates", "match": ["novembre", "mars", "2024"] }
       ]
     },
     {
-      "id": "qualifs",
-      "title": "02 · LES QUALIFICATIONS",
-      "text": "Première vérité : où Ronaldo a-t-il marqué ? Quatre-vingt-deux de ses cent quarante-six buts viennent des qualifications, soit cinquante-six pour cent de son total ! Contre des géants comme la Lituanie, Andorre, le Luxembourg, l'Arménie, la Lettonie, les Îles Féroé ou l'Estonie. Pendant ce temps, Messi joue en Amérique du Sud, où il faut affronter le Brésil, l'Uruguay ou la Colombie. Trente-six buts en qualifs, soit seulement vingt-neuf pour cent de son total. Ce n'est pas du débat, c'est du stat padding.",
+      "id": "sc2_marcory",
+      "theme": "light",
+      "title": "02 · MARCORY — L'ABUS DE CONFIANCE",
+      "text": "Acte un : Marcory Zone quatre, rue des Foreurs. Monsieur Kouassi Bernard exploite un important dépôt de matériaux de construction employant huit salariés. Le lundi dix-huit novembre deux mille vingt-quatre, à dix-sept heures quarante-cinq, à la clôture des caisses, il découvre que son chef-gérant d'entrepôt, Monsieur Yéo Lacina, âgé de trente-quatre ans, a détourné deux millions quatre cent mille francs CFA issus des ventes au comptant, en manipulant les brouillards de caisse à l'aide de son ordinateur portable professionnel.",
       "cues": [
-        { "id": "qual_82", "match": ["quatre-vingt-deux", "82", "qualifications"] },
-        { "id": "qual_56", "match": ["cinquante-six", "56"] },
-        { "id": "qual_prey", "match": ["lituanie", "andorre", "luxembourg"] },
-        { "id": "qual_messi", "match": ["pendant", "amérique", "amerique", "brésil", "bresil"] },
-        { "id": "qual_36", "match": ["trente-six", "36", "vingt-neuf"] },
-        { "id": "qual_stamp", "match": ["stat", "padding", "débat", "debat"] }
+        { "id": "m_yeo", "match": ["yéo", "yeo", "lacina", "trente-quatre"] },
+        { "id": "m_amount", "match": ["deux millions", "quatre cent", "2"] },
+        { "id": "m_pc", "match": ["ordinateur", "brouillards"] }
       ]
     },
     {
-      "id": "mondial",
-      "title": "03 · COUPE DU MONDE",
-      "text": "Oublions les petits matchs. Passons à la plus grande scène du football : la Coupe du monde, deux mille six à deux mille vingt-six. Résultat ? Messi affiche vingt et un buts et douze passes décisives en trente-quatre matchs. Ronaldo ? Onze buts et deux petites passes en vingt-sept matchs. En moyenne, Messi est à zéro virgule soixante-deux but par match, contre zéro virgule quarante et un pour CR7. Et sur le seul Mondial deux mille vingt-six, Messi a encore claqué huit buts et quatre passes, contre trois buts et zéro passe pour Ronaldo.",
+      "id": "sc3_plainte",
+      "theme": "dark",
+      "title": "03 · PLAINTE & INACTION DU PARQUET",
+      "text": "Le lendemain, mardi dix-neuf novembre deux mille vingt-quatre, Monsieur Kouassi dépose une plainte simple au commissariat du vingt-sixième arrondissement de Marcory. Transmis au parquet du tribunal de première instance d'Abidjan-Plateau le vingt-cinq novembre deux mille vingt-quatre, le dossier reste sans suite apparente pendant deux longs mois. Lassé d'attendre et redoutant l'inaction du procureur de la République, Monsieur Kouassi consulte un avocat pour savoir s'il peut lui-même déclencher les poursuites pénales.",
       "cues": [
-        { "id": "wc_messi_21", "match": ["vingt et un", "21", "douze"] },
-        { "id": "wc_cr7_11", "match": ["onze", "11", "petites"] },
-        { "id": "wc_avg", "match": ["moyenne", "soixante-deux", "0,62"] },
-        { "id": "wc_2026", "match": ["huit", "quatre", "trois"] }
+        { "id": "p_comm", "match": ["commissariat", "vingt-sixième", "plainte"] },
+        { "id": "p_parquet", "match": ["parquet", "plateau", "vingt-cinq"] },
+        { "id": "p_2mois", "match": ["deux longs", "deux mois", "inaction"] }
       ]
     },
     {
-      "id": "knockout",
-      "title": "04 · MATCHS À ÉLIMINATION",
-      "text": "Mais le coup de grâce arrive maintenant : les matchs à élimination directe en Coupe du monde. Là où les jambes tremblent. Messi a marqué sept buts en dix-sept matchs à élimination directe, dont un doublé historique en finale contre la France en deux mille vingt-deux. Ronaldo ? Un seul but en dix matchs ! Et c'était un penalty contre la Croatie en deux mille vingt-six. De deux mille six à deux mille vingt-deux, pendant seize ans, zéro but en phase finale. Un fantôme quand l'histoire s'écrit.",
+      "id": "sc4_accident",
+      "theme": "light",
+      "title": "04 · KOUMASSI — L'ACCIDENT",
+      "text": "Parallèlement, le mardi quatorze janvier deux mille vingt-cinq à huit heures trente, au carrefour du Grand Marché de Koumassi, un camion-benne appartenant à la société Ivoire-Béton SARL, dirigée par Madame Bamba Mariam et assurée auprès de Lagune Assurances SA avec un plafond de cinq millions de francs CFA par sinistre, est conduit par son chauffeur salarié Monsieur Diallo Souleymane. En évitant un nid-de-poule, le camion fait une violente embardée. Il fauche un piéton, Monsieur Gnahoré Serge, quarante et un ans, puis percute et détruit la devanture ainsi que les rayonnages de la boutique d'électroménagers de Madame Touré Aïssata.",
       "cues": [
-        { "id": "ko_messi_7", "match": ["sept", "7", "dix-sept"] },
-        { "id": "ko_final", "match": ["doublé", "double", "france"] },
-        { "id": "ko_cr7_1", "match": ["seul", "penalty", "croatie"] },
-        { "id": "ko_zero", "match": ["seize", "zéro", "zero"] },
-        { "id": "ko_ghost", "match": ["fantôme", "fantome", "histoire"] }
+        { "id": "a_camion", "match": ["ivoire-béton", "bamba", "camion-benne"] },
+        { "id": "a_lagune", "match": ["lagune", "plafond", "cinq millions"] },
+        { "id": "a_diallo", "match": ["diallo", "embardée", "nid-de-poule"] },
+        { "id": "a_victimes", "match": ["fauche", "gnahoré", "touré", "boutique"] }
       ]
     },
     {
-      "id": "passes",
-      "title": "05 · CRÉATION & IMPACT",
-      "text": "Et le football ne se résume pas à pousser le ballon au fond. En Coupe du monde, Messi tourne à zéro virgule quatre-vingt-dix-sept implication décisive par quatre-vingt-dix minutes. Ronaldo plafonne à zéro virgule cinquante-trois. Douze passes décisives contre deux. Quand Ronaldo attend dans la surface, Messi crée, accélère, distribue et marque. Tout est transparent : un joueur maximise les chiffres, l'autre décide des matchs.",
+      "id": "sc5_prejudices",
+      "theme": "dark",
+      "title": "05 · LES PRÉJUDICES & PARTIES",
+      "text": "Le certificat médical du CHU de Treichville relève chez Monsieur Gnahoré Serge une fracture du bras gauche et vingt et un jours d'incapacité temporaire totale : six cent cinquante mille francs de frais médicaux, quatre cent mille de manque à gagner et un million cinq cent mille de préjudice moral. De son côté, Madame Touré subit trois millions six cent cinquante mille francs de dégâts matériels. Le cumul atteint six millions deux cent mille francs, bien au-dessus du plafond d'assurance ! Et deux autres acteurs entrent en scène : le frère cadet, Monsieur Gnahoré Éric, étudiant majeur autonome à Bouaké qui invoque un choc émotionnel à distance de cinq cent mille francs, et l'association Sécurité Routière Abidjan-Sud, déclarée depuis mars deux mille dix-neuf, qui annonce vouloir se constituer partie civile.",
       "cues": [
-        { "id": "pa_messi_ga", "match": ["quatre-vingt-dix-sept", "0,97", "implication"] },
-        { "id": "pa_cr7_ga", "match": ["cinquante-trois", "0,53", "plafonne"] },
-        { "id": "pa_assists", "match": ["douze", "12", "deux"] },
-        { "id": "pa_trans", "match": ["transparent", "maximise", "décide"] }
+        { "id": "pr_serge", "match": ["fracture", "vingt et un", "médicaux"] },
+        { "id": "pr_toure", "match": ["touré", "trois millions", "matériels"] },
+        { "id": "pr_total", "match": ["six millions", "cumul", "au-dessus"] },
+        { "id": "pr_eric", "match": ["éric", "eric", "bouaké", "émotionnel"] },
+        { "id": "pr_assoc", "match": ["association", "routière", "2019", "dix-neuf"] }
       ]
     },
     {
-      "id": "verdict",
-      "title": "06 · LE VERDICT",
-      "text": "Alors, est-ce que Ronaldo a plus de buts en sélection ? Oui, cent quarante-six contre cent vingt-six. Est-ce que ses buts valent autant que ceux de Messi ? Non, absolument pas ! Messi a la Coupe du monde deux mille vingt-deux, deux Copa América, la Finalissima, deux Ballons d'or du Mondial et un doublé en finale. Ronaldo n'a aucune Coupe du monde et zéro but en finale d'Euro ou de Mondial. En sélection, la quantité est portugaise. L'importance et l'histoire sont argentines.",
+      "id": "sc6_renonciation",
+      "theme": "light",
+      "title": "06 · RENONCIATION & PROCÉDURES",
+      "text": "Le vingt-deux janvier deux mille vingt-cinq, soucieux d'éviter un procès, Monsieur Diallo remet en liquide trois cent mille francs CFA à Monsieur Gnahoré Serge, qui signe une lettre intitulée Renonciation définitive à toute action civile. Trois jours plus tard, le vingt-cinq janvier, Diallo brandit ce document devant l'officier de police judiciaire pour exiger l'arrêt immédiat de la procédure pénale. De son côté, Madame Touré assigne Ivoire-Béton SARL et Diallo devant la chambre civile le cinq février. Mais le dix février, le procureur saisit le tribunal correctionnel du seul chef de blessures involontaires sur Monsieur Gnahoré, sans viser aucune contravention connexe pour la boutique détruite.",
       "cues": [
-        { "id": "ve_no", "match": ["non", "absolument"] },
-        { "id": "ve_trophies", "match": ["copa", "finalissima", "ballons"] },
-        { "id": "ve_cr7_zero", "match": ["aucune", "euro"] },
-        { "id": "ve_final", "match": ["quantité", "quantite", "argentines"] }
+        { "id": "r_300k", "match": ["trois cent", "liquide", "renonciation"] },
+        { "id": "r_opj", "match": ["officier", "police", "arrêt", "vingt-cinq"] },
+        { "id": "r_civil", "match": ["chambre civile", "cinq février", "assigne"] },
+        { "id": "r_corr", "match": ["dix février", "correctionnel", "contravention"] }
+      ]
+    },
+    {
+      "id": "sc7_audience",
+      "theme": "dark",
+      "title": "07 · L'AUDIENCE DU 26 FÉVRIER",
+      "text": "À la première audience correctionnelle du vingt-six février deux mille vingt-cinq, trois pièges majeurs éclatent. D'abord, Madame Touré veut abandonner tacitement son assignation civile pour se constituer partie civile au pénal. Ensuite, la défense de Diallo soutient qu'en cas de relaxe pénale, le tribunal devrait renvoyer les victimes sans aucun dédommagement ni condamnation aux dépens. Enfin, Lagune Assurances SA, pourtant mentionnée au constat de gendarmerie, n'a pas été citée devant le tribunal correctionnel : elle envisage d'intervenir seulement en appel ou d'opposer son plafond de cinq millions face aux six millions deux cent mille réclamés.",
+      "cues": [
+        { "id": "au_toure", "match": ["abandonner", "tacitement", "constituer"] },
+        { "id": "au_relaxe", "match": ["relaxe", "défense", "dépens"] },
+        { "id": "au_lagune", "match": ["lagune", "constat", "citée", "plafond"] }
+      ]
+    },
+    {
+      "id": "sc8_transaction",
+      "theme": "light",
+      "title": "08 · LA TRANSACTION DU 12 MARS",
+      "text": "Retour au volet de Marcory. Le douze mars deux mille vingt-cinq, le procureur convoque Monsieur Yéo Lacina, assisté de son conseil Maître Konan David, pour une transaction pénale d'un million cinq cent mille francs CFA sur l'abus de confiance. Mais une cascade d'irrégularités s'accumule : le procureur omet d'aviser Monsieur Kouassi et ne recueille pas ses observations ; il laisse à Yéo son ordinateur portable et les huit cent cinquante mille francs encore logés sur son compte Mobile Money ; le procès-verbal n'est ni inscrit au registre du parquet, ni signé avec l'accord civil de Kouassi, ni transmis pour homologation ni revêtu de la formule exécutoire. Et le quatorze mars, pris de remords financiers, Yéo demande à son avocat s'il peut faire appel contre un procès-verbal homologué.",
+      "cues": [
+        { "id": "tr_1m5", "match": ["un million", "konan", "transaction"] },
+        { "id": "tr_omit", "match": ["omet", "aviser", "observations"] },
+        { "id": "tr_saisie", "match": ["huit cent cinquante", "mobile money", "ordinateur"] },
+        { "id": "tr_pv", "match": ["registre", "homologation", "exécutoire"] },
+        { "id": "tr_appel", "match": ["quatorze mars", "remords", "appel"] }
+      ]
+    },
+    {
+      "id": "sc9_outro",
+      "theme": "dark",
+      "title": "09 · VERS LA RÉSOLUTION",
+      "text": "Voilà les deux affaires réunies, avec tous leurs faits, toutes leurs dates et tous leurs pièges. Dans les épisodes deux et trois, nous allons décortiquer chaque problème un par un avec les articles exacts du Code de procédure pénale, du Code pénal et du Code civil. Prêt pour la résolution complète ?",
+      "cues": [
+        { "id": "ou_next", "match": ["épisodes", "articles", "prêt"] }
       ]
     }
   ]
